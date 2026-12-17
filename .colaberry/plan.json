@@ -16,7 +16,11 @@
     { "key": "r2", "name": "Full build-out", "starts_on": "2026-12-07", "ends_on": "2026-12-20", "story_ids": ["STORY-004", "STORY-005", "STORY-006", "STORY-007", "STORY-008", "STORY-009", "STORY-010", "STORY-011", "STORY-014", "STORY-015", "STORY-016", "STORY-017"], "is_demo_target": true, "is_roadmap": false }
   ],
   "stories": [
-    { "id": "STORY-001", "title": "Consolidate NTMWD Websites into Single Domain", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Website Administrator", "acceptance_criteria": [] },
+    { "id": "STORY-001", "title": "Consolidate NTMWD Websites into Single Domain", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Website Administrator", "acceptance_criteria": [
+      "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.",
+      "Given a subdomain, when accessed, then it redirects correctly to the new domain.",
+      "Trust: Ensure audit logs capture the consolidation process."
+    ] },
     { "id": "STORY-002", "title": "Implement Role-Based Access Control", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Content Manager", "acceptance_criteria": [] },
     { "id": "STORY-003", "title": "Implement Basic Security Compliance", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Security Officer", "acceptance_criteria": [] },
     { "id": "STORY-012", "title": "Migrate Existing Content to New Site", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Content Management Team", "acceptance_criteria": [] },
