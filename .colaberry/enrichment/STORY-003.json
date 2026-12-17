@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-003",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-17T17:18:31Z",
+  "sourceCommitSha": "114e98dfa921ab3fb1e9ff9fdba9eb721053b2b5",
+  "factProposals": [
+    {
+      "dimension": "security_context",
+      "value": "Encryption at rest uses AES-256-GCM with a fresh random IV per call and auth-tag verification on decrypt, so tampered ciphertext is rejected rather than silently decrypted.",
+      "evidence": "src/security/encryption.js"
+    },
+    {
+      "dimension": "security_context",
+      "value": "The automated security checklist (runSecurityAudit) covers exactly 3 controls: approved algorithm/key length, tamper detection, and STORY-002's access control still holding -- not the full NIST SP 800-53 moderate baseline.",
+      "evidence": "src/security/securityAudit.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Scope 'FIPS 140-2 encryption' to mean using a FIPS-140-2-approved algorithm and key length (AES-256-GCM) correctly, not certifying the cryptographic module itself.",
+      "rationale": "FIPS 140-2 certifies a specific validated build of a crypto module via NIST's CMVP; this build has no path to obtain that certification",
+      "evidence": "src/security/encryption.js"
+    },
+    {
+      "statement": "Scope 'comply with all requirements of NIST SP 800-53' down to a 3-check automated checklist covering only what this build controls and can verify.",
+      "rationale": "the moderate baseline has roughly 300 controls, most unrelated to code (personnel security, physical security, supply chain, etc.); raised with the project owner before building and confirmed as the right scope",
+      "evidence": "docs/stories/STORY-003.md"
+    },
+    {
+      "statement": "Reuse the audit-log module from STORY-001/STORY-002 (createAuditLog) for security-protocol and audit-check logging instead of a third logging mechanism.",
+      "rationale": "one append-only, timestamped log module already covers this need",
+      "evidence": "src/security/auditedEncryption.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "No real key management system exists; encryption keys are generated in-memory with no custody, rotation, or storage.",
+      "evidence": "src/security/encryption.js"
+    },
+    {
+      "statement": "No CMVP-certified cryptographic module is used or obtainable in this environment.",
+      "evidence": "docs/stories/STORY-003.md"
+    },
+    {
+      "statement": "The security checklist covers 3 controls; the remaining NIST SP 800-53 moderate-baseline controls are not addressed by this story.",
+      "evidence": "src/security/securityAudit.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "test/security-encryption.test.js"
+    },
+    {
+      "kind": "test",
+      "ref": "test/security-audit.test.js"
+    },
+    {
+      "kind": "commit",
+      "ref": "114e98dfa921ab3fb1e9ff9fdba9eb721053b2b5"
+    }
+  ],
+  "measurementEvents": []
+}
