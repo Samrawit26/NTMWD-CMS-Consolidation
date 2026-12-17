@@ -5,7 +5,7 @@
     "stories_total": 3,
     "stories_verified": 0,
     "criteria_total": 11,
-    "criteria_passed": 8,
+    "criteria_passed": 11,
     "points_awarded": 0
   },
   "stories": [
@@ -32,9 +32,9 @@
     {
       "id": "STORY-002",
       "criteria": [
-        { "text": "Given a user role, when accessing the CMS, then permissions are enforced according to the role.", "passed": false },
-        { "text": "Given an unauthorized user, when attempting to edit content, then access is denied.", "passed": false },
-        { "text": "Trust: Ensure access logs capture all access attempts.", "passed": false }
+        { "text": "Given a user role, when accessing the CMS, then permissions are enforced according to the role.", "passed": true },
+        { "text": "Given an unauthorized user, when attempting to edit content, then access is denied.", "passed": true },
+        { "text": "Trust: Ensure access logs capture all access attempts.", "passed": true }
       ],
       "verification": null
     }

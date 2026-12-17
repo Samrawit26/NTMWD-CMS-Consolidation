@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-002",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-17T17:06:05Z",
+  "sourceCommitSha": "c95acd0f10b7472233e769bdd00e896adf5e8b37",
+  "factProposals": [
+    {
+      "dimension": "security_context",
+      "value": "Role-based permission checks fail closed: an unrecognized or missing role is always denied, never given a default access level.",
+      "evidence": "src/access-control/authorize.js"
+    },
+    {
+      "dimension": "systems",
+      "value": "Access control is enforced in-process on a /content HTTP route, not via a separate identity/authorization service.",
+      "evidence": "src/access-control/server.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Read the caller's role from an x-user-role header instead of a real authenticated session.",
+      "rationale": "no real identity provider or credentials are available in this build",
+      "evidence": "src/access-control/server.js"
+    },
+    {
+      "statement": "Accept the tested enforcement-and-audit mechanism against the x-user-role stand-in as satisfying the acceptance criteria for this stage, rather than waiting for a real identity provider.",
+      "rationale": "confirmed by the project owner when asked how to resolve the missing real-identity-provider gap",
+      "evidence": "docs/stories/STORY-002.md"
+    },
+    {
+      "statement": "Reuse the audit-log module built for STORY-001 (createAuditLog) for access-attempt logging instead of building a second logging mechanism.",
+      "rationale": "the two stories both need an append-only, timestamped log of events; one module covers both",
+      "evidence": "src/access-control/server.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "The x-user-role header is not verified against any real login or identity provider -- anyone can claim any role.",
+      "evidence": "src/access-control/server.js"
+    },
+    {
+      "statement": "The access-attempt audit log is in-memory only; nothing persists it across process restarts.",
+      "evidence": "src/access-control/server.js"
+    },
+    {
+      "statement": "Permissions only distinguish viewing from editing content; there is no per-item ownership or finer-grained permission model.",
+      "evidence": "src/access-control/roles.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "test/access-control.test.js"
+    },
+    {
+      "kind": "test",
+      "ref": "test/access-control-server.test.js"
+    },
+    {
+      "kind": "commit",
+      "ref": "c95acd0f10b7472233e769bdd00e896adf5e8b37"
+    }
+  ],
+  "measurementEvents": []
+}
