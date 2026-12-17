@@ -5,7 +5,7 @@
     "stories_total": 2,
     "stories_verified": 0,
     "criteria_total": 8,
-    "criteria_passed": 5,
+    "criteria_passed": 8,
     "points_awarded": 0
   },
   "stories": [
@@ -23,9 +23,9 @@
     {
       "id": "STORY-001",
       "criteria": [
-        { "text": "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.", "passed": false },
-        { "text": "Given a subdomain, when accessed, then it redirects correctly to the new domain.", "passed": false },
-        { "text": "Trust: Ensure audit logs capture the consolidation process.", "passed": false }
+        { "text": "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.", "passed": true },
+        { "text": "Given a subdomain, when accessed, then it redirects correctly to the new domain.", "passed": true },
+        { "text": "Trust: Ensure audit logs capture the consolidation process.", "passed": true }
       ],
       "verification": null
     }

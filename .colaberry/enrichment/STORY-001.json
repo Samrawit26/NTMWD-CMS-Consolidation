@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-001",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-17T05:00:30Z",
+  "sourceCommitSha": "8ba9947b3480da328df211a8a75edeb7b81918a3",
+  "factProposals": [
+    {
+      "dimension": "systems",
+      "value": "Consolidation is modeled as an in-process hostname resolver, not an external DNS or hosting system.",
+      "evidence": "src/consolidation/consolidate.js"
+    },
+    {
+      "dimension": "data",
+      "value": "District subdomains are retained under the single domain rather than flattened into the bare domain.",
+      "evidence": "src/consolidation/redirectMap.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Use placeholder legacy domain names (ntmwd-public.example, ntmwd-district.example) instead of NTMWD's real current website domains.",
+      "rationale": "the real domain/subdomain list was not available, and this build has no access to NTMWD's domain registrar, DNS, or hosting",
+      "evidence": "src/consolidation/domains.js"
+    },
+    {
+      "statement": "Accept the tested redirect mechanism against representative placeholder domains as satisfying the acceptance criteria for this stage, rather than waiting for a real DNS cutover.",
+      "rationale": "confirmed by the project owner when asked how to resolve the missing real-domain blocker",
+      "evidence": "docs/stories/STORY-001.md"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "domains.js still holds placeholder hostnames, not NTMWD's real two websites and their district subdomains.",
+      "evidence": "src/consolidation/domains.js"
+    },
+    {
+      "statement": "Only the \"subdomain not redirecting\" failure path has a test; \"domain not reachable\" and \"data loss during migration\" are not yet covered.",
+      "evidence": "test/consolidation.test.js"
+    },
+    {
+      "statement": "The audit log is in-memory only; nothing persists it across process restarts.",
+      "evidence": "src/consolidation/auditLog.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "test/consolidation.test.js"
+    },
+    {
+      "kind": "commit",
+      "ref": "8ba9947b3480da328df211a8a75edeb7b81918a3"
+    }
+  ],
+  "measurementEvents": []
+}
