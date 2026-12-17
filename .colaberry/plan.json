@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "NTMWD CMS Consolidation",
+    "descriptor": "A comprehensive SaaS CMS to consolidate NTMWD's websites, enhance performance, and ensure security compliance."
+  },
+  "schedule": {
+    "build_start": "2026-12-03",
+    "build_end": "2026-12-20",
+    "demo_day": "2026-12-20",
+    "demo_release_key": "r2"
+  },
+  "releases": [
+    { "key": "r0", "name": "Foundation", "starts_on": "2026-12-03", "ends_on": "2026-12-05", "story_ids": ["STORY-001", "STORY-002", "STORY-003", "STORY-012", "STORY-013"], "is_demo_target": false, "is_roadmap": false },
+    { "key": "r1", "name": "Proposal", "starts_on": null, "ends_on": null, "story_ids": [], "is_demo_target": false, "is_roadmap": false },
+    { "key": "r2", "name": "Full build-out", "starts_on": "2026-12-07", "ends_on": "2026-12-20", "story_ids": ["STORY-004", "STORY-005", "STORY-006", "STORY-007", "STORY-008", "STORY-009", "STORY-010", "STORY-011", "STORY-014", "STORY-015", "STORY-016", "STORY-017"], "is_demo_target": true, "is_roadmap": false }
+  ],
+  "stories": [
+    { "id": "STORY-001", "title": "Consolidate NTMWD Websites into Single Domain", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Website Administrator", "acceptance_criteria": [] },
+    { "id": "STORY-002", "title": "Implement Role-Based Access Control", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Content Manager", "acceptance_criteria": [] },
+    { "id": "STORY-003", "title": "Implement Basic Security Compliance", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Security Officer", "acceptance_criteria": [] },
+    { "id": "STORY-012", "title": "Migrate Existing Content to New Site", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Content Management Team", "acceptance_criteria": [] },
+    { "id": "STORY-013", "title": "Integrate Identification and Authentication Mechanisms", "release": "r0", "narrative": null, "due_on": "2026-12-05", "due_baseline_on": "2026-12-05", "points_possible": null, "owner_agent": "IT Security Team", "acceptance_criteria": [] },
+
+    { "id": "STORY-004", "title": "Enhance Site Performance", "release": "r2", "narrative": null, "due_on": "2026-12-07", "due_baseline_on": "2026-12-07", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
+    { "id": "STORY-005", "title": "Enable Remote Management Access", "release": "r2", "narrative": null, "due_on": "2026-12-08", "due_baseline_on": "2026-12-08", "points_possible": null, "owner_agent": "Administrator", "acceptance_criteria": [] },
+    { "id": "STORY-006", "title": "Implement Downtime Notification System", "release": "r2", "narrative": null, "due_on": "2026-12-09", "due_baseline_on": "2026-12-09", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
+    { "id": "STORY-007", "title": "Implement Privacy Protections", "release": "r2", "narrative": null, "due_on": "2026-12-11", "due_baseline_on": "2026-12-11", "points_possible": null, "owner_agent": "Privacy Officer", "acceptance_criteria": [] },
+    { "id": "STORY-008", "title": "Develop Employee Communications Portal", "release": "r2", "narrative": null, "due_on": "2026-12-12", "due_baseline_on": "2026-12-12", "points_possible": null, "owner_agent": "Employee", "acceptance_criteria": [] },
+    { "id": "STORY-009", "title": "Establish Managed Hosting Services", "release": "r2", "narrative": null, "due_on": "2026-12-13", "due_baseline_on": "2026-12-13", "points_possible": null, "owner_agent": "System Administrator", "acceptance_criteria": [] },
+    { "id": "STORY-010", "title": "Finalize Security Features", "release": "r2", "narrative": null, "due_on": "2026-12-14", "due_baseline_on": "2026-12-14", "points_possible": null, "owner_agent": "Security Officer", "acceptance_criteria": [] },
+    { "id": "STORY-011", "title": "Complete User Documentation", "release": "r2", "narrative": null, "due_on": "2026-12-15", "due_baseline_on": "2026-12-15", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
+    { "id": "STORY-014", "title": "Enable Dynamic Page Building for NTMWD Team", "release": "r2", "narrative": null, "due_on": "2026-12-16", "due_baseline_on": "2026-12-16", "points_possible": null, "owner_agent": "Content Management Team", "acceptance_criteria": [] },
+    { "id": "STORY-015", "title": "Develop Disaster Recovery Plan", "release": "r2", "narrative": null, "due_on": "2026-12-17", "due_baseline_on": "2026-12-17", "points_possible": null, "owner_agent": "IT Operations Team", "acceptance_criteria": [] },
+    { "id": "STORY-016", "title": "Ensure Data Ownership and Availability", "release": "r2", "narrative": null, "due_on": "2026-12-18", "due_baseline_on": "2026-12-18", "points_possible": null, "owner_agent": "Data Governance Team", "acceptance_criteria": [] },
+    { "id": "STORY-017", "title": "Return Sensitive Information Consistently with NTMWD Policy", "release": "r2", "narrative": null, "due_on": "2026-12-20", "due_baseline_on": "2026-12-20", "points_possible": null, "owner_agent": "Compliance Team", "acceptance_criteria": [] }
+  ],
+  "requirements": [
+    { "id": "REQ-001", "statement": "The system must consolidate NTMWD's two current websites into a single domain (ntmwd.com) while retaining district subdomains.", "kind": "FUNC", "priority": "must", "cluster": "consolidation", "fulfilled_by": ["STORY-001"] },
+    { "id": "REQ-002", "statement": "The system must support role-based access control for content creators and editors.", "kind": "FUNC", "priority": "must", "cluster": "access_control", "fulfilled_by": ["STORY-002"] },
+    { "id": "REQ-003", "statement": "The system must provide tools to migrate existing content from the two current websites into the new consolidated site.", "kind": "FUNC", "priority": "must", "cluster": "consolidation", "fulfilled_by": ["STORY-012"] },
+    { "id": "REQ-004", "statement": "The system must incorporate performance optimization techniques such as caching strategies, image optimization, and site speed enhancements.", "kind": "FUNC", "priority": "must", "cluster": "performance", "fulfilled_by": ["STORY-004"] },
+    { "id": "REQ-005", "statement": "The system must notify users of application downtime, both for planned maintenance and unexpected outages.", "kind": "FUNC", "priority": "must", "cluster": "operations", "fulfilled_by": ["STORY-006"] },
+    { "id": "REQ-006", "statement": "The system must support remote access for management purposes.", "kind": "FUNC", "priority": "must", "cluster": "operations", "fulfilled_by": ["STORY-005"] },
+    { "id": "REQ-007", "statement": "The system must adhere to security requirements outlined in the scope of work, including FIPS 140-2 for encryption.", "kind": "SAFE", "priority": "must", "cluster": "security_compliance", "fulfilled_by": ["STORY-003", "STORY-010"] },
+    { "id": "REQ-008", "statement": "The system must implement privacy protections including data encryption and user consent management.", "kind": "SAFE", "priority": "must", "cluster": "privacy_data", "fulfilled_by": ["STORY-007"] },
+    { "id": "REQ-009", "statement": "The system must include identification and authentication mechanisms that integrate with NTMWD's existing network technologies.", "kind": "FUNC", "priority": "must", "cluster": "access_control", "fulfilled_by": ["STORY-013"] },
+    { "id": "REQ-010", "statement": "The system must redesign and implement the NTMWD Internal Portal on Microsoft 365 SharePoint.", "kind": "FUNC", "priority": "must", "cluster": "portal_hosting", "fulfilled_by": ["STORY-008"] },
+    { "id": "REQ-011", "statement": "The system must provide fully managed hosting services for the public-facing website/content section.", "kind": "FUNC", "priority": "must", "cluster": "portal_hosting", "fulfilled_by": ["STORY-009"] },
+    { "id": "REQ-012", "statement": "The system must allow the NTMWD team to build dynamic, media-rich pages without developer intervention, using a flexible, drag-and-drop component library.", "kind": "FUNC", "priority": "must", "cluster": "content_authoring", "fulfilled_by": ["STORY-014"] },
+    { "id": "REQ-013", "statement": "The system must comply with all requirements of NIST SP 800-53 for a moderate impact system.", "kind": "SAFE", "priority": "must", "cluster": "security_compliance", "fulfilled_by": ["STORY-003", "STORY-010"] },
+    { "id": "REQ-014", "statement": "The system must provide a disaster recovery plan addressing recovery efforts for the proposed system and data.", "kind": "SAFE", "priority": "must", "cluster": "security_compliance", "fulfilled_by": ["STORY-015"] },
+    { "id": "REQ-015", "statement": "The system must provide user documentation for the information system that describes its use.", "kind": "NFR", "priority": "should", "cluster": "documentation", "fulfilled_by": ["STORY-011"] },
+    { "id": "REQ-016", "statement": "The system must ensure data collected remains under the ownership of NTMWD and is available on request.", "kind": "SAFE", "priority": "must", "cluster": "privacy_data", "fulfilled_by": ["STORY-016"] },
+    { "id": "REQ-017", "statement": "The system must return all sensitive information received from NTMWD in a manner consistent with NTMWD policy on sanitization of information system media.", "kind": "SAFE", "priority": "must", "cluster": "privacy_data", "fulfilled_by": ["STORY-017"] },
+    { "id": "REQ-018", "statement": "The system must have clearly defined MFA support, admin access, audit logging, and security incident response.", "kind": "SAFE", "priority": "must", "cluster": "security_compliance", "fulfilled_by": ["STORY-010"] }
+  ],
+  "agents": [],
+  "derived": {
+    "measures": [],
+    "roles": ["website administrator", "content manager", "security officer", "user", "administrator", "privacy officer"],
+    "guardrails": [
+      { "id": "REQ-007", "statement": "The system must adhere to security requirements outlined in the scope of work, including FIPS 140-2 for encryption.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-008", "statement": "The system must implement privacy protections including data encryption and user consent management.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-013", "statement": "The system must comply with all requirements of NIST SP 800-53 for a moderate impact system.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-014", "statement": "The system must provide a disaster recovery plan addressing recovery efforts for the proposed system and data.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-016", "statement": "The system must ensure data collected remains under the ownership of NTMWD and is available on request.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-017", "statement": "The system must return all sensitive information received from NTMWD in a manner consistent with NTMWD policy on sanitization of information system media.", "kind": "hard_rule", "approver": null },
+      { "id": "REQ-018", "statement": "The system must have clearly defined MFA support, admin access, audit logging, and security incident response.", "kind": "hard_rule", "approver": null }
+    ],
+    "systems": [],
+    "owners": [
+      { "role": "Website Administrator", "story_ids": ["STORY-001"] },
+      { "role": "Content Manager", "story_ids": ["STORY-002"] },
+      { "role": "Security Officer", "story_ids": ["STORY-003", "STORY-010"] },
+      { "role": "User", "story_ids": ["STORY-004", "STORY-006", "STORY-011"] },
+      { "role": "Administrator", "story_ids": ["STORY-005"] },
+      { "role": "Privacy Officer", "story_ids": ["STORY-007"] },
+      { "role": "Employee", "story_ids": ["STORY-008"] },
+      { "role": "System Administrator", "story_ids": ["STORY-009"] },
+      { "role": "Content Management Team", "story_ids": ["STORY-012", "STORY-014"] },
+      { "role": "IT Security Team", "story_ids": ["STORY-013"] },
+      { "role": "IT Operations Team", "story_ids": ["STORY-015"] },
+      { "role": "Data Governance Team", "story_ids": ["STORY-016"] },
+      { "role": "Compliance Team", "story_ids": ["STORY-017"] }
+    ],
+    "counts": { "agents_by_autonomy": {} },
+    "understanding": { "entries": [], "unanswered": [] },
+    "handoffs": [],
+    "artifacts": []
+  }
+}
