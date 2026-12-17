@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-000",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-17T04:28:45.199Z",
+  "sourceCommitSha": "27e90cf17c52b632d4a6321dd5e836364721b03b",
+  "factProposals": [],
+  "decisions": [
+    {
+      "statement": "Read \"every card drills down one level\" as applying to list-item cards (a role, a story, a system, a requirement, an owner) rather than one-off identity or summary blocks.",
+      "rationale": "The Overview hero and Outcomes measure cards already show everything the spec asks for with nothing further behind them; requiring a drill-down page for those would mean inventing a meaningless destination rather than showing more information.",
+      "evidence": "assets/app.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "progress.json tracks only STORY-000 so far; Overview's headline counts (stories_total: 1) reflect only what has been assessed, not the full 18-story plan.",
+      "evidence": ".colaberry/progress.json"
+    },
+    {
+      "statement": "The push webhook from Step 1 was not registered because the GitHub CLI (gh) is not installed in this environment; the portal will only learn of pushes via manual Sync until the manual webhook fallback is used instead.",
+      "evidence": "docs/stories/STORY-000.md"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "file", "ref": "assets/app.js" },
+    { "kind": "file", "ref": "docs/stories/STORY-000.md" }
+  ],
+  "measurementEvents": []
+}
