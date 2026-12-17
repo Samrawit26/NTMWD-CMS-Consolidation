@@ -1,0 +1,9 @@
+{
+  "name": "ntmwd-cms-consolidation",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NTMWD CMS Consolidation",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
