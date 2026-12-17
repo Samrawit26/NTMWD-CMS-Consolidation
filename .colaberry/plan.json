@@ -21,7 +21,11 @@
       "Given a subdomain, when accessed, then it redirects correctly to the new domain.",
       "Trust: Ensure audit logs capture the consolidation process."
     ] },
-    { "id": "STORY-002", "title": "Implement Role-Based Access Control", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Content Manager", "acceptance_criteria": [] },
+    { "id": "STORY-002", "title": "Implement Role-Based Access Control", "release": "r0", "narrative": null, "due_on": "2026-12-03", "due_baseline_on": "2026-12-03", "points_possible": null, "owner_agent": "Content Manager", "acceptance_criteria": [
+      "Given a user role, when accessing the CMS, then permissions are enforced according to the role.",
+      "Given an unauthorized user, when attempting to edit content, then access is denied.",
+      "Trust: Ensure access logs capture all access attempts."
+    ] },
     { "id": "STORY-003", "title": "Implement Basic Security Compliance", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Security Officer", "acceptance_criteria": [] },
     { "id": "STORY-012", "title": "Migrate Existing Content to New Site", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Content Management Team", "acceptance_criteria": [] },
     { "id": "STORY-013", "title": "Integrate Identification and Authentication Mechanisms", "release": "r0", "narrative": null, "due_on": "2026-12-05", "due_baseline_on": "2026-12-05", "points_possible": null, "owner_agent": "IT Security Team", "acceptance_criteria": [] },

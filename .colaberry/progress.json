@@ -2,9 +2,9 @@
   "schema_version": 2,
   "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it. `verification` is written by the platform once it has checked this repo; leave it null here.",
   "totals": {
-    "stories_total": 2,
+    "stories_total": 3,
     "stories_verified": 0,
-    "criteria_total": 8,
+    "criteria_total": 11,
     "criteria_passed": 8,
     "points_awarded": 0
   },
@@ -26,6 +26,15 @@
         { "text": "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.", "passed": true },
         { "text": "Given a subdomain, when accessed, then it redirects correctly to the new domain.", "passed": true },
         { "text": "Trust: Ensure audit logs capture the consolidation process.", "passed": true }
+      ],
+      "verification": null
+    },
+    {
+      "id": "STORY-002",
+      "criteria": [
+        { "text": "Given a user role, when accessing the CMS, then permissions are enforced according to the role.", "passed": false },
+        { "text": "Given an unauthorized user, when attempting to edit content, then access is denied.", "passed": false },
+        { "text": "Trust: Ensure access logs capture all access attempts.", "passed": false }
       ],
       "verification": null
     }
