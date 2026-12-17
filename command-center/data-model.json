@@ -1,0 +1,27 @@
+{
+  "status": "proposed, not built",
+  "note": "This is the student's own proposed data model for NTMWD CMS Consolidation, derived from the 18 requirements and 17 stories in .colaberry/plan.json. It is a design proposal to review before any table is created — not a schema that exists in a real database anywhere, and not a claim that any of this has been built.",
+  "entities": [
+    { "entity": "Website", "fields": ["id", "domain", "legacy_domains", "status", "consolidated_on"], "relationships": ["has many Subdomains", "has many ContentItems"] },
+    { "entity": "Subdomain", "fields": ["id", "label", "legacy_host", "target_host", "redirect_status"], "relationships": ["belongs to Website"] },
+    { "entity": "Role", "fields": ["id", "name", "permissions"], "relationships": ["has many Users"] },
+    { "entity": "User", "fields": ["id", "name", "email", "role_id", "status"], "relationships": ["belongs to Role", "has many AccessLogEntries", "has many ContentItems as owner"] },
+    { "entity": "ContentItem", "fields": ["id", "title", "body", "status", "website_id", "owner_user_id", "updated_at"], "relationships": ["belongs to Website", "belongs to User as owner"] },
+    { "entity": "AccessLogEntry", "fields": ["id", "user_id", "role", "action", "granted", "path", "recorded_at"], "relationships": ["belongs to User"] },
+    { "entity": "SecurityAuditRun", "fields": ["id", "all_passed", "check_count", "run_at"], "relationships": ["has many SecurityAuditChecks"] },
+    { "entity": "SecurityAuditCheck", "fields": ["id", "name", "passed", "detail", "run_at"], "relationships": ["belongs to SecurityAuditRun"] },
+    { "entity": "SecurityProtocolEvent", "fields": ["id", "protocol", "outcome", "reason", "recorded_at"], "relationships": ["none yet"] },
+    { "entity": "ContentMigrationJob", "fields": ["id", "source_site", "target_website_id", "status", "started_at", "completed_at", "records_migrated"], "relationships": ["belongs to Website"] },
+    { "entity": "AuthenticationAttempt", "fields": ["id", "user_id", "method", "mfa_used", "outcome", "attempted_at"], "relationships": ["belongs to User"] },
+    { "entity": "DisasterRecoveryPlan", "fields": ["id", "version", "rpo", "rto", "last_tested_on", "approved_by"], "relationships": ["none yet"] },
+    { "entity": "DataOwnershipRecord", "fields": ["id", "data_category", "owner", "available_on_request", "last_reviewed_on"], "relationships": ["none yet"] },
+    { "entity": "SanitizationRequest", "fields": ["id", "media_ref", "method", "requested_by", "completed_on"], "relationships": ["none yet"] },
+    { "entity": "HostingServiceRecord", "fields": ["id", "provider", "sla", "status", "last_checked_at"], "relationships": ["none yet"] },
+    { "entity": "EmployeeCommunicationPost", "fields": ["id", "title", "body", "posted_by_user_id", "posted_at"], "relationships": ["belongs to User as author"] },
+    { "entity": "PerformanceMetricRecord", "fields": ["id", "metric_name", "value", "unit", "target", "recorded_at"], "relationships": ["none yet"] },
+    { "entity": "DowntimeNotification", "fields": ["id", "message", "scope", "starts_at", "ends_at", "acknowledged_by_user_id"], "relationships": ["belongs to User as acknowledger"] },
+    { "entity": "DocumentationPage", "fields": ["id", "title", "body", "audience", "updated_at"], "relationships": ["none yet"] },
+    { "entity": "PageTemplate", "fields": ["id", "name", "layout_components", "created_by_user_id", "created_at"], "relationships": ["belongs to User as creator"] },
+    { "entity": "PrivacyConsentRecord", "fields": ["id", "user_id", "consent_type", "granted", "recorded_at"], "relationships": ["belongs to User"] }
+  ]
+}

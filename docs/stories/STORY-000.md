@@ -53,8 +53,8 @@ and `.colaberry/manifest.json`:
   rather than scoped agents; "no runs recorded".
 - **Knowledge Base** — the full requirements traceability table (gaps flagged) plus a local
   keyword search over the committed JSON (not an AI call).
-- **Data Model** — honest empty state: no `command-center/data-model.json` exists yet, so nothing
-  is invented in its place.
+- **Data Model** — reads `command-center/data-model.json`, labelled "proposed, not built"; see
+  the addendum below.
 
 ### A design choice worth recording: what counts as a "card" under criterion 1
 
@@ -78,14 +78,27 @@ made during this pass: the Systems tab's cards were plain, non-clickable `<div>`
 3. No plan or progress content is hard-coded; only the Sample-mode illustrative constants are
    (by design, and always shown behind a SAMPLE label).
 4. The "Data as of" stamp with staleness warning renders in the page header on every tab.
-5. Real mode never claims a number, connection or result the repo hasn't produced: Outcomes/Data
-   Model show honest empty states, Systems shows grey dots labelled "not checked from here",
-   Guardrails/Knowledge Base compute enforcement from real `progress.json` data only, Agents says
-   "no runs recorded" literally rather than a fabricated success rate.
+5. Real mode never claims a number, connection or result the repo hasn't produced: Outcomes shows
+   an honest empty state, Data Model is clearly labelled "proposed, not built" rather than claimed
+   as a real schema, Systems shows grey dots labelled "not checked from here", Guardrails/
+   Knowledge Base compute enforcement from real `progress.json` data only, Agents says "no runs
+   recorded" literally rather than a fabricated success rate.
 
 `progress.totals.stories_verified` stays `0` — that field is the platform's own determination
 (`verification.state`, still `null` for this story), not something this build can set for itself.
 `criteria_passed` is `5`, which is this build's own claim, backed by the commit.
+
+## Addendum: the Data Model gap, closed
+
+A later demo-build brief (for a clickable preview of the finished app) required
+`command-center/data-model.json` to exist before it could proceed, and its own stop condition
+said to treat that absence as STORY-000 being unfinished rather than invent tables. This addendum
+closes that gap: `command-center/data-model.json` now holds 21 proposed entities covering all 18
+requirements and 17 stories in `plan.json`, explicitly labelled `"status": "proposed, not built"`
+— a design to review before any table is created, not a claim that a database exists. The Data
+Model tab in `assets/app.js` now loads that file (tolerating its absence, same as every other
+optional data source in this app) and renders a card per entity drilling into its fields and
+relationships, the same list-then-detail pattern used by every other tab.
 
 ## Not done yet
 

@@ -22,6 +22,7 @@ const state = {
   plan: null,
   progress: null,
   manifest: null,
+  dataModel: null,
   loadError: null,
   mode: localStorage.getItem(MODE_KEY) === "sample" ? "sample" : "real",
 };
@@ -126,6 +127,16 @@ async function loadAll() {
     state.loadError = null;
   } catch (e) {
     state.loadError = e.message || String(e);
+    return;
+  }
+
+  // command-center/data-model.json is optional: its absence is an honest
+  // empty state on the Data Model tab, not a load failure for the rest of
+  // the app.
+  try {
+    state.dataModel = await loadJson("./command-center/data-model.json");
+  } catch (e) {
+    state.dataModel = null;
   }
 }
 
@@ -676,11 +687,35 @@ function renderKnowledgeBase(rest) {
 function renderDataModel(rest) {
   const sample = isSample();
   let html = sample ? sampleBanner() : "";
-  html += emptyState(
-    "No data model has been proposed yet. The proposed tables and fields belong in " +
-    "command-center/data-model.json (the student's own design, labelled \"proposed, not built\"), " +
-    "which does not exist in this repo yet — nothing is invented here in its place."
-  );
+
+  const entities = state.dataModel?.entities || [];
+  if (entities.length === 0) {
+    html += emptyState(
+      "No data model has been proposed yet. The proposed tables and fields belong in " +
+      "command-center/data-model.json (the student's own design, labelled \"proposed, not built\"), " +
+      "which does not exist in this repo yet — nothing is invented here in its place."
+    );
+    return html;
+  }
+
+  if (rest[0]) {
+    const e = entities.find((x) => x.entity === decodeURIComponent(rest[0]));
+    if (!e) return html + emptyState("Entity not found.");
+    html += `
+      ${backLink("#/datamodel", "Data Model")}
+      <div class="card">
+        <h3>${escapeHtml(e.entity)}</h3>
+        <p>Fields: ${e.fields.map((f) => `<span class="tag">${escapeHtml(f)}</span>`).join(" ")}</p>
+        <p>Relationships: ${e.relationships.map((r) => escapeHtml(r)).join("; ")}</p>
+      </div>
+    `;
+    return html;
+  }
+
+  html += `<p class="breadcrumb">${escapeHtml(state.dataModel.status || "proposed, not built")} — ${escapeHtml(state.dataModel.note || "")}</p>`;
+  html += `<div class="card-grid">${entities
+    .map((e) => card(`#/datamodel/${encodeURIComponent(e.entity)}`, `<h3>${escapeHtml(e.entity)}</h3><div class="breadcrumb">${e.fields.length} fields</div>`))
+    .join("")}</div>`;
   return html;
 }
 
