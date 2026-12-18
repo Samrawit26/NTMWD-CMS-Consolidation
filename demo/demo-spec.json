@@ -670,7 +670,14 @@
         {
           "screen": "content-items",
           "label": "Content items",
-          "icon": "grid"
+          "icon": "grid",
+          "badge": {
+            "entity": "content_item",
+            "where": {
+              "status": "in_review"
+            },
+            "suffix": " waiting"
+          }
         },
         {
           "screen": "content-migration-jobs",
@@ -1165,7 +1172,7 @@
           "name": "Dara Nair",
           "email": "dara.nair@example.com",
           "role_id": "r102",
-          "status": "deactivated"
+          "status": "active"
         },
         {
           "id": "u104",
@@ -1209,7 +1216,7 @@
       "label": "Content item",
       "plural": "Content items",
       "table": "content_item",
-      "title": "{owner_user_id} · {updated_at}",
+      "title": "{title}",
       "status": "status",
       "columns": [
         "title",
@@ -1313,13 +1320,39 @@
           "id": "ci106",
           "title": "Regional Biosolids Program Overview",
           "body": "An overview of the regional biosolids program for member city staff and the public.",
-          "status": "in_review",
+          "status": "published",
           "website_id": "w101",
           "owner_user_id": "u106",
-          "updated_at": "Dec 17, 2:20 PM"
+          "updated_at": "Dec 17, 9:10 AM"
         }
       ],
-      "derived_from": []
+      "derived_from": [],
+      "actions": [
+        {
+          "label": "Publish",
+          "tone": "primary",
+          "when": {
+            "status": "in_review"
+          },
+          "set": {
+            "status": "published"
+          },
+          "log": "{persona} approved \"{title}\" for publishing.",
+          "toast": "Published. The Content items badge drops by one."
+        },
+        {
+          "label": "Hold for changes",
+          "tone": "",
+          "when": {
+            "status": "in_review"
+          },
+          "set": {
+            "status": "draft"
+          },
+          "log": "{persona} sent \"{title}\" back for changes.",
+          "toast": "Sent back to draft."
+        }
+      ]
     },
     "access_log_entry": {
       "label": "Access log entry",
@@ -2252,7 +2285,7 @@
       "label": "Employee communication post",
       "plural": "Employee communication posts",
       "table": "employee_communication_post",
-      "title": "{posted_by_user_id} · {posted_at}",
+      "title": "{title} · {posted_at}",
       "columns": [
         "title",
         "body"

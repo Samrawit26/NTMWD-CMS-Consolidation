@@ -33,6 +33,25 @@ it is built for real.
 - `assets/app.js` — one link-only card added to the Overview tab ("Preview the finished app"),
   pointing at `demo/index.html`. The Command Center does not read `demo/demo-spec.json` and shows
   none of its sample values as its own.
+- `docs/demo-kit/index.html` — two engine fixes, both generic (nothing project-specific), found
+  while checking that a decision actually ripples: a **Reset demo** button, since every action
+  mutates a row object the spec itself holds, so the only clean way back to the original sample is
+  to re-parse it from a pristine JSON string saved at boot, not to try to undo the mutation; and a
+  `PLAN` recompute on every render rather than once at boot, since a decision card or a live badge
+  built from a stale plan kept showing a decision already made.
+
+## The one decision waiting on a person
+
+Tomas Mbeki (Content Editor) submitted "Board of Directors Meeting Notice — January" and it is
+sitting in `in_review`. Priya Patel can **Publish** it or **Hold for changes**. Publishing: moves
+the content item out of `in_review` (the held row, released), drops the "Content items" nav badge
+from 1 to 0 (the badge, clearing), and adds a line to the access-log activity feed naming her and
+the title (the log, signed by a person) — all three results the brief names, from one click. The
+engine surfaces this automatically: `content_item.actions[].when` is the only thing this story
+wrote, and the engine's own `planDecisionCards` scans every entity's actions against its rows and
+puts a matching one on the Today screen as a decision card, with no further wiring. **Reset demo**
+(next to the plan version, in the permanent banner) puts it back to `in_review` and brings the card
+back, so a stranger can try it more than once.
 
 ## The operating-model decision
 
@@ -100,7 +119,15 @@ background entities still carried the scaffold's unrefined placeholders ("Role B
 this story's first naming pass skipped; all are now real, fictional, business-appropriate text. No
 field in the data model is marked restricted, so "no restricted field holds a value" holds because
 there is nothing to restrict yet — the scaffold would honor a `RESTRICTED` note the moment one is
-added.  `demo/standalone.html` was rebuilt from the corrected spec and re-checked the same way.
+added. A further pass simulated the decision itself end to end against the live engine: the
+Publish button appears on the Today screen and on the content item's own detail page, clicking it
+removes the decision card, clears the nav badge, and adds a signed line to the activity log; Reset
+demo restores all three. The same pass found and fixed two more real defects: `content_item` and
+`employee_communication_post` both have their own `title` field but the scaffold had titled them
+`{owner_user_id} · {updated_at}` instead, so every content item and portal post read as a person
+and a timestamp rather than its actual headline — now `{title}` (and `{title} · {posted_at}` for
+posts, matching how `documentation_page` was already titled). `demo/standalone.html` was rebuilt
+from the corrected spec and re-checked the same way.
 
 ## Not done yet
 
@@ -113,8 +140,8 @@ added.  `demo/standalone.html` was rebuilt from the corrected spec and re-checke
 
 ## Confidence
 
-**85%** that the connected demo is correct, navigable end to end, and honestly represents what the
-plan and data model currently say — including where they fall short (no scoped agents, no
-platform-issued plan version). Raised from the first pass's 75% after a stricter acceptance check
-caught and fixed a guardrail-contradicting sample row and several unrefined placeholder values; the
-remaining gap is the generic event-text pass named above, which is a scope trade-off, not a defect.
+**90%** that the connected demo is correct, navigable end to end, honestly represents what the plan
+and data model currently say, and that its one interactive decision actually works — nav to detail
+to publish to badge to log to reset, simulated headlessly end to end against the live engine, not
+just inspected. The remaining gap is the generic event-text pass named above, a scope trade-off
+rather than a defect.
