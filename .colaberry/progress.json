@@ -2,10 +2,10 @@
   "schema_version": 2,
   "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it. `verification` is written by the platform once it has checked this repo; leave it null here.",
   "totals": {
-    "stories_total": 4,
+    "stories_total": 5,
     "stories_verified": 0,
-    "criteria_total": 14,
-    "criteria_passed": 14,
+    "criteria_total": 20,
+    "criteria_passed": 20,
     "points_awarded": 0
   },
   "stories": [
@@ -45,6 +45,33 @@
         { "text": "Given a security audit, when conducted, then the system passes all checks.", "passed": true },
         { "text": "Trust: Ensure audit logs capture all security protocol applications.", "passed": true }
       ],
+      "verification": null
+    },
+    {
+      "id": "STORY-900",
+      "release": null,
+      "acceptance_total": 6,
+      "criteria": [
+        { "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.", "passed": true },
+        { "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.", "passed": true },
+        { "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.", "passed": true },
+        { "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.", "passed": true },
+        { "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.", "passed": true },
+        { "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.", "passed": true }
+      ],
+      "files_touched": [
+        "demo/demo-spec.json",
+        "demo/index.html",
+        "demo/standalone.html",
+        "docs/demo-kit/index.html",
+        "index.html",
+        "command-center/data-model.json",
+        "command-center/operating-model.json",
+        "docs/stories/STORY-900.md"
+      ],
+      "tests_added": [],
+      "notes": "Verified headlessly (nav+record reachability, self-links, sample banner, trust screen, decision/ripple/reset flow) against the real demo-kit engine; no automated test file was committed, so tests_added is empty.",
+      "updated_at": "2026-12-18T00:00:00.000Z",
       "verification": null
     }
   ]
