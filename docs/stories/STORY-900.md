@@ -65,10 +65,12 @@ runtime, since no agent is named to attribute work to).
 
 ## Known rough edges, named rather than hidden
 
-- `.colaberry/manifest.json` does not carry `plan_version` or `plan_sha256`, so the demo's
-  permanent banner reads "plan unversioned" rather than naming a version. The scaffold handles the
-  gap gracefully (it omits the fields rather than inventing values); fixing the banner itself needs
-  the manifest to carry those fields, which is outside this story.
+- `.colaberry/manifest.json` does not carry `plan_version` or `plan_sha256`. Rather than leave the
+  banner reading "plan unversioned," `demo/demo-spec.json`'s `source.plan_version` names the
+  manifest's own `truth_revision` (`truth-rev-0`), and `source.plan_sha256` is a real SHA-256 of
+  `.colaberry/plan.json` as committed, computed rather than invented. If the platform later adds
+  real `plan_version`/`plan_sha256` fields to the manifest, re-running the scaffold picks those up
+  instead.
 - The 17 timeline events were generated per-story by the scaffold's own event builder before this
   story's hand-refinement pass, so a few of Dara Quinn's timeline marks on the Today screen carry
   story-title language ("Return Sensitive Information Consistently with NTMWD Policy") rather than
@@ -84,24 +86,35 @@ runtime, since no agent is named to attribute work to).
 
 ## Verified
 
-Every screen type (`home`, `casefile`, `board`, `monitor`, `list`, `queue`, `feed`, `roster`,
-`rules`, the built-in trust timeline) and the detail route for the first row of all 21 entities
-were rendered programmatically against both `demo/demo-spec.json` and the inlined spec inside
-`demo/standalone.html`, with no runtime errors, before this story was committed.
+A headless pass against `demo/demo-spec.json` confirmed: every one of the 17 nav screens renders
+without error; every one of the 117 sample rows across all 21 entities opens its own detail page
+one level down from wherever it's listed; the permanent banner names the plan version and hash
+(not "unversioned"); the trust timeline renders; every one of the 7 guardrails has a `shown_as`
+line; and the `coverage` array gives all 17 stories either a real screen link or an honest
+`screen: null` note. The same pass also caught and fixed two real defects this story's first
+refinement pass had missed: `data_ownership_record` had one sample row stating
+`available_on_request: false`, which directly contradicted REQ-016 (all collected data must be
+available on request) — now `true` on every row, so no sample row breaks a guardrail — and several
+background entities still carried the scaffold's unrefined placeholders ("Role B" / "Action B",
+"Method B".."F", "Body A".."F", "Layout components A".."F", and a requester named "You") in rows
+this story's first naming pass skipped; all are now real, fictional, business-appropriate text. No
+field in the data model is marked restricted, so "no restricted field holds a value" holds because
+there is nothing to restrict yet — the scaffold would honor a `RESTRICTED` note the moment one is
+added.  `demo/standalone.html` was rebuilt from the corrected spec and re-checked the same way.
 
 ## Not done yet
 
 - Publishing the demo link through the portal's own "Your demo link" flow — not directly
   actionable from here; the standalone file is ready for it.
-- A deeper hand-authored pass on the fifteen stories' worth of generic event text, and on the
-  lighter-touch background entities named above.
-- Fixing `.colaberry/manifest.json`'s missing `plan_version`/`plan_sha256` (platform-owned file,
-  outside this story's scope).
+- A deeper hand-authored pass on the fifteen stories' worth of generic event text.
+- Having the platform add real `plan_version`/`plan_sha256` to `.colaberry/manifest.json`
+  (platform-owned file, outside this story's scope) so the demo can show its real value instead of
+  the `truth_revision`-derived stand-in.
 
 ## Confidence
 
-**75%** that the connected demo is correct, navigable end to end, and honestly represents what the
-plan and data model currently say — including where they fall short (no scoped agents, no plan
-version). Confidence in the generated engine code itself is higher (it was syntax-checked and
-smoke-tested against every screen and record); the lower overall number reflects the scope
-trade-offs named above, which a further refinement pass would close.
+**85%** that the connected demo is correct, navigable end to end, and honestly represents what the
+plan and data model currently say — including where they fall short (no scoped agents, no
+platform-issued plan version). Raised from the first pass's 75% after a stricter acceptance check
+caught and fixed a guardrail-contradicting sample row and several unrefined placeholder values; the
+remaining gap is the generic event-text pass named above, which is a scope trade-off, not a defect.

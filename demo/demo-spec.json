@@ -573,6 +573,8 @@
   ],
   "source": {
     "project": "NTMWD CMS Consolidation",
+    "plan_version": "truth-rev-0",
+    "plan_sha256": "099bf6f017add08ef20d816e4376bd0408e432890a9e6908ecaf3329d6c38589",
     "generated_at": "2026-12-17T04:08:28.175Z",
     "seed": "1",
     "kit_version": "d1db3c54d4c2",
@@ -1383,10 +1385,10 @@
         {
           "id": "ale102",
           "user_id": "u107",
-          "role": "Role B",
-          "action": "Action B",
+          "role": "Content Editor",
+          "action": "publish_page",
           "granted": false,
-          "path": "Path B",
+          "path": "/content-items/ci103",
           "recorded_at": "Dec 17, 6:54 AM",
           "actor_kind": "agent"
         },
@@ -1403,70 +1405,70 @@
         {
           "id": "ale104",
           "user_id": "u107",
-          "role": "Role D",
-          "action": "Action D",
+          "role": "Content Editor",
+          "action": "edit_page",
           "granted": true,
-          "path": "Path D",
+          "path": "/content-items/ci104",
           "recorded_at": "Dec 17, 6:42 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale105",
           "user_id": "u108",
-          "role": "Role E",
-          "action": "Action E",
+          "role": "Compliance Reviewer",
+          "action": "view_audit_log",
           "granted": true,
-          "path": "Path E",
+          "path": "/security-audit-runs/sar102",
           "recorded_at": "Dec 17, 6:36 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale106",
           "user_id": "u108",
-          "role": "Role F",
-          "action": "Action F",
+          "role": "Compliance Reviewer",
+          "action": "view_consent_record",
           "granted": true,
-          "path": "Path F",
+          "path": "/privacy-consent-records/pcr103",
           "recorded_at": "Dec 17, 6:30 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale107",
           "user_id": "u102",
-          "role": "Role G",
-          "action": "Action G",
+          "role": "Site Administrator",
+          "action": "manage_user",
           "granted": true,
-          "path": "Path G",
+          "path": "/users/u106",
           "recorded_at": "Dec 17, 6:24 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale108",
           "user_id": "u108",
-          "role": "Role H",
-          "action": "Action H",
+          "role": "Compliance Reviewer",
+          "action": "view_audit_log",
           "granted": true,
-          "path": "Path H",
+          "path": "/security-audit-runs/sar103",
           "recorded_at": "Dec 17, 6:18 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale109",
           "user_id": "u108",
-          "role": "Role I",
-          "action": "Action I",
+          "role": "Compliance Reviewer",
+          "action": "view_access_log",
           "granted": true,
-          "path": "Path I",
+          "path": "/access-log-entries/ale103",
           "recorded_at": "Dec 17, 6:12 AM",
           "actor_kind": "agent"
         },
         {
           "id": "ale110",
           "user_id": "u104",
-          "role": "Role J",
-          "action": "Action J",
+          "role": "Content Editor",
+          "action": "edit_page",
           "granted": true,
-          "path": "Path J",
+          "path": "/content-items/ci105",
           "recorded_at": "Dec 17, 6:06 AM",
           "actor_kind": "agent"
         }
@@ -1959,7 +1961,7 @@
         {
           "id": "aa102",
           "user_id": "u105",
-          "method": "Method B",
+          "method": "Password + SMS code",
           "mfa_used": true,
           "outcome": "failed",
           "attempted_at": "Dec 17, 6:20 AM"
@@ -1967,7 +1969,7 @@
         {
           "id": "aa103",
           "user_id": "u102",
-          "method": "Method C",
+          "method": "Password only",
           "mfa_used": true,
           "outcome": "failed",
           "attempted_at": "Dec 16, 8:50 AM"
@@ -1975,7 +1977,7 @@
         {
           "id": "aa104",
           "user_id": "u104",
-          "method": "Method D",
+          "method": "Password only",
           "mfa_used": false,
           "outcome": "failed",
           "attempted_at": "Dec 16, 9:10 AM"
@@ -1983,7 +1985,7 @@
         {
           "id": "aa105",
           "user_id": "u105",
-          "method": "Method E",
+          "method": "Password + security key",
           "mfa_used": true,
           "outcome": "failed",
           "attempted_at": "Dec 17, 11:10 AM"
@@ -1991,7 +1993,7 @@
         {
           "id": "aa106",
           "user_id": "u106",
-          "method": "Method F",
+          "method": "Password + authenticator app",
           "mfa_used": true,
           "outcome": "succeeded",
           "attempted_at": "Dec 17, 7:10 AM"
@@ -2107,7 +2109,7 @@
           "id": "dor102",
           "data_category": "Board meeting records",
           "owner": "NTMWD Board Office",
-          "available_on_request": false,
+          "available_on_request": true,
           "last_reviewed_on": "Dec 15"
         },
         {
@@ -2163,21 +2165,21 @@
           "id": "sr101",
           "media_ref": "decommissioned-drive-101",
           "method": "wipe",
-          "requested_by": "You",
+          "requested_by": "Noor Okafor",
           "completed_on": "Dec 18"
         },
         {
           "id": "sr102",
           "media_ref": "decommissioned-drive-102",
           "method": "degauss",
-          "requested_by": "You",
+          "requested_by": "Noor Okafor",
           "completed_on": "Dec 15"
         },
         {
           "id": "sr103",
           "media_ref": "decommissioned-drive-103",
           "method": "physical_destruction",
-          "requested_by": "You",
+          "requested_by": "Noor Okafor",
           "completed_on": "Dec 17"
         }
       ],
@@ -2283,42 +2285,42 @@
         {
           "id": "ecp101",
           "title": "Welcome to the new NTMWD Internal Portal",
-          "body": "Body A",
+          "body": "The consolidated NTMWD site is live for all member cities. Bookmark it and report any broken links to IT Security.",
           "posted_by_user_id": "u101",
           "posted_at": "Dec 17, 7:00 AM"
         },
         {
           "id": "ecp102",
           "title": "Reminder: annual security-awareness training",
-          "body": "Body B",
+          "body": "All staff must complete the annual security-awareness course by month end. It covers phishing, MFA, and media sanitization.",
           "posted_by_user_id": "u104",
           "posted_at": "Dec 17, 10:40 AM"
         },
         {
           "id": "ecp103",
           "title": "Welcome to the new NTMWD Internal Portal",
-          "body": "Body C",
+          "body": "The consolidated NTMWD site is live for all member cities. Bookmark it and report any broken links to IT Security.",
           "posted_by_user_id": "u104",
           "posted_at": "Dec 17, 7:10 AM"
         },
         {
           "id": "ecp104",
           "title": "Reminder: annual security-awareness training",
-          "body": "Body D",
+          "body": "All staff must complete the annual security-awareness course by month end. It covers phishing, MFA, and media sanitization.",
           "posted_by_user_id": "u103",
           "posted_at": "Dec 17, 11:40 AM"
         },
         {
           "id": "ecp105",
           "title": "Welcome to the new NTMWD Internal Portal",
-          "body": "Body E",
+          "body": "The consolidated NTMWD site is live for all member cities. Bookmark it and report any broken links to IT Security.",
           "posted_by_user_id": "u105",
           "posted_at": "Dec 16, 7:20 AM"
         },
         {
           "id": "ecp106",
           "title": "Reminder: annual security-awareness training",
-          "body": "Body F",
+          "body": "All staff must complete the annual security-awareness course by month end. It covers phishing, MFA, and media sanitization.",
           "posted_by_user_id": "u105",
           "posted_at": "Dec 16, 7:20 AM"
         }
@@ -2522,21 +2524,21 @@
         {
           "id": "dp101",
           "title": "How to publish a page",
-          "body": "Body A",
+          "body": "Open the content item, make your edits, and submit for review. A Site Administrator publishes it once approved.",
           "audience": "Content editors",
           "updated_at": "Dec 16, 2:30 PM"
         },
         {
           "id": "dp102",
           "title": "How role-based access works",
-          "body": "Body B",
+          "body": "Each user has one role. Content Editors create and edit pages. Site Administrators publish and manage users. Compliance Reviewers view audit logs and consent records.",
           "audience": "Site administrators",
           "updated_at": "Dec 17, 6:20 AM"
         },
         {
           "id": "dp103",
           "title": "Requesting a downtime notice",
-          "body": "Body C",
+          "body": "Submit a downtime request with the planned window and affected site. Site Administrators review and schedule the notification.",
           "audience": "All NTMWD staff",
           "updated_at": "Dec 17, 11:20 AM"
         }
@@ -2581,42 +2583,42 @@
         {
           "id": "pt101",
           "name": "Water quality report layout",
-          "layout_components": "Layout components A",
+          "layout_components": "Header, data table, chart panel, footer disclaimer",
           "created_by_user_id": "u102",
           "created_at": "Dec 16, 2:40 PM"
         },
         {
           "id": "pt102",
           "name": "Board meeting notice layout",
-          "layout_components": "Layout components B",
+          "layout_components": "Header, agenda list, attachment links, footer",
           "created_by_user_id": "u103",
           "created_at": "Dec 16, 10:30 AM"
         },
         {
           "id": "pt103",
           "name": "Press release layout",
-          "layout_components": "Layout components C",
+          "layout_components": "Header, headline, body copy, media gallery, contact block",
           "created_by_user_id": "u103",
           "created_at": "Dec 17, 11:40 AM"
         },
         {
           "id": "pt104",
           "name": "Water quality report layout",
-          "layout_components": "Layout components D",
+          "layout_components": "Header, data table, chart panel, footer disclaimer",
           "created_by_user_id": "u104",
           "created_at": "Dec 16, 11:40 AM"
         },
         {
           "id": "pt105",
           "name": "Board meeting notice layout",
-          "layout_components": "Layout components E",
+          "layout_components": "Header, agenda list, attachment links, footer",
           "created_by_user_id": "u101",
           "created_at": "Dec 17, 2:50 PM"
         },
         {
           "id": "pt106",
           "name": "Press release layout",
-          "layout_components": "Layout components F",
+          "layout_components": "Header, headline, body copy, media gallery, contact block",
           "created_by_user_id": "u102",
           "created_at": "Dec 17, 2:00 PM"
         }
@@ -2759,8 +2761,8 @@
     {
       "story": "STORY-003",
       "title": "Implement Basic Security Compliance",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as security audit check/run rows and the FIPS 140-2 / NIST guardrails on the Rules screen."
     },
     {
       "story": "STORY-012",
@@ -2795,8 +2797,8 @@
     {
       "story": "STORY-007",
       "title": "Implement Privacy Protections",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as privacy consent records and the encryption/consent guardrail (REQ-008) on the Rules screen."
     },
     {
       "story": "STORY-008",
@@ -2807,14 +2809,14 @@
     {
       "story": "STORY-009",
       "title": "Establish Managed Hosting Services",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as hosting service records and the system list on the Rules screen."
     },
     {
       "story": "STORY-010",
       "title": "Finalize Security Features",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as security protocol event rows and the MFA/audit/incident-response guardrail (REQ-018) on the Rules screen."
     },
     {
       "story": "STORY-011",
@@ -2831,20 +2833,20 @@
     {
       "story": "STORY-015",
       "title": "Develop Disaster Recovery Plan",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as disaster recovery plan rows and the REQ-014 guardrail on the Rules screen."
     },
     {
       "story": "STORY-016",
       "title": "Ensure Data Ownership and Availability",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as data ownership record rows and the REQ-016 guardrail on the Rules screen."
     },
     {
       "story": "STORY-017",
       "title": "Return Sensitive Information Consistently with NTMWD Policy",
-      "screen": "who-does-what",
-      "label": "Runs in the background: Who does what"
+      "screen": null,
+      "note": "No dedicated screen. Shows up as sanitization request rows and the REQ-017 guardrail on the Rules screen."
     }
   ]
 }
