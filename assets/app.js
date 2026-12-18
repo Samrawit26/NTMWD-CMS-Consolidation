@@ -227,6 +227,10 @@ function renderOverview() {
     </div>
   `;
 
+  // Link only: the Command Center never reads demo/demo-spec.json or shows its sample
+  // values as its own. The connected demo is a separate, self-contained preview.
+  html += card("demo/index.html", `<h3>Preview the finished app &rarr;</h3><p>A clickable, sample-data walkthrough of what this system will look like once built.</p>`);
+
   if (sample) {
     html += `<div class="hero-quote">"${escapeHtml(SAMPLE_OVERVIEW.problem)}"</div>`;
     html += `<div class="hero-quote">Success looks like: "${escapeHtml(SAMPLE_OVERVIEW.success_definition)}"</div>`;

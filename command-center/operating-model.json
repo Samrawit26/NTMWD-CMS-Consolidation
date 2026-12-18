@@ -1,0 +1,12 @@
+{
+  "kind": "casefile",
+  "why": "Six of the plan's eighteen requirements (REQ-002 role-based access, REQ-008 privacy and consent, REQ-009 authentication, REQ-016 data ownership, REQ-017 sanitization, REQ-018 MFA/admin/audit/incident response) are all about being able to answer one question for one person at a time: what does this system hold about this user, and what have they done. The data model backs that up structurally, not just in the requirement text: more tables point at `user` than at any other table (`access_log_entry.user_id`, `authentication_attempt.user_id`, `content_item.owner_user_id`, `employee_communication_post.posted_by_user_id`, `downtime_notification.acknowledged_by_user_id`, `page_template.created_by_user_id`, `privacy_consent_record.user_id`), which is the same rule the engine itself uses to decide what the work is about. Nobody files a ticket and waits on it here, and no table carries a shift or a stage that narrows — it is a system you look a person up in.",
+  "evidence": [
+    { "entity": "user", "field": "status" },
+    { "entity": "access_log_entry", "field": "user_id" },
+    { "entity": "authentication_attempt", "field": "user_id" },
+    { "entity": "content_item", "field": "owner_user_id" },
+    { "entity": "privacy_consent_record", "field": "user_id" },
+    { "entity": "downtime_notification", "field": "acknowledged_by_user_id" }
+  ]
+}
