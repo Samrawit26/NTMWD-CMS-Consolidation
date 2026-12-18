@@ -2674,7 +2674,9 @@ table.matrix td { font-variant-numeric: tabular-nums; }
     if (!rows.length) return '<div class="empty">No activity in this sample.</div>';
     return '<ol class="feed">' + rows.map(function (r) {
       var who = r[f.kind] === 'human' ? 'human' : 'agent';
-      return '<li><time>' + esc(r[f.time]) + '</time><div>' + esc(r[f.text]) + '<div class="meta"><span class="who ' + (who === 'human' ? 'human' : '') + '">' + (who === 'human' ? 'Person' : 'Agent') + '</span>' + '<span>' + esc(r[f.actor]) + '</span>' + (f.link && r[f.link] ? show(f.entity, f.link, r) : '') + '</div></div></li>';
+      // The feed is a nav-reachable list: each line is its own record, so it needs its own
+      // one-level-down link, same as every other list screen, not only a link to what it is about.
+      return '<li><time>' + esc(r[f.time]) + '</time><div><a href="#' + esc(routeOf(f.entity, r)) + '">' + esc(r[f.text]) + '</a><div class="meta"><span class="who ' + (who === 'human' ? 'human' : '') + '">' + (who === 'human' ? 'Person' : 'Agent') + '</span>' + '<span>' + esc(r[f.actor]) + '</span>' + (f.link && r[f.link] ? show(f.entity, f.link, r) : '') + '</div></div></li>';
     }).join('') + '</ol>';
   }
 

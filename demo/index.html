@@ -2674,7 +2674,9 @@ table.matrix td { font-variant-numeric: tabular-nums; }
     if (!rows.length) return '<div class="empty">No activity in this sample.</div>';
     return '<ol class="feed">' + rows.map(function (r) {
       var who = r[f.kind] === 'human' ? 'human' : 'agent';
-      return '<li><time>' + esc(r[f.time]) + '</time><div>' + esc(r[f.text]) + '<div class="meta"><span class="who ' + (who === 'human' ? 'human' : '') + '">' + (who === 'human' ? 'Person' : 'Agent') + '</span>' + '<span>' + esc(r[f.actor]) + '</span>' + (f.link && r[f.link] ? show(f.entity, f.link, r) : '') + '</div></div></li>';
+      // The feed is a nav-reachable list: each line is its own record, so it needs its own
+      // one-level-down link, same as every other list screen, not only a link to what it is about.
+      return '<li><time>' + esc(r[f.time]) + '</time><div><a href="#' + esc(routeOf(f.entity, r)) + '">' + esc(r[f.text]) + '</a><div class="meta"><span class="who ' + (who === 'human' ? 'human' : '') + '">' + (who === 'human' ? 'Person' : 'Agent') + '</span>' + '<span>' + esc(r[f.actor]) + '</span>' + (f.link && r[f.link] ? show(f.entity, f.link, r) : '') + '</div></div></li>';
     }).join('') + '</ol>';
   }
 
@@ -3699,6 +3701,7 @@ table.matrix td { font-variant-numeric: tabular-nums; }
       (withControls ? '<code>plan ' + esc(src.plan_version || 'unversioned') +
         (src.plan_sha256 ? ' &middot; ' + esc(String(src.plan_sha256).slice(0, 8)) : '') + '</code>' : '') +
       (withControls && app.command_center_href ? '<a href="' + esc(app.command_center_href) + '">Back to the Command Center</a>' : '') +
+      (withControls ? '<button type="button" class="btn" id="reset-demo-btn">Reset demo</button>' : '') +
       '</span></div>';
   }
 
@@ -3735,6 +3738,9 @@ table.matrix td { font-variant-numeric: tabular-nums; }
   /** Read the hash, find the screen or the record it names, draw the frame, draw the page. */
   function render() {
     ACTIONS.length = 0;
+    // Recomputed on every render, not cached from boot: an action mutates a row in place, and a
+    // decision card or meter built from a stale PLAN would keep showing a decision already made.
+    try { PLAN = VISUAL.visualPlan(SPEC); } catch (err) { PLAN = null; }
     var hash = (location.hash || '').replace(/^#/, '');
     var firstNav = SPEC.nav && SPEC.nav[0] && SPEC.nav[0].items && SPEC.nav[0].items[0];
     CURRENT = hash || (firstNav ? firstNav.screen : TRUST_SCREEN);
@@ -3776,8 +3782,9 @@ table.matrix td { font-variant-numeric: tabular-nums; }
       '<main><div class="page">' + main + '</div></main>';
   }
 
-  /** Stand the engine up: index the rows, add the trust screen if the spec forgot to, go. */
-  function boot(spec) {
+  /** Index the rows and add the trust screen if the spec forgot to. No listeners: boot() and
+   *  resetDemo() both call this, and listeners must be wired exactly once. */
+  function loadSpec(spec) {
     SPEC = spec;
     ROWS = {};
     Object.keys(SPEC.entities || {}).forEach(function (k) { ROWS[k] = (SPEC.entities[k].rows || []).slice(); });
@@ -3788,7 +3795,25 @@ table.matrix td { font-variant-numeric: tabular-nums; }
       SPEC.nav = SPEC.nav.concat([{ group: 'Trust', items: [{ screen: TRUST_SCREEN, label: 'Trust timeline', icon: 'shield' }] }]);
     }
     try { PLAN = VISUAL.visualPlan(SPEC); } catch (err) { PLAN = null; }
+  }
+
+  var PRISTINE_SPEC_JSON = null;
+
+  /** Every action mutates a row in place, so the only clean way back to the start is to
+   *  re-parse the spec as it was at boot, never to patch the mutation away. */
+  function resetDemo() {
+    if (!PRISTINE_SPEC_JSON) return;
+    loadSpec(JSON.parse(PRISTINE_SPEC_JSON));
+    render();
+    toast('Demo reset to its original sample.');
+  }
+
+  /** Stand the engine up: index the rows, add the trust screen if the spec forgot to, go. */
+  function boot(spec) {
+    PRISTINE_SPEC_JSON = JSON.stringify(spec);
+    loadSpec(spec);
     document.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('#reset-demo-btn')) { resetDemo(); return; }
       var btn = ev.target.closest && ev.target.closest('[data-act]');
       if (btn) {
         var a = ACTIONS[Number(btn.getAttribute('data-act'))];
