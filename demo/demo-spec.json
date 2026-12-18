@@ -1697,7 +1697,7 @@
         {
           "id": "sac110",
           "name": "TLS 1.2+ enforced on public endpoints",
-          "passed": false,
+          "passed": true,
           "detail": "Checked against FIPS 140-2 validated cipher suites.",
           "run_at": "Dec 17, 6:06 AM"
         }
@@ -2002,7 +2002,7 @@
         {
           "id": "aa103",
           "user_id": "u102",
-          "method": "Password only",
+          "method": "Password + authenticator app",
           "mfa_used": true,
           "outcome": "failed",
           "attempted_at": "Dec 16, 8:50 AM"
@@ -2010,8 +2010,8 @@
         {
           "id": "aa104",
           "user_id": "u104",
-          "method": "Password only",
-          "mfa_used": false,
+          "method": "Password + SMS code",
+          "mfa_used": true,
           "outcome": "failed",
           "attempted_at": "Dec 16, 9:10 AM"
         },
