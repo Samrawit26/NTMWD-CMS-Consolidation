@@ -5,7 +5,7 @@
     "stories_total": 7,
     "stories_verified": 0,
     "criteria_total": 26,
-    "criteria_passed": 21,
+    "criteria_passed": 24,
     "points_awarded": 0
   },
   "stories": [
@@ -93,11 +93,28 @@
     },
     {
       "id": "STORY-013",
+      "release": "r0",
+      "acceptance_total": 3,
       "criteria": [
-        { "text": "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.", "passed": false },
-        { "text": "Given a user with invalid credentials, when they attempt to log in, then access is denied.", "passed": false },
-        { "text": "Trust: All authentication attempts are logged with timestamps and user IDs.", "passed": false }
+        { "text": "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.", "passed": true },
+        { "text": "Given a user with invalid credentials, when they attempt to log in, then access is denied.", "passed": true },
+        { "text": "Trust: All authentication attempts are logged with timestamps and user IDs.", "passed": true }
       ],
+      "files_touched": [
+        "src/auth/credentialStore.js",
+        "src/auth/identityProvider.js",
+        "src/auth/authenticate.js",
+        "src/auth/server.js",
+        "test/auth.test.js",
+        "test/auth-server.test.js",
+        "docs/stories/STORY-013.md"
+      ],
+      "tests_added": [
+        "test/auth.test.js",
+        "test/auth-server.test.js"
+      ],
+      "notes": "All 3 criteria confirmed against this build today: valid credentials authenticate, invalid credentials are denied, and every attempt (granted or denied) is logged with a userId and timestamp. Identity-provider check is an in-memory demo stand-in (no NTMWD LDAP/SSO access in this environment), wrapped in a real timeout + capped-retry mechanism per CLAUDE.md; see docs/stories/STORY-013.md.",
+      "updated_at": "2026-12-20T00:00:00.000Z",
       "verification": null
     }
   ]

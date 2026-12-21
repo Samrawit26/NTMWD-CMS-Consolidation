@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-013",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-20T00:00:00Z",
+  "sourceCommitSha": "d026788dd7c66f384d473ba4c7e955bd000245cd",
+  "factProposals": [
+    {
+      "dimension": "security_context",
+      "value": "Authentication attempts are logged with a user ID, a granted/denied outcome, and a timestamp, for every outcome including provider timeouts and provider unavailability.",
+      "evidence": "src/auth/authenticate.js"
+    },
+    {
+      "dimension": "integrations",
+      "value": "The identity-provider call is wrapped in an explicit timeout and a capped retry count before surfacing as unavailable, rather than waiting indefinitely.",
+      "evidence": "src/auth/identityProvider.js"
+    },
+    {
+      "dimension": "systems",
+      "value": "Authentication is exposed as a POST /login HTTP endpoint returning distinct status codes for authenticated, invalid credentials, timeout, and service-unavailable outcomes.",
+      "evidence": "src/auth/server.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Use a small in-memory demo credential store instead of a real NTMWD LDAP/SSO connection.",
+      "rationale": "no credentials or network access to NTMWD's real identity provider are available in this build",
+      "evidence": "src/auth/credentialStore.js"
+    },
+    {
+      "statement": "Do not retry a timed-out identity-provider call, but do retry a capped number of times on other failures before reporting service_unavailable.",
+      "rationale": "retrying a stalled call would stack up more unbounded waits; retrying a distinct failure a bounded number of times before giving up matches CLAUDE.md's timeout-and-capped-retry rule without ever waiting forever",
+      "evidence": "src/auth/identityProvider.js"
+    },
+    {
+      "statement": "Reuse the audit-log module built for STORY-001 (createAuditLog) for authentication-attempt logging instead of building a third logging mechanism.",
+      "rationale": "STORY-001 and STORY-002 already share one append-only, timestamped log module; authentication attempts are the same kind of event",
+      "evidence": "src/auth/server.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "credentialStore.js is a demo stand-in with two fixture users; it is not NTMWD's real LDAP/SSO directory.",
+      "evidence": "src/auth/credentialStore.js"
+    },
+    {
+      "statement": "The authentication audit log is in-memory only; nothing persists it across process restarts.",
+      "evidence": "src/auth/server.js"
+    },
+    {
+      "statement": "No session token or cookie is issued after a successful login; this story only covers the authenticate step.",
+      "evidence": "src/auth/server.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "test/auth.test.js"
+    },
+    {
+      "kind": "test",
+      "ref": "test/auth-server.test.js"
+    },
+    {
+      "kind": "commit",
+      "ref": "d026788dd7c66f384d473ba4c7e955bd000245cd"
+    }
+  ],
+  "measurementEvents": []
+}
