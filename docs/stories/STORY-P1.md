@@ -129,3 +129,36 @@ a search problem — the source document is in hand and committed, and the numbe
 are read directly off it. The one residual flag for whoever drafts the proposal next:
 the due date is **December 21, 2026, 10:00 AM Central** — this orientation surfaces that
 as an urgent fact, not a drafting task of its own.
+
+## Update — 2026-12-21: solicitation CANCELLED on the Bonfire portal
+
+The project owner reports checking the official Bonfire listing for this opportunity —
+**NTMWD Bonfire project 263472**, the portal record for RFP No. 27-025-P, "Website
+Development and Support" — directly. The listing now shows status **CANCELLED**, and
+the portal states **submissions are no longer being accepted**.
+
+This is recorded here as the project owner's direct, first-hand report. An attempt in
+this session to fetch `https://ntmwd.bonfirehub.com/opportunities/263472` independently
+returned HTTP 403 (the portal requires an authenticated session), so this update cannot
+be corroborated by a second, independent fetch from here — per this story's own trust
+rule, that limitation is stated rather than papered over with an unverified "confirmed."
+
+**What this does and does not change:**
+
+- Criteria 1–3 above are unaffected and remain `true` — they concern facts read
+  directly off the RFP packet itself (the rubric, the forms, the one stated page
+  limit), and the packet's own content has not changed. The orientation this story
+  performed was accurate as of the document it read.
+- What has changed is the opportunity's live status on the issuing portal, as of
+  **2026-12-21**, the same day the packet's own stated due date
+  (**December 21, 2026, 10:00 AM Central**) fell. The solicitation this packet
+  describes is no longer open for submission.
+- **This should block any proposal-drafting work in r1** until the project owner
+  confirms next steps (e.g., a re-bid, an amended solicitation, or the pursuit being
+  dropped). Continuing to draft a proposal against a cancelled solicitation would not
+  serve the project.
+
+**Residual flag for whoever picks this up next:** get this cancellation confirmed a
+second way if possible (a screenshot of the Bonfire listing, or an email/notice from
+NTMWD procurement), since this session could not reach the portal itself to verify it
+independently.

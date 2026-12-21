@@ -88,8 +88,8 @@
         "docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf"
       ],
       "tests_added": [],
-      "notes": "All 3 criteria now confirmed. The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (Evaluation Criteria, 20/30/30/20 weighting), required forms (Proposal Response Forms + Checklist), and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. Where the document is silent on further page limits, that silence is stated, not filled in. Proposal due 2026-12-21 10:00 AM Central -- flagged as urgent, not a task of this story.",
-      "updated_at": "2026-12-20T00:00:00.000Z",
+      "notes": "All 3 criteria confirmed (facts read directly off the RFP packet; unaffected by the update below). The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (Evaluation Criteria, 20/30/30/20 weighting), required forms (Proposal Response Forms + Checklist), and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. Where the document is silent on further page limits, that silence is stated, not filled in. UPDATE 2026-12-21: project owner reports the NTMWD Bonfire listing for this opportunity (project 263472) now shows CANCELLED and the portal no longer accepts submissions -- reported first-hand by the project owner; an independent fetch attempt from this session got HTTP 403 (auth required) and could not corroborate it. This should block any r1 proposal-drafting work pending the project owner's confirmation of next steps. See docs/stories/STORY-P1.md for the full update.",
+      "updated_at": "2026-12-21T00:00:00.000Z",
       "verification": null
     },
     {
