@@ -25,7 +25,7 @@ Both exist on disk in this repository exactly as `docs/STORIES.md` describes the
 r0's own stated goal — "A running Command Center and a connected demo" — is met. P1 has
 what it needs from R0 to be unblocked.
 
-## What this orientation could not confirm
+## What this orientation could not confirm (as of 2026-12-19)
 
 **Criterion 2 — naming the scoring rubric, required forms, and page limits from the
 solicitation blueprint: NOT CONFIRMED. Blocked.**
@@ -54,22 +54,78 @@ scoring rubric, form, or page limit is named here, because none was found in a r
 source. Inventing one to make this story look complete would be exactly what the trust
 criterion forbids.
 
-## What is needed to unblock criterion 2
+## Update — 2026-12-20: the real solicitation was supplied, criterion 2 confirmed
 
-One of:
+The project owner uploaded the actual RFP packet. It is now committed in this repo at
+`docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf` (unblock option 1
+from the prior update, below). This is option 1 from "What is needed to unblock
+criterion 2" below, resolved directly — not option 3 (r1 was simply unscoped); r1 was
+unscoped in this repo because the source document had not reached it yet.
 
-1. The actual solicitation/RFP document (a file, an upload, or a direct link) that
-   states the scoring rubric, the required forms, and the page limits, or
-2. Working access to whatever system exposes `buildProposalBlueprint` /
-   `reanalyzeProposalBlueprint` — this is not GitHub and not this repository; it is
-   most likely the Colaberry Enterprise portal's pursuit/Tab Board material, which this
-   session cannot currently reach, or
-3. Confirmation that r1 genuinely has not been scoped yet, in which case criterion 2
-   cannot be met until that scoping happens — not a gap in this orientation.
+**RFP No. 27-025-P, "Website Development and Support."** Everything below is quoted or
+summarized directly from that PDF, page references to the PDF's own pagination.
+
+**⚠ Proposal Due Date and Time: Monday, December 21, 2026, 10:00 AM Central** (packet
+cover page and Solicitation Summary §2). Submittals go electronically to
+`ntmwd.bonfirehub.com`, or as a signed, sealed hard copy to NTMWD Procurement at 501 E.
+Brown Street, Wylie, TX 75098. Late proposals are rejected unopened — no exception.
+
+**Scoring rubric (Evaluation Criteria, p.12):**
+
+| Criterion | Covers | Weight |
+|---|---|---|
+| Company Overview, Qualifications and Personnel Experience | Sections 1–2 | 20% |
+| Methodology and Approach | Sections 3–4 | 30% |
+| Prior Experience Completing Similar Projects | Section 5 | 30% |
+| Price | — | 20% |
+
+**Required forms (Proposal Response Forms, p.29–35, plus the Proposal Checklist on
+p.11):** Proposal Pricing Form(s); Cooperative Purchasing Provision (acceptance
+optional); Insurance Review Verification; Subcontractor Agreement Verification;
+Organizational Summary Information (with a current W-9); Insurance Affidavit; Vendor
+Supplemental Information; Proposal Endorsement Form (must be signed to be considered
+responsive); Prohibition on Contracts with Companies Boycotting Energy Companies
+(Texas Gov't Code Ch. 809 certification); Prohibition on Contracts with Companies that
+Discriminate Against Firearm & Ammunition Industries (Texas Gov't Code Ch. 2274
+certification). Also required, ahead of these: a signed Cover Letter, Table of
+Contents, Disclosure Statements, signed acknowledgement of any issued addenda, and a
+completed copy of the Proposal Checklist itself (p.11).
+
+**Page limits — only one is stated in the document.** The Cover Letter has an explicit
+**1-page limit** (p.5). No other section carries a stated page limit anywhere in the
+packet; this orientation does not invent one where the source is silent. Format rules
+that do apply across the whole proposal (p.4): 10-point minimum font, 8.5"×11" paper,
+1" margins, single- or double-sided, single-spaced, numeric index tabs per section,
+uniquely numbered pages within each section.
+
+**Cross-check against this repo's own requirements:** the RFP's scope of work is, point
+for point, where `.colaberry/plan.json`'s 18 requirements came from — e.g. REQ-009
+("identification and authentication mechanisms that integrate with NTMWD's existing
+network technologies") is Section 4's own line: *"Offeror shall describe identification
+and authentication requirements for the system and describe integration with NTMWD
+network technologies. If the proposed system is to be hosted outside of the NTMWD
+network access can be used through single sign-on (SSO) integration with multi-factor
+authentication (MFA)"* (p.7) — which is exactly what STORY-013's walking skeleton
+demonstrates. REQ-010 (SharePoint Internal Portal), REQ-004 (performance/caching/image
+optimization), REQ-007/013/018 (FIPS 140-2, NIST SP 800-53 moderate, MFA/audit
+logging/incident response) all trace the same way. This is strong independent
+confirmation that the requirements already in this repo are not invented — they are
+drawn from the real solicitation, now itself on disk.
+
+### Acceptance criteria — now ticked `true` in `.colaberry/progress.json`
+
+1. **R1 unblocked, points to R0's Command Center and demo** — already confirmed above.
+2. **Scoring rubric, required forms, and page limits named** — confirmed above, directly
+   from `docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf`, now
+   committed in this repo.
+3. **Trust: cites the real solicitation, invents nothing** — every figure above is
+   quoted or paraphrased with a page cite from the real PDF; where the document is
+   silent (page limits beyond the cover letter), that silence is stated, not filled in.
 
 ## Confidence
 
-**100%** that criterion 1 is met, on the evidence above. **0%** — not low, zero — on
-criterion 2, because there is nothing to be confident about yet: the source document
-has not been located, and no number has been produced to be confident in. This is an
-orientation story, not a drafting story, and it ends here rather than past this point.
+**100%** on all three criteria. Criterion 1 was always solid. Criterion 2 is no longer
+a search problem — the source document is in hand and committed, and the numbers above
+are read directly off it. The one residual flag for whoever drafts the proposal next:
+the due date is **December 21, 2026, 10:00 AM Central** — this orientation surfaces that
+as an urgent fact, not a drafting task of its own.

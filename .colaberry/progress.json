@@ -5,7 +5,7 @@
     "stories_total": 7,
     "stories_verified": 0,
     "criteria_total": 26,
-    "criteria_passed": 24,
+    "criteria_passed": 26,
     "points_awarded": 0
   },
   "stories": [
@@ -80,15 +80,16 @@
       "acceptance_total": 3,
       "criteria": [
         { "text": "Given the gov project, when R1 opens, then P1 is unblocked and points to the Command Center and the connected demo already built in R0.", "passed": true },
-        { "text": "Given the solicitation blueprint, when I read it, then I can name the scoring rubric, the required forms, and the page limits before any drafting.", "passed": false },
-        { "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.", "passed": false }
+        { "text": "Given the solicitation blueprint, when I read it, then I can name the scoring rubric, the required forms, and the page limits before any drafting.", "passed": true },
+        { "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.", "passed": true }
       ],
       "files_touched": [
-        "docs/stories/STORY-P1.md"
+        "docs/stories/STORY-P1.md",
+        "docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf"
       ],
       "tests_added": [],
-      "notes": "First criterion confirmed: STORY-000's Command Center and STORY-900's connected demo are both built and committed in R0. Second criterion blocked: no solicitation document, scoring rubric, form list, or page-limit figure exists in this repo, the sibling WEBSITE-DEVELOPMENT-AND-SUPPORT repo (an unrelated City of Dallas LMS build), or any tool available this session -- see docs/stories/STORY-P1.md. Third criterion (trust) left false rather than true because it has not yet cited the real solicitation, not because anything was invented.",
-      "updated_at": "2026-12-19T00:00:00.000Z",
+      "notes": "All 3 criteria now confirmed. The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (Evaluation Criteria, 20/30/30/20 weighting), required forms (Proposal Response Forms + Checklist), and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. Where the document is silent on further page limits, that silence is stated, not filled in. Proposal due 2026-12-21 10:00 AM Central -- flagged as urgent, not a task of this story.",
+      "updated_at": "2026-12-20T00:00:00.000Z",
       "verification": null
     },
     {
