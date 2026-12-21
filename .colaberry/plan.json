@@ -32,7 +32,11 @@
       "Trust: Ensure audit logs capture all security protocol applications."
     ] },
     { "id": "STORY-012", "title": "Migrate Existing Content to New Site", "release": "r0", "narrative": null, "due_on": "2026-12-04", "due_baseline_on": "2026-12-04", "points_possible": null, "owner_agent": "Content Management Team", "acceptance_criteria": [] },
-    { "id": "STORY-013", "title": "Integrate Identification and Authentication Mechanisms", "release": "r0", "narrative": null, "due_on": "2026-12-05", "due_baseline_on": "2026-12-05", "points_possible": null, "owner_agent": "IT Security Team", "acceptance_criteria": [] },
+    { "id": "STORY-013", "title": "Integrate Identification and Authentication Mechanisms", "release": "r0", "narrative": null, "due_on": "2026-12-05", "due_baseline_on": "2026-12-05", "points_possible": null, "owner_agent": "IT Security Team", "acceptance_criteria": [
+      "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.",
+      "Given a user with invalid credentials, when they attempt to log in, then access is denied.",
+      "Trust: All authentication attempts are logged with timestamps and user IDs."
+    ] },
 
     { "id": "STORY-004", "title": "Enhance Site Performance", "release": "r2", "narrative": null, "due_on": "2026-12-07", "due_baseline_on": "2026-12-07", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
     { "id": "STORY-005", "title": "Enable Remote Management Access", "release": "r2", "narrative": null, "due_on": "2026-12-08", "due_baseline_on": "2026-12-08", "points_possible": null, "owner_agent": "Administrator", "acceptance_criteria": [] },

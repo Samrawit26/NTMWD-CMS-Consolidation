@@ -2,9 +2,9 @@
   "schema_version": 2,
   "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it. `verification` is written by the platform once it has checked this repo; leave it null here.",
   "totals": {
-    "stories_total": 6,
+    "stories_total": 7,
     "stories_verified": 0,
-    "criteria_total": 23,
+    "criteria_total": 26,
     "criteria_passed": 21,
     "points_awarded": 0
   },
@@ -89,6 +89,15 @@
       "tests_added": [],
       "notes": "First criterion confirmed: STORY-000's Command Center and STORY-900's connected demo are both built and committed in R0. Second criterion blocked: no solicitation document, scoring rubric, form list, or page-limit figure exists in this repo, the sibling WEBSITE-DEVELOPMENT-AND-SUPPORT repo (an unrelated City of Dallas LMS build), or any tool available this session -- see docs/stories/STORY-P1.md. Third criterion (trust) left false rather than true because it has not yet cited the real solicitation, not because anything was invented.",
       "updated_at": "2026-12-19T00:00:00.000Z",
+      "verification": null
+    },
+    {
+      "id": "STORY-013",
+      "criteria": [
+        { "text": "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.", "passed": false },
+        { "text": "Given a user with invalid credentials, when they attempt to log in, then access is denied.", "passed": false },
+        { "text": "Trust: All authentication attempts are logged with timestamps and user IDs.", "passed": false }
+      ],
       "verification": null
     }
   ]
