@@ -162,3 +162,17 @@ rule, that limitation is stated rather than papered over with an unverified "con
 second way if possible (a screenshot of the Bonfire listing, or an email/notice from
 NTMWD procurement), since this session could not reach the portal itself to verify it
 independently.
+
+## Correction — 2026-12-21: the listing is still open
+
+The project owner checked the Bonfire portal directly and reports RFP No. 27-025-P
+(project 263472) is **still open** — the prior "CANCELLED" report above does not hold.
+Source of the discrepancy is not established (a stale screen, a different listing, or
+a status that changed back); either way, this session treats the project owner's direct
+portal check as the current fact over the earlier second-hand report.
+
+**What this means:** the block on r1 proposal-drafting work from the update above is
+lifted. The solicitation is live, and the due date/time already named in this story —
+**December 21, 2026, 10:00 AM Central** — governs. Whoever picks this up next should
+confirm with the project owner what time it is relative to that deadline before
+treating any drafting work as still useful.

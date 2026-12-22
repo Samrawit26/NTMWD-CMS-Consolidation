@@ -782,8 +782,8 @@
         "docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf"
       ],
       "tests_added": [],
-      "notes": "All 3 criteria confirmed. The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (20/30/30/20 weighting), required forms, and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. STORY-P1 is a pursuit/orientation story, not part of the platform's numbered build plan, so it is maintained here by hand rather than synced by the build pipeline.",
-      "updated_at": "2026-12-20T00:00:00.000Z",
+      "notes": "All 3 criteria confirmed (facts read directly off the RFP packet, unaffected by the portal-status back-and-forth below). The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (20/30/30/20 weighting), required forms, and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. UPDATE 2026-12-21 08:58: project owner reported the Bonfire listing (project 263472) showing CANCELLED; this session's own fetch hit a 403 auth wall and could not corroborate it. CORRECTION 2026-12-21 (later): project owner checked Bonfire directly and reports the listing is still open -- the cancellation report does not hold. Due date/time (2026-12-21 10:00 AM Central) governs; confirm current time against it before relying on any drafting work. STORY-P1 is a pursuit/orientation story, not part of the platform's numbered build plan, so it is maintained here by hand rather than synced by the build pipeline.",
+      "updated_at": "2026-12-21T00:00:00.000Z",
       "verification": null
     }
   ]
