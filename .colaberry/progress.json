@@ -219,21 +219,28 @@
       "criteria": [
         {
           "text": "Given remote access, when accessed, then the CMS is manageable from any location.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an unauthorized remote access attempt, when detected, then it is blocked.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: Ensure remote access logs capture all access attempts.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "src/remote-access/server.js",
+        "src/access-control/roles.js",
+        "test/remote-access-server.test.js",
+        "docs/stories/STORY-005.md"
+      ],
+      "tests_added": [
+        "test/remote-access-server.test.js"
+      ],
+      "notes": "Built on STORY-002/003's existing access-control and audit-log machinery rather than a parallel mechanism. 'Remote' is scoped as no IP/origin restriction -- the server binds all interfaces and the only gate is a new remote_manage action in roles.js, granted to admin only, checked via the existing authorizeAndLog. All 3 criteria verified against this build: (1) an admin reaches GET /manage/status regardless of X-Forwarded-For origin (location is not the gate, role is); (2) a non-admin or missing-role request is denied with 403; (3) every attempt -- granted, denied, and a malformed/dropped connection via the server's clientError handler -- lands in the audit log, so logging covers failure paths too, not just clean requests. Same standing limitation as STORY-002: role is a self-reported x-user-role header, no real identity provider wired to it yet. 61/61 tests passing.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "not_started",
         "criteria_passed": 0,

@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given remote access, when accessed, then the CMS is manageable from any location.
-- [ ] Given an unauthorized remote access attempt, when detected, then it is blocked.
-- [ ] Trust: Ensure remote access logs capture all access attempts.
+- [x] Given remote access, when accessed, then the CMS is manageable from any location.
+- [x] Given an unauthorized remote access attempt, when detected, then it is blocked.
+- [x] Trust: Ensure remote access logs capture all access attempts.
 
 When every box above is ticked, stop and show the demo.
