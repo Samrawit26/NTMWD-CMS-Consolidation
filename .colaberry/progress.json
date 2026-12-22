@@ -2,14 +2,14 @@
   "schema_version": 2,
   "project": "NTMWD CMS Consolidation",
   "totals": {
-    "stories_total": 20,
-    "stories_verified": 6,
+    "stories_total": 19,
+    "stories_verified": 8,
     "stories_submitted": 0,
-    "stories_in_progress": 1,
-    "stories_not_started": 12,
-    "criteria_total": 65,
+    "stories_in_progress": 11,
+    "stories_not_started": 0,
+    "criteria_total": 62,
     "criteria_passed": 29,
-    "points_awarded": 252
+    "points_awarded": 336
   },
   "stories": [
     {
@@ -197,19 +197,15 @@
       "notes": "Wording fix: an earlier session wrote this story's acceptance criteria into plan.json/progress.json in its own phrasing (REQ-004's three techniques restated as Given/When/Then), since plan.json had none, unlike every r0 story. A later platform sync brought in the platform's own canonical wording for these same three criteria but could not carry the earlier session's passed:true forward, because progress.json only matches passed flags by exact criterion text -- so real, tested work showed as unconfirmed. Fixed by adopting the canonical wording in plan.json and re-verifying each one against the current build, adding code/tests where the literal wording needed more than was already proven: (1) 'site speed improves by 20%' -- added an explicit test asserting the cached response is at least 20% faster than the backend call it replaces (test/performance-cache.test.js); previously only 'faster' was asserted, not a quantified figure. (2) 'optimized for faster loading' -- unchanged from before: optimizeImage() produces a smaller, content-preserving downsample (src/performance/imageOptimizer.js). (3) 'performance metrics are logged before and after enhancements' -- cachedFetch.js now records a performance_metric audit entry (key, servedFrom, elapsedMs) on both the backend path (before the cache has anything stored) and the cache path (after it does), wired through server.js and covered by a new trust test; the image optimizer already logged originalBytes/savedBytes as its own before/after metric. All 3 criteria now genuinely pass against this build (55/55 tests, including 2 new ones). Backend and image-codec access remain timed/placeholder stand-ins (no NTMWD datastore or image-codec library in this environment), the same gap as STORY-001/013.",
       "updated_at": "2026-12-21T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
+        "verified_at": "2026-12-22T20:00:41.215Z",
         "commit_sha": "06a841e4d3c320b85252e9b4107aba20e5b4d197",
         "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/06a841e4d3c320b85252e9b4107aba20e5b4d197",
         "commit_at": "2026-12-22T02:19:49Z",
-        "points_awarded": null,
-        "outstanding": [
-          "Given the CMS, when performance enhancements are applied, then site speed improves by 20%.",
-          "Given a large image, when loaded, then it is optimized for faster loading.",
-          "Trust: Ensure performance metrics are logged before and after enhancements."
-        ]
+        "points_awarded": 42,
+        "outstanding": []
       }
     },
     {
@@ -242,19 +238,15 @@
       "notes": "Built on STORY-002/003's existing access-control and audit-log machinery rather than a parallel mechanism. 'Remote' is scoped as no IP/origin restriction -- the server binds all interfaces and the only gate is a new remote_manage action in roles.js, granted to admin only, checked via the existing authorizeAndLog. All 3 criteria verified against this build: (1) an admin reaches GET /manage/status regardless of X-Forwarded-For origin (location is not the gate, role is); (2) a non-admin or missing-role request is denied with 403; (3) every attempt -- granted, denied, and a malformed/dropped connection via the server's clientError handler -- lands in the audit log, so logging covers failure paths too, not just clean requests. Same standing limitation as STORY-002: role is a self-reported x-user-role header, no real identity provider wired to it yet. 61/61 tests passing.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "not_started",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given remote access, when accessed, then the CMS is manageable from any location.",
-          "Given an unauthorized remote access attempt, when detected, then it is blocked.",
-          "Trust: Ensure remote access logs capture all access attempts."
-        ]
+        "verified_at": "2026-12-22T21:24:27.481Z",
+        "commit_sha": "bdbba0b693f90124712013d1e36e1ce9b506e86f",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/bdbba0b693f90124712013d1e36e1ce9b506e86f",
+        "commit_at": "2026-12-22T21:24:03Z",
+        "points_awarded": 42,
+        "outstanding": []
       }
     },
     {
@@ -280,7 +272,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -318,7 +310,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -356,7 +348,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -394,7 +386,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -432,7 +424,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -470,7 +462,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -508,7 +500,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -591,7 +583,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -629,7 +621,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -667,7 +659,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -705,7 +697,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -774,24 +766,6 @@
         "points_awarded": 42,
         "outstanding": []
       }
-    },
-    {
-      "id": "STORY-P1",
-      "release": null,
-      "acceptance_total": 3,
-      "criteria": [
-        { "text": "Given the gov project, when R1 opens, then P1 is unblocked and points to the Command Center and the connected demo already built in R0.", "passed": true },
-        { "text": "Given the solicitation blueprint, when I read it, then I can name the scoring rubric, the required forms, and the page limits before any drafting.", "passed": true },
-        { "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.", "passed": true }
-      ],
-      "files_touched": [
-        "docs/stories/STORY-P1.md",
-        "docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf"
-      ],
-      "tests_added": [],
-      "notes": "All 3 criteria confirmed (facts read directly off the RFP packet, unaffected by the portal-status back-and-forth below). The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (20/30/30/20 weighting), required forms, and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. UPDATE 2026-12-21 08:58: project owner reported the Bonfire listing (project 263472) showing CANCELLED; this session's own fetch hit a 403 auth wall and could not corroborate it. CORRECTION 2026-12-21 (later): project owner checked Bonfire directly and reports the listing is still open -- the cancellation report does not hold. Due date/time (2026-12-21 10:00 AM Central) governs; confirm current time against it before relying on any drafting work. STORY-P1 is a pursuit/orientation story, not part of the platform's numbered build plan, so it is maintained here by hand rather than synced by the build pipeline.",
-      "updated_at": "2026-12-21T00:00:00.000Z",
-      "verification": null
     }
   ]
 }
