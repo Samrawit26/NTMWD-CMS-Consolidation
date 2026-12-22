@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-004",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-21T00:00:00Z",
+  "sourceCommitSha": null,
+  "factProposals": [
+    {
+      "dimension": "performance",
+      "value": "A repeated request for the same resource is served from an in-memory TTL cache without recomputing it, and is measurably faster than the first request.",
+      "evidence": "src/performance/cachedFetch.js"
+    },
+    {
+      "dimension": "performance",
+      "value": "Images are optimized by a real nearest-neighbour downsample that reduces pixel count at a requested scale while preserving content.",
+      "evidence": "src/performance/imageOptimizer.js"
+    },
+    {
+      "dimension": "integrations",
+      "value": "The backend fetch behind the cache is wrapped in an explicit timeout and a capped retry count before surfacing as unavailable, rather than waiting indefinitely.",
+      "evidence": "src/performance/cachedFetch.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Write STORY-004's acceptance criteria into plan.json as a direct Given/When/Then restatement of REQ-004's three named techniques, rather than leaving the story ungradable or inventing unrelated scope.",
+      "rationale": "plan.json's acceptance_criteria for STORY-004 was empty, unlike every r0 story; REQ-004 itself is fully specified by the project owner already, so this is a mechanical translation, the same move every sibling story's criteria already made from its own requirement text",
+      "evidence": ".colaberry/plan.json"
+    },
+    {
+      "statement": "Use a timed stand-in for NTMWD's real content backend instead of a real datastore connection, and operate the image optimizer on a raw pixel array instead of a decoded photo.",
+      "rationale": "no credentials, network access, or an installed image-codec library are available in this build, the same kind of gap STORY-001 and STORY-013 hit for their own external systems",
+      "evidence": "src/performance/backend.js"
+    },
+    {
+      "statement": "Do not retry a timed-out backend call, but do retry a capped number of times on other failures before reporting service_unavailable.",
+      "rationale": "retrying a stalled call would stack up more unbounded waits; a bounded retry on a distinct failure matches CLAUDE.md's timeout-and-capped-retry rule without ever waiting forever",
+      "evidence": "src/performance/cachedFetch.js"
+    },
+    {
+      "statement": "Reuse the audit-log module built for STORY-001 (createAuditLog) for cache and image-optimization logging instead of a fourth logging mechanism.",
+      "rationale": "STORY-001/002/003/013 already share one append-only, timestamped log module; caching and image-optimization events are the same kind of event",
+      "evidence": "src/performance/auditedCache.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "backend.js is a timed stand-in; it is not NTMWD's real content datastore or origin server.",
+      "evidence": "src/performance/backend.js"
+    },
+    {
+      "statement": "imageOptimizer.js resizes a raw RGB pixel array; there is no real JPEG/PNG/WebP decode or encode step, since no image-codec library is installed in this environment.",
+      "evidence": "src/performance/imageOptimizer.js"
+    },
+    {
+      "statement": "The performance audit log is in-memory only; nothing persists it across process restarts.",
+      "evidence": "src/performance/server.js"
+    },
+    {
+      "statement": "Two concurrent cache misses for the same key both call the backend; there is no shared in-flight request to prevent a cache-stampede.",
+      "evidence": "src/performance/cachedFetch.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "test", "ref": "test/performance-cache.test.js" },
+    { "kind": "test", "ref": "test/performance-image-optimizer.test.js" },
+    { "kind": "test", "ref": "test/performance-server.test.js" }
+  ],
+  "measurementEvents": []
+}

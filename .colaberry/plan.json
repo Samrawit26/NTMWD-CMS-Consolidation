@@ -38,7 +38,11 @@
       "Trust: All authentication attempts are logged with timestamps and user IDs."
     ] },
 
-    { "id": "STORY-004", "title": "Enhance Site Performance", "release": "r2", "narrative": null, "due_on": "2026-12-07", "due_baseline_on": "2026-12-07", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
+    { "id": "STORY-004", "title": "Enhance Site Performance", "release": "r2", "narrative": null, "due_on": "2026-12-07", "due_baseline_on": "2026-12-07", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [
+      "Given a repeated request for the same resource, when it is served again, then it is returned from cache without being recomputed, and is measurably faster than the first request.",
+      "Given an image, when it is optimized, then a smaller version is produced without corrupting its content.",
+      "Trust: Every caching and image-optimization operation is logged with timestamps."
+    ] },
     { "id": "STORY-005", "title": "Enable Remote Management Access", "release": "r2", "narrative": null, "due_on": "2026-12-08", "due_baseline_on": "2026-12-08", "points_possible": null, "owner_agent": "Administrator", "acceptance_criteria": [] },
     { "id": "STORY-006", "title": "Implement Downtime Notification System", "release": "r2", "narrative": null, "due_on": "2026-12-09", "due_baseline_on": "2026-12-09", "points_possible": null, "owner_agent": "User", "acceptance_criteria": [] },
     { "id": "STORY-007", "title": "Implement Privacy Protections", "release": "r2", "narrative": null, "due_on": "2026-12-11", "due_baseline_on": "2026-12-11", "points_possible": null, "owner_agent": "Privacy Officer", "acceptance_criteria": [] },

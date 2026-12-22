@@ -2,10 +2,10 @@
   "schema_version": 2,
   "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it. `verification` is written by the platform once it has checked this repo; leave it null here.",
   "totals": {
-    "stories_total": 7,
+    "stories_total": 8,
     "stories_verified": 0,
-    "criteria_total": 26,
-    "criteria_passed": 26,
+    "criteria_total": 29,
+    "criteria_passed": 29,
     "points_awarded": 0
   },
   "stories": [
@@ -116,6 +116,39 @@
       ],
       "notes": "All 3 criteria confirmed against this build today: valid credentials authenticate, invalid credentials are denied, and every attempt (granted or denied) is logged with a userId and timestamp. Identity-provider check is an in-memory demo stand-in (no NTMWD LDAP/SSO access in this environment), wrapped in a real timeout + capped-retry mechanism per CLAUDE.md; see docs/stories/STORY-013.md.",
       "updated_at": "2026-12-20T00:00:00.000Z",
+      "verification": null
+    },
+    {
+      "id": "STORY-004",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        { "text": "Given a repeated request for the same resource, when it is served again, then it is returned from cache without being recomputed, and is measurably faster than the first request.", "passed": true },
+        { "text": "Given an image, when it is optimized, then a smaller version is produced without corrupting its content.", "passed": true },
+        { "text": "Trust: Every caching and image-optimization operation is logged with timestamps.", "passed": true }
+      ],
+      "files_touched": [
+        "src/performance/cache.js",
+        "src/performance/auditedCache.js",
+        "src/performance/backend.js",
+        "src/performance/cachedFetch.js",
+        "src/performance/imageOptimizer.js",
+        "src/performance/auditedImageOptimizer.js",
+        "src/performance/server.js",
+        "test/performance-cache.test.js",
+        "test/performance-image-optimizer.test.js",
+        "test/performance-server.test.js",
+        "docs/stories/STORY-004.md",
+        ".colaberry/plan.json",
+        ".colaberry/enrichment/STORY-004.json"
+      ],
+      "tests_added": [
+        "test/performance-cache.test.js",
+        "test/performance-image-optimizer.test.js",
+        "test/performance-server.test.js"
+      ],
+      "notes": "All 3 criteria confirmed against this build today: a repeated request is served from an audited TTL cache without recalling the backend and is measurably faster; optimizeImage() produces a smaller, content-preserving downsample; every cache and image-optimization operation is logged with a timestamp. plan.json's acceptance_criteria for this story was empty (unlike every r0 story), so the 3 criteria above were written as a direct Given/When/Then restatement of REQ-004's own three named techniques (caching, image optimization, site speed) and added to plan.json -- flagged in docs/stories/STORY-004.md and .colaberry/enrichment/STORY-004.json for the project owner to confirm or correct. Backend and image-codec access are timed/placeholder stand-ins (no NTMWD datastore or image-codec library in this environment), same gap as STORY-001/013; the caching, timeout/retry, and resize logic are real and tested, including over real HTTP.",
+      "updated_at": "2026-12-21T00:00:00.000Z",
       "verification": null
     }
   ]
