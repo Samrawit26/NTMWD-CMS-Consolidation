@@ -1,4 +1,4 @@
-<!-- COLABERRY:BEGIN -->
+<!-- COLABERRY:BEGIN — managed by the build pipeline. Edits inside this block are overwritten. -->
 # CLAUDE.md — NTMWD CMS Consolidation
 
 Conventions for this build. Claude Code reads this automatically.
@@ -50,6 +50,10 @@ unverified, and it will tell you which half is missing.
 2. Commit, naming the story in a trailer, e.g. `STORY-001: add the roster endpoint`
    with `Story: STORY-001` on its own line below. The commit must change at least one
    file. Then push — the platform reads pushed commits, not your working tree.
+
+## This repo
+
+https://github.com/Samrawit26/NTMWD-CMS-Consolidation
 
 ## The `.colaberry/` files
 

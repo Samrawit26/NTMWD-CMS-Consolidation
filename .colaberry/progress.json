@@ -1,131 +1,178 @@
 {
   "schema_version": 2,
-  "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it. `verification` is written by the platform once it has checked this repo; leave it null here.",
+  "project": "NTMWD CMS Consolidation",
   "totals": {
-    "stories_total": 8,
-    "stories_verified": 0,
-    "criteria_total": 29,
-    "criteria_passed": 29,
-    "points_awarded": 0
+    "stories_total": 19,
+    "stories_verified": 6,
+    "stories_submitted": 0,
+    "stories_in_progress": 1,
+    "stories_not_started": 12,
+    "criteria_total": 62,
+    "criteria_passed": 23,
+    "points_awarded": 252
   },
   "stories": [
     {
       "id": "STORY-000",
+      "release": null,
+      "acceptance_total": 5,
       "criteria": [
-        { "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.", "passed": true },
-        { "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.", "passed": true },
-        { "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.", "passed": true },
-        { "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.", "passed": true },
-        { "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.", "passed": true }
+        {
+          "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "passed": true
+        },
+        {
+          "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "passed": true
+        },
+        {
+          "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "passed": true
+        },
+        {
+          "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "passed": true
+        },
+        {
+          "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.",
+          "passed": true
+        }
       ],
-      "verification": null
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 5,
+        "criteria_total": 5,
+        "verified_at": "2026-12-17T04:31:51.873Z",
+        "commit_sha": "27e90cf17c52b632d4a6321dd5e836364721b03b",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/27e90cf17c52b632d4a6321dd5e836364721b03b",
+        "commit_at": "2026-12-17T04:13:02Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
     },
     {
       "id": "STORY-001",
-      "criteria": [
-        { "text": "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.", "passed": true },
-        { "text": "Given a subdomain, when accessed, then it redirects correctly to the new domain.", "passed": true },
-        { "text": "Trust: Ensure audit logs capture the consolidation process.", "passed": true }
-      ],
-      "verification": null
-    },
-    {
-      "id": "STORY-002",
-      "criteria": [
-        { "text": "Given a user role, when accessing the CMS, then permissions are enforced according to the role.", "passed": true },
-        { "text": "Given an unauthorized user, when attempting to edit content, then access is denied.", "passed": true },
-        { "text": "Trust: Ensure access logs capture all access attempts.", "passed": true }
-      ],
-      "verification": null
-    },
-    {
-      "id": "STORY-003",
-      "criteria": [
-        { "text": "Given the CMS, when security protocols are applied, then data is encrypted as per FIPS 140-2.", "passed": true },
-        { "text": "Given a security audit, when conducted, then the system passes all checks.", "passed": true },
-        { "text": "Trust: Ensure audit logs capture all security protocol applications.", "passed": true }
-      ],
-      "verification": null
-    },
-    {
-      "id": "STORY-900",
-      "release": null,
-      "acceptance_total": 6,
-      "criteria": [
-        { "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.", "passed": true },
-        { "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.", "passed": true },
-        { "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.", "passed": true },
-        { "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.", "passed": true },
-        { "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.", "passed": true },
-        { "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.", "passed": true }
-      ],
-      "files_touched": [
-        "demo/demo-spec.json",
-        "demo/index.html",
-        "demo/standalone.html",
-        "docs/demo-kit/index.html",
-        "index.html",
-        "command-center/data-model.json",
-        "command-center/operating-model.json",
-        "docs/stories/STORY-900.md"
-      ],
-      "tests_added": [],
-      "notes": "Verified headlessly (nav+record reachability, self-links, sample banner, trust screen, decision/ripple/reset flow) against the real demo-kit engine; no automated test file was committed, so tests_added is empty.",
-      "updated_at": "2026-12-18T00:00:00.000Z",
-      "verification": null
-    },
-    {
-      "id": "STORY-P1",
-      "release": null,
-      "acceptance_total": 3,
-      "criteria": [
-        { "text": "Given the gov project, when R1 opens, then P1 is unblocked and points to the Command Center and the connected demo already built in R0.", "passed": true },
-        { "text": "Given the solicitation blueprint, when I read it, then I can name the scoring rubric, the required forms, and the page limits before any drafting.", "passed": true },
-        { "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.", "passed": true }
-      ],
-      "files_touched": [
-        "docs/stories/STORY-P1.md",
-        "docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf"
-      ],
-      "tests_added": [],
-      "notes": "All 3 criteria confirmed (facts read directly off the RFP packet; unaffected by the update below). The project owner supplied the real RFP 27-025-P packet, now committed at docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf. Scoring rubric (Evaluation Criteria, 20/30/30/20 weighting), required forms (Proposal Response Forms + Checklist), and the one stated page limit (Cover Letter, 1 page) are all cited with page references in docs/stories/STORY-P1.md. Where the document is silent on further page limits, that silence is stated, not filled in. UPDATE 2026-12-21: project owner reports the NTMWD Bonfire listing for this opportunity (project 263472) now shows CANCELLED and the portal no longer accepts submissions -- reported first-hand by the project owner; an independent fetch attempt from this session got HTTP 403 (auth required) and could not corroborate it. This should block any r1 proposal-drafting work pending the project owner's confirmation of next steps. See docs/stories/STORY-P1.md for the full update.",
-      "updated_at": "2026-12-21T00:00:00.000Z",
-      "verification": null
-    },
-    {
-      "id": "STORY-013",
       "release": "r0",
       "acceptance_total": 3,
       "criteria": [
-        { "text": "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.", "passed": true },
-        { "text": "Given a user with invalid credentials, when they attempt to log in, then access is denied.", "passed": true },
-        { "text": "Trust: All authentication attempts are logged with timestamps and user IDs.", "passed": true }
+        {
+          "text": "Given the two current websites, when I initiate the consolidation process, then the websites are consolidated into ntmwd.com.",
+          "passed": true
+        },
+        {
+          "text": "Given a subdomain, when accessed, then it redirects correctly to the new domain.",
+          "passed": true
+        },
+        {
+          "text": "Trust: Ensure audit logs capture the consolidation process.",
+          "passed": true
+        }
       ],
-      "files_touched": [
-        "src/auth/credentialStore.js",
-        "src/auth/identityProvider.js",
-        "src/auth/authenticate.js",
-        "src/auth/server.js",
-        "test/auth.test.js",
-        "test/auth-server.test.js",
-        "docs/stories/STORY-013.md"
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": "2026-12-17T17:10:59.598Z",
+        "commit_sha": "30806f3dc738d0460913435b42a8ed2166052324",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/30806f3dc738d0460913435b42a8ed2166052324",
+        "commit_at": "2026-12-17T04:46:48Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-002",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a user role, when accessing the CMS, then permissions are enforced according to the role.",
+          "passed": true
+        },
+        {
+          "text": "Given an unauthorized user, when attempting to edit content, then access is denied.",
+          "passed": true
+        },
+        {
+          "text": "Trust: Ensure access logs capture all access attempts.",
+          "passed": true
+        }
       ],
-      "tests_added": [
-        "test/auth.test.js",
-        "test/auth-server.test.js"
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": "2026-12-17T17:10:59.669Z",
+        "commit_sha": "c74cc4e1af66305293cdac5b1947963e2bb4ea75",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/c74cc4e1af66305293cdac5b1947963e2bb4ea75",
+        "commit_at": "2026-12-17T16:54:18Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-003",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the CMS, when security protocols are applied, then data is encrypted as per FIPS 140-2.",
+          "passed": true
+        },
+        {
+          "text": "Given a security audit, when conducted, then the system passes all checks.",
+          "passed": true
+        },
+        {
+          "text": "Trust: Ensure audit logs capture all security protocol applications.",
+          "passed": true
+        }
       ],
-      "notes": "All 3 criteria confirmed against this build today: valid credentials authenticate, invalid credentials are denied, and every attempt (granted or denied) is logged with a userId and timestamp. Identity-provider check is an in-memory demo stand-in (no NTMWD LDAP/SSO access in this environment), wrapped in a real timeout + capped-retry mechanism per CLAUDE.md; see docs/stories/STORY-013.md.",
-      "updated_at": "2026-12-20T00:00:00.000Z",
-      "verification": null
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": "2026-12-17T17:34:20.368Z",
+        "commit_sha": "6fed7c3dbba48dd52a64d78a195eeddc123c2afb",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/6fed7c3dbba48dd52a64d78a195eeddc123c2afb",
+        "commit_at": "2026-12-17T17:16:18Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
     },
     {
       "id": "STORY-004",
       "release": "r2",
       "acceptance_total": 3,
       "criteria": [
-        { "text": "Given a repeated request for the same resource, when it is served again, then it is returned from cache without being recomputed, and is measurably faster than the first request.", "passed": true },
-        { "text": "Given an image, when it is optimized, then a smaller version is produced without corrupting its content.", "passed": true },
-        { "text": "Trust: Every caching and image-optimization operation is logged with timestamps.", "passed": true }
+        {
+          "text": "Given the CMS, when performance enhancements are applied, then site speed improves by 20%.",
+          "passed": false
+        },
+        {
+          "text": "Given a large image, when loaded, then it is optimized for faster loading.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure performance metrics are logged before and after enhancements.",
+          "passed": false
+        }
       ],
       "files_touched": [
         "src/performance/cache.js",
@@ -149,7 +196,577 @@
       ],
       "notes": "All 3 criteria confirmed against this build today: a repeated request is served from an audited TTL cache without recalling the backend and is measurably faster; optimizeImage() produces a smaller, content-preserving downsample; every cache and image-optimization operation is logged with a timestamp. plan.json's acceptance_criteria for this story was empty (unlike every r0 story), so the 3 criteria above were written as a direct Given/When/Then restatement of REQ-004's own three named techniques (caching, image optimization, site speed) and added to plan.json -- flagged in docs/stories/STORY-004.md and .colaberry/enrichment/STORY-004.json for the project owner to confirm or correct. Backend and image-codec access are timed/placeholder stand-ins (no NTMWD datastore or image-codec library in this environment), same gap as STORY-001/013; the caching, timeout/retry, and resize logic are real and tested, including over real HTTP.",
       "updated_at": "2026-12-21T00:00:00.000Z",
-      "verification": null
+      "verification": {
+        "state": "in_progress",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": "06a841e4d3c320b85252e9b4107aba20e5b4d197",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/06a841e4d3c320b85252e9b4107aba20e5b4d197",
+        "commit_at": "2026-12-22T02:19:49Z",
+        "points_awarded": null,
+        "outstanding": [
+          "Given the CMS, when performance enhancements are applied, then site speed improves by 20%.",
+          "Given a large image, when loaded, then it is optimized for faster loading.",
+          "Trust: Ensure performance metrics are logged before and after enhancements."
+        ]
+      }
+    },
+    {
+      "id": "STORY-005",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given remote access, when accessed, then the CMS is manageable from any location.",
+          "passed": false
+        },
+        {
+          "text": "Given an unauthorized remote access attempt, when detected, then it is blocked.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure remote access logs capture all access attempts.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given remote access, when accessed, then the CMS is manageable from any location.",
+          "Given an unauthorized remote access attempt, when detected, then it is blocked.",
+          "Trust: Ensure remote access logs capture all access attempts."
+        ]
+      }
+    },
+    {
+      "id": "STORY-006",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given planned maintenance, when scheduled, then users receive email alerts.",
+          "passed": false
+        },
+        {
+          "text": "Given an unexpected outage, when it occurs, then users see on-site notifications.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure notification logs capture all alerts sent.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given planned maintenance, when scheduled, then users receive email alerts.",
+          "Given an unexpected outage, when it occurs, then users see on-site notifications.",
+          "Trust: Ensure notification logs capture all alerts sent."
+        ]
+      }
+    },
+    {
+      "id": "STORY-007",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given user data, when stored, then it is encrypted.",
+          "passed": false
+        },
+        {
+          "text": "Given a user consent form, when presented, then user consent is logged.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure privacy impact assessments are conducted regularly.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given user data, when stored, then it is encrypted.",
+          "Given a user consent form, when presented, then user consent is logged.",
+          "Trust: Ensure privacy impact assessments are conducted regularly."
+        ]
+      }
+    },
+    {
+      "id": "STORY-008",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the SharePoint platform, when accessed, then the portal is available for internal communications.",
+          "passed": false
+        },
+        {
+          "text": "Given a document, when uploaded, then it is accessible to authorized employees.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure portal usage analytics are collected.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the SharePoint platform, when accessed, then the portal is available for internal communications.",
+          "Given a document, when uploaded, then it is accessible to authorized employees.",
+          "Trust: Ensure portal usage analytics are collected."
+        ]
+      }
+    },
+    {
+      "id": "STORY-009",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the CMS, when hosted, then it remains operational 99.9% of the time.",
+          "passed": false
+        },
+        {
+          "text": "Given a security incident, when it occurs, then it is resolved within SLA.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure hosting logs capture uptime and incidents.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the CMS, when hosted, then it remains operational 99.9% of the time.",
+          "Given a security incident, when it occurs, then it is resolved within SLA.",
+          "Trust: Ensure hosting logs capture uptime and incidents."
+        ]
+      }
+    },
+    {
+      "id": "STORY-010",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the CMS, when security features are finalized, then it meets all NTMWD security standards.",
+          "passed": false
+        },
+        {
+          "text": "Given a security incident, when reported, then it is handled as per protocol.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure security incident response logs are maintained.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the CMS, when security features are finalized, then it meets all NTMWD security standards.",
+          "Given a security incident, when reported, then it is handled as per protocol.",
+          "Trust: Ensure security incident response logs are maintained."
+        ]
+      }
+    },
+    {
+      "id": "STORY-011",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the CMS, when documentation is accessed, then it provides clear usage instructions.",
+          "passed": false
+        },
+        {
+          "text": "Given a user query, when raised, then it is addressed by the documentation.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Ensure documentation updates are logged.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the CMS, when documentation is accessed, then it provides clear usage instructions.",
+          "Given a user query, when raised, then it is addressed by the documentation.",
+          "Trust: Ensure documentation updates are logged."
+        ]
+      }
+    },
+    {
+      "id": "STORY-012",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the existing content from two websites, when the migration tool is used, then the content is successfully migrated to the new site.",
+          "passed": false
+        },
+        {
+          "text": "Given an invalid content format, when the migration tool is used, then an error message is displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All migrated content is logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the existing content from two websites, when the migration tool is used, then the content is successfully migrated to the new site.",
+          "Given an invalid content format, when the migration tool is used, then an error message is displayed.",
+          "Trust: All migrated content is logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-013",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a user with valid credentials, when they attempt to log in, then they are authenticated successfully.",
+          "passed": true
+        },
+        {
+          "text": "Given a user with invalid credentials, when they attempt to log in, then access is denied.",
+          "passed": true
+        },
+        {
+          "text": "Trust: All authentication attempts are logged with timestamps and user IDs.",
+          "passed": true
+        }
+      ],
+      "files_touched": [
+        "src/auth/credentialStore.js",
+        "src/auth/identityProvider.js",
+        "src/auth/authenticate.js",
+        "src/auth/server.js",
+        "test/auth.test.js",
+        "test/auth-server.test.js",
+        "docs/stories/STORY-013.md"
+      ],
+      "tests_added": [
+        "test/auth.test.js",
+        "test/auth-server.test.js"
+      ],
+      "notes": "All 3 criteria confirmed against this build today: valid credentials authenticate, invalid credentials are denied, and every attempt (granted or denied) is logged with a userId and timestamp. Identity-provider check is an in-memory demo stand-in (no NTMWD LDAP/SSO access in this environment), wrapped in a real timeout + capped-retry mechanism per CLAUDE.md; see docs/stories/STORY-013.md.",
+      "updated_at": "2026-12-20T00:00:00.000Z",
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": "2026-12-21T03:48:31.817Z",
+        "commit_sha": "18e014c82aebb2263ccc08d75656e8cf536e4118",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/18e014c82aebb2263ccc08d75656e8cf536e4118",
+        "commit_at": "2026-12-21T03:41:41Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-014",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a set of components, when a user drags and drops them onto a page, then a dynamic page is created.",
+          "passed": false
+        },
+        {
+          "text": "Given an unsupported media type, when a user attempts to add it, then an error message is displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All changes to pages are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a set of components, when a user drags and drops them onto a page, then a dynamic page is created.",
+          "Given an unsupported media type, when a user attempts to add it, then an error message is displayed.",
+          "Trust: All changes to pages are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-015",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a system failure, when the disaster recovery plan is executed, then the system is restored within the defined time frame.",
+          "passed": false
+        },
+        {
+          "text": "Given a data corruption event, when the recovery plan is executed, then data is restored to the last known good state.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All recovery actions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a system failure, when the disaster recovery plan is executed, then the system is restored within the defined time frame.",
+          "Given a data corruption event, when the recovery plan is executed, then data is restored to the last known good state.",
+          "Trust: All recovery actions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-016",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a data request, when the request is made, then the data is provided to the requester.",
+          "passed": false
+        },
+        {
+          "text": "Given a data ownership dispute, when the issue is reviewed, then ownership is verified and documented.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All data requests and ownership verifications are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a data request, when the request is made, then the data is provided to the requester.",
+          "Given a data ownership dispute, when the issue is reviewed, then ownership is verified and documented.",
+          "Trust: All data requests and ownership verifications are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-017",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given sensitive information, when it is returned, then it is sanitized according to NTMWD policy.",
+          "passed": false
+        },
+        {
+          "text": "Given a policy update, when the system is updated, then all future data handling complies with the new policy.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All data returns are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given sensitive information, when it is returned, then it is sanitized according to NTMWD policy.",
+          "Given a policy update, when the system is updated, then all future data handling complies with the new policy.",
+          "Trust: All data returns are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-900",
+      "release": null,
+      "acceptance_total": 6,
+      "criteria": [
+        {
+          "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "passed": true
+        },
+        {
+          "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "passed": true
+        },
+        {
+          "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "passed": true
+        },
+        {
+          "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "passed": true
+        },
+        {
+          "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "passed": true
+        },
+        {
+          "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.",
+          "passed": true
+        }
+      ],
+      "files_touched": [
+        "demo/demo-spec.json",
+        "demo/index.html",
+        "demo/standalone.html",
+        "docs/demo-kit/index.html",
+        "index.html",
+        "command-center/data-model.json",
+        "command-center/operating-model.json",
+        "docs/stories/STORY-900.md"
+      ],
+      "tests_added": [],
+      "notes": "Verified headlessly (nav+record reachability, self-links, sample banner, trust screen, decision/ripple/reset flow) against the real demo-kit engine; no automated test file was committed, so tests_added is empty.",
+      "updated_at": "2026-12-18T00:00:00.000Z",
+      "verification": {
+        "state": "verified",
+        "criteria_passed": 6,
+        "criteria_total": 6,
+        "verified_at": "2026-12-18T23:43:03.067Z",
+        "commit_sha": "eeed51c333eabda89d5449be652e9057cc4890ee",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/eeed51c333eabda89d5449be652e9057cc4890ee",
+        "commit_at": "2026-12-18T21:35:25Z",
+        "points_awarded": 42,
+        "outstanding": []
+      }
     }
   ]
 }

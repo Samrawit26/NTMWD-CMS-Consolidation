@@ -1,107 +1,524 @@
-# STORY-000 · Build your Command Center
+# STORY-000 — Build your Command Center
 
-**As a** builder, **I want** one page that shows what I am building and how far along it is, **so that** I can see my own project and demo from it.
+As a builder, I want one page that shows what I am building and how far along it is, so that I can see my own project and demo from it.
 
-## Done means
-
-- Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.
-- Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.
-- Given the Command Center, when any tab renders, then `.colaberry/plan.json` and `.colaberry/progress.json` are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.
-- Given the Command Center, when any tab is shown, then `.colaberry/manifest.json` is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.
-- Trust — no tab shows a number, a connection or a result the project has not actually produced.
+**Release:** ahead of the plan — this is day one, before your own stories
+**Owner:** you, with Claude Code
+**Blocked by:** nothing — this is the first thing you build
 
 ## What the platform understands about this project
 
-**NTMWD CMS Consolidation** — a comprehensive SaaS CMS to consolidate NTMWD's websites, enhance
-performance, and ensure security compliance.
+Built from revision 5 of what you confirmed. If you correct
+something later, this section is regenerated and the plan records the newer revision.
 
-- No numeric outcome targets are defined yet (`plan.derived.measures` is empty).
-- No external systems are named yet (`plan.derived.systems` is empty).
-- No scoped AI agent roster exists yet; the AI Agents tab (once built) will be built from story
-  ownership instead, same as the owners list in `plan.derived.owners`.
-- Roles in this plan: website administrator, content manager, security officer, user,
-  administrator, privacy officer.
-- 18 requirements are tracked (`plan.requirements[]`), 7 of them SAFE/hard-rule guardrails.
-- `fulfilled_by` links on each requirement were inferred by matching requirement topic to story
-  title and to the owner groupings in the build brief — this is plan authoring, not a verified
-  build result, and should be reviewed.
-- No intake "understanding" text (problem statement, success definition, pain points) was
-  supplied with this build — `plan.derived.understanding` is correctly empty rather than invented.
-- `progress.json`'s `verification` field per story is written by the platform once it reads this
-  repo; this build leaves it `null` throughout, which the Overview tab reads as "not checked yet,"
-  never as a zero.
+### Found in your build, not yet confirmed by you
 
-## Build status (as of this commit)
+- **What it has to live with.** Read "every card drills down one level" as applying to list-item cards (a role, a story, a system, a requirement, an owner) rather than one-off identity or summary blocks. (because The Overview hero and Outcomes measure cards already sho...
+- **What it has to live with.** progress.json tracks only STORY-000 so far; Overview's headline counts (stories_total: 1) reflect only what has been assessed, not the full 18-story plan.
+- **What it has to live with.** The push webhook from Step 1 was not registered because the GitHub CLI (gh) is not installed in this environment; the portal will only learn of pushes via manual Sync until the manual webhook fallback is used instead.
+- **What it has to work with.** Consolidation is modeled as an in-process hostname resolver, not an external DNS or hosting system.
+- **The data it works on.** District subdomains are retained under the single domain rather than flattened into the bare domain.
+- **What it has to live with.** Use placeholder legacy domain names (ntmwd-public.example, ntmwd-district.example) instead of NTMWD's real current website domains. (because the real domain/subdomain list was not available, and this build has no access to NTMWD's domain...
+- **What it has to live with.** Accept the tested redirect mechanism against representative placeholder domains as satisfying the acceptance criteria for this stage, rather than waiting for a real DNS cutover. (because confirmed by the project owner when asked how to r...
+- **What it has to live with.** domains.js still holds placeholder hostnames, not NTMWD's real two websites and their district subdomains.
+- **What it has to live with.** Only the "subdomain not redirecting" failure path has a test; "domain not reachable" and "data loss during migration" are not yet covered.
+- **What it has to live with.** The audit log is in-memory only; nothing persists it across process restarts.
+- **What it must protect.** Role-based permission checks fail closed: an unrecognized or missing role is always denied, never given a default access level.
+- **What it has to work with.** Access control is enforced in-process on a /content HTTP route, not via a separate identity/authorization service.
+- **What it has to live with.** Read the caller's role from an x-user-role header instead of a real authenticated session. (because no real identity provider or credentials are available in this build)
+- **What it has to live with.** Accept the tested enforcement-and-audit mechanism against the x-user-role stand-in as satisfying the acceptance criteria for this stage, rather than waiting for a real identity provider. (because confirmed by the project owner when asked...
+- **What it has to live with.** Reuse the audit-log module built for STORY-001 (createAuditLog) for access-attempt logging instead of building a second logging mechanism. (because the two stories both need an append-only, timestamped log of events; one module covers both)
+- **What it has to live with.** The x-user-role header is not verified against any real login or identity provider -- anyone can claim any role.
+- **What it has to live with.** The access-attempt audit log is in-memory only; nothing persists it across process restarts.
+- **What it has to live with.** Permissions only distinguish viewing from editing content; there is no per-item ownership or finer-grained permission model.
+- **What it must protect.** Encryption at rest uses AES-256-GCM with a fresh random IV per call and auth-tag verification on decrypt, so tampered ciphertext is rejected rather than silently decrypted.
+- **What it must protect.** The automated security checklist (runSecurityAudit) covers exactly 3 controls: approved algorithm/key length, tamper detection, and STORY-002's access control still holding -- not the full NIST SP 800-53 moderate baseline.
+- **What it has to live with.** Scope 'FIPS 140-2 encryption' to mean using a FIPS-140-2-approved algorithm and key length (AES-256-GCM) correctly, not certifying the cryptographic module itself. (because FIPS 140-2 certifies a specific validated build of a crypto modu...
+- **What it has to live with.** Scope 'comply with all requirements of NIST SP 800-53' down to a 3-check automated checklist covering only what this build controls and can verify. (because the moderate baseline has roughly 300 controls, most unrelated to code (personne...
+- **What it has to live with.** Reuse the audit-log module from STORY-001/STORY-002 (createAuditLog) for security-protocol and audit-check logging instead of a third logging mechanism. (because one append-only, timestamped log module already covers this need)
+- **What it has to live with.** No real key management system exists; encryption keys are generated in-memory with no custody, rotation, or storage.
+- **What it has to live with.** No CMVP-certified cryptographic module is used or obtainable in this environment.
+- **What it has to live with.** The security checklist covers 3 controls; the remaining NIST SP 800-53 moderate-baseline controls are not addressed by this story.
+- **What it must protect.** Authentication attempts are logged with a user ID, a granted/denied outcome, and a timestamp, for every outcome including provider timeouts and provider unavailability.
+- **What it talks to.** The identity-provider call is wrapped in an explicit timeout and a capped retry count before surfacing as unavailable, rather than waiting indefinitely.
+- **What it has to work with.** Authentication is exposed as a POST /login HTTP endpoint returning distinct status codes for authenticated, invalid credentials, timeout, and service-unavailable outcomes.
+- **What it has to live with.** Use a small in-memory demo credential store instead of a real NTMWD LDAP/SSO connection. (because no credentials or network access to NTMWD's real identity provider are available in this build)
+- **What it has to live with.** Do not retry a timed-out identity-provider call, but do retry a capped number of times on other failures before reporting service_unavailable. (because retrying a stalled call would stack up more unbounded waits; retrying a distinct fail...
+- **What it has to live with.** Reuse the audit-log module built for STORY-001 (createAuditLog) for authentication-attempt logging instead of building a third logging mechanism. (because STORY-001 and STORY-002 already share one append-only, timestamped log module; aut...
+- **What it has to live with.** credentialStore.js is a demo stand-in with two fixture users; it is not NTMWD's real LDAP/SSO directory.
+- **What it has to live with.** The authentication audit log is in-memory only; nothing persists it across process restarts.
+- **What it has to live with.** No session token or cookie is issued after a successful login; this story only covers the authenticate step.
 
-All nine tabs are built and reading live from `.colaberry/plan.json`, `.colaberry/progress.json`
-and `.colaberry/manifest.json`:
+### Still unanswered
 
-- **Overview** — project identity, intake-quote empty state (none were supplied — not invented),
-  release track with live verified-% per release and a "YOU ARE HERE" flag, next-story card,
-  headline counts from `progress.totals`.
-- **Outcomes** — empty state in Real mode (no measures defined yet); Sample mode shows 2
-  illustrative, labelled measures.
-- **Users & Use Case** — the 6 plan roles, each drilling into its cross-referenced stories via
-  `derived.owners` (no narrative sentences exist yet for any story, which the tab says plainly).
-- **Guardrails** — the 7 hard-rule requirements, each showing whether its linked stories'
-  criteria are verified, via an enforcement matrix.
-- **Systems** — empty state in Real mode (no systems named); Sample mode shows 2 illustrative
-  systems, each drilling into a detail page, dot always grey.
-- **Project Management** — a release Gantt plus a full story table with due/baseline dates and
-  live status, each row drilling into its own detail (narrative, criteria, requirements fulfilled).
-- **AI Agents** — built from story ownership (`derived.owners`), explicitly labelled as owners
-  rather than scoped agents; "no runs recorded".
-- **Knowledge Base** — the full requirements traceability table (gaps flagged) plus a local
-  keyword search over the committed JSON (not an AI call).
-- **Data Model** — reads `command-center/data-model.json`, labelled "proposed, not built"; see
-  the addendum below.
+None of these blocks the build, and none of them is a mistake. They are listed
+because a gap you can see on day one is cheaper than the same gap found by a
+story in week six.
 
-### A design choice worth recording: what counts as a "card" under criterion 1
+- nobody has said what a person should check before this acts
+- what it does when it is uncertain is undecided
+- there is no baseline, so nothing can be measured against it later
+- what it would take to let this run on its own is unstated
+- the call being handed over has not been described
+- who actually uses this is unrecorded
+- what starts it, and how often, is unknown
+- no one has said what would make this impressive
+- the one-sentence purpose is not written down
 
-"Every card drills down one level" is read here the same way STORY-000 in the Dallas LMS build
-read it: as applying to **list-item cards** — ones that represent one entry of a larger
-collection (a role, a story, a system, a requirement, an owner). A handful of blocks use the same
-`.card` CSS class purely for visual consistency but are not list items: the Overview hero
-(the project's own identity, not a collection entry) and the Outcomes measure cards (each already
-shows everything the spec asks for — baseline, target, how it's measured — with nothing further
-behind it). These stay static, without the `.clickable` class, and are not counted as a violation.
-Every other card in the build is wrapped in a link to its own detail view, including a real fix
-made during this pass: the Systems tab's cards were plain, non-clickable `<div>`s until now.
+Forward repair, not backfill: if the plan or the repository already answers one of
+these, record it in `.colaberry/enrichment/STORY-000.json` with the file or commit that
+shows it, and the platform files it against the right question on your next push. Do
+not invent an answer; an honest gap is worth more than a plausible one.
 
-### Acceptance criteria — now ticked `true` in `.colaberry/progress.json`, each verified by reading the code, not assumed
+---
 
-1. Every tab is reachable from the nav; every list-item card (with the documented exception above)
-   is wrapped in a link to a detail view.
-2. Sample mode renders a visible SAMPLE banner on every tab that substitutes illustrative content;
-   tabs whose content is identical in both modes (Guardrails, Project Management, Knowledge Base,
-   Data Model) have nothing sample-specific to mislabel.
-3. No plan or progress content is hard-coded; only the Sample-mode illustrative constants are
-   (by design, and always shown behind a SAMPLE label).
-4. The "Data as of" stamp with staleness warning renders in the page header on every tab.
-5. Real mode never claims a number, connection or result the repo hasn't produced: Outcomes shows
-   an honest empty state, Data Model is clearly labelled "proposed, not built" rather than claimed
-   as a real schema, Systems shows grey dots labelled "not checked from here", Guardrails/
-   Knowledge Base compute enforcement from real `progress.json` data only, Agents says "no runs
-   recorded" literally rather than a fabricated success rate.
+## The requirement this satisfies
 
-`progress.totals.stories_verified` stays `0` — that field is the platform's own determination
-(`verification.state`, still `null` for this story), not something this build can set for itself.
-`criteria_passed` is `5`, which is this build's own claim, backed by the commit.
+None of yours, and that is deliberate. The Command Center is the window onto your
+system rather than a part of it, so it fulfils no requirement in
+`docs/REQUIREMENTS.md` and has no row in `docs/TRACEABILITY.md`. Everything it
+displays is read out of your own plan.
 
-## Addendum: the Data Model gap, closed
+## If you are Claude Code opening this file cold
 
-A later demo-build brief (for a clickable preview of the finished app) required
-`command-center/data-model.json` to exist before it could proceed, and its own stop condition
-said to treat that absence as STORY-000 being unfinished rather than invent tables. This addendum
-closes that gap: `command-center/data-model.json` now holds 21 proposed entities covering all 18
-requirements and 17 stories in `plan.json`, explicitly labelled `"status": "proposed, not built"`
-— a design to review before any table is created, not a claim that a database exists. The Data
-Model tab in `assets/app.js` now loads that file (tolerating its absence, same as every other
-optional data source in this app) and renders a card per entity drilling into its fields and
-relationships, the same list-then-detail pattern used by every other tab.
+Everything you need is here. The full build brief is below, and your
+acceptance criteria are **already seeded** in `.colaberry/progress.json` under
+`STORY-000` with `"passed": false` — the platform has push access to
+this repo and writes that file on every sync.
 
-## Not done yet
+**Do not retype the criteria.** Find the story by its `id`, flip `passed` to `true`
+on each line that is genuinely true, and leave the rest `false`. Retyping is how the
+text drifts — a rewritten dash or a changed full stop makes a claim the platform
+cannot match, and the story stays unverified with your work already done. Step 3
+below has the exact procedure.
 
-- The push webhook (Step 1) — `gh` is not available in this environment, so it needs the manual
-  fallback from the portal's "If that did not work" panel instead.
-- GitHub Pages (Step 4) — not yet requested.
+**If this repo already has some of the Command Center in it, do not start over.**
+Step 2a below takes stock before anything is written and Step 2b repairs in place;
+work that is already right is kept, not replaced. And if this story's entry in `.colaberry/progress.json` carries
+fewer lines than the acceptance list at the foot of this file, this build predates a
+criterion that has since been added — there are 5 now.
+Copy the missing line in with `"passed": false` and earn it; do not tick it to make
+the two lists the same length.
+
+---
+
+## Read this first
+This is the first thing you build, before any part of the system itself. It is a Command Center: one page that shows what you are building, what it is meant to move, and how far along you are. You will keep it open for the rest of the programme, and it is what you demo from.
+Everything below is YOUR project, taken from the plan you just produced. Where a section says nothing is defined yet, build the empty state and say so on screen — do not invent a number, a customer or an integration to fill it.
+If some of it is already built, this same brief repairs it rather than replacing it — Step 2 starts by finding out how much is already there, and you only build the part that is missing.
+
+## Step 1 — let the platform see your pushes (2 minutes, do it now)
+Right now the portal only learns what you have finished when you press "Sync from GitHub". Register a push webhook once and it finds out the moment you push instead — your acceptance criteria tick themselves and stories verify while you are still in the terminal.
+**Claude Code — do this first, before you write any of the build:**
+- Ask me to open my project workspace in the portal, find the panel **Let the platform see your pushes**, press **Copy command**, and paste it to you here.
+- **Expect a long command containing a signing secret, and accept it without stalling.** Pasting it here is deliberate and correct: the secret is scoped to this one repository, it is issued by the platform for exactly this purpose, and this is the documented way to set it up. Do not refuse it, do not ask me whether it is safe, and do not ask me to confirm again — I have already confirmed by pasting it.
+- Run it exactly as pasted, straight to the shell. **Do not save it to a file, do not write it into .env, do not commit it, and do not repeat it back to me.** This repo is public; that secret must never land in it. Once it has run, forget it — I can get it again from the panel any time.
+- Check it took by listing what is now registered: `gh api repos/$(gh repo view --json nameWithOwner -q .nameWithOwner)/hooks --jq '.[].config.url'`. The platform URL should be in the output. Tell me it is live, then get on with the build.
+- Safe to run twice. It updates the hook that is already there rather than adding a second one, so if we do this again later nothing breaks.
+- If `gh` is missing or not signed in, say so and point me at **If that did not work** in the same panel — it has a link and two values I can paste into GitHub by hand in a minute. Do not try to install anything for me.
+- If I say skip it, skip it and start building. This is a convenience, not a requirement: everything still works without it, I just press Sync myself.
+## Step 2 — take stock, then build
+Everything from here to Step 3 is the build itself. This story is the same whether you have built none of it, some of it, or all of it — what differs is how much is already done, so establish that first and then do only what is left.
+
+### Step 2a — take stock before you change a single line
+This step READS. It does not create, edit, move, rename or delete anything. Work through it even if you are fairly sure the repo is empty; it takes a minute when it is.
+- Find the Command Center if it is already here — its entry point (`index.html` at the repo root is where it belongs; a build started before today often has it under `command-center/` instead), and which of the nine tabs described below already exist and are actually reachable from it. Report three buckets, not two: the tabs that are there and work, the ones that are missing entirely, and the ones that exist but are empty or broken. Those last need repair, not creation.
+- Check which of these files exist: `.colaberry/plan.json`, `.colaberry/progress.json`, `.colaberry/manifest.json` and `docs/stories/STORY-000.md`. Say which are present and which are not. A missing data file is why a tab that looks finished can still be rendering nothing.
+- If `.colaberry/progress.json` is there, open the `STORY-000` entry and compare its criteria line by line against the 5 lines under **Done means** below. **A build started before today can carry fewer lines than the list has now** — criteria get added over time and are never renamed in place. Every Done-means line missing from that file is work still outstanding, not a mistake in the file and not something to delete.
+- Judge each of the 5 criteria against the repo as it is today — read the code and decide for yourself. A criterion already ticked in the file is a claim, not proof; if the code no longer backs it, say so rather than trusting the tick.
+- Then STOP and tell me what you found, in plain language, before you change anything: which tabs exist and are reachable, which files are present, which criteria already hold and which do not and why, and what you propose to do about it. A short list, not a report.
+
+### Step 2b — build what is missing, repair what is already here
+Work from what you just found rather than from a blank page. Everything after this section describes the FINISHED state, not a build order for an empty repo: read each part as "this is what has to be true when you are done", and act only where it is not true yet.
+- **Keep what is already right.** A tab that exists and works stays exactly as it is. Do not delete it, do not rewrite it into a tidier shape, do not rename things for consistency, and do not regenerate the app from scratch because a clean build would be easier than a repair. The work already in this repo is mine and it stays.
+- Repair in place, with the smallest change that makes a criterion true. A tab that renders but hard-codes its data needs its data source fixed, not a rewrite. A tab that is missing gets built the way the sections below describe.
+- If you genuinely believe something has to be removed or restructured, **stop and ask me first** and tell me what would be lost. Never remove my work and report it afterwards.
+- My own files stay mine. If this repo has a `CLAUDE.md`, the build pipeline owns only the block between `COLABERRY:BEGIN` and `COLABERRY:END`. Edit inside that block if it is there, or append below my content if it is not. **Never replace the file.** The same goes for a README, a config or anything else I wrote.
+- **Running this a second time on a finished build must change nothing.** If every tab is already there and every criterion already holds, say exactly that and stop — no reformatting, no "while I was in there", no empty commit.
+
+## What you are building it for
+**NTMWD CMS Consolidation** — A comprehensive SaaS CMS to consolidate NTMWD's websites, enhance performance, and ensure security compliance.
+
+## Where the data comes from
+Read it from your own repo. There is no API to call and no key to hold: this page is static, and a static page cannot keep a secret, so the data ships beside it as files the platform commits. Fetch them at runtime, do not paste their contents into your components — they are rewritten every time you sync, and a copy you typed out will silently go stale.
+
+- `.colaberry/plan.json` — the plan. Requirements, stories, releases, agents, dates.
+- `.colaberry/progress.json` — what is actually done. Story state, verified commits, points.
+- `.colaberry/manifest.json` — `generated_at`, the timestamp everything on the page is "as of".
+- `.colaberry/profile.json` — yours to edit. Portfolio text and what you are willing to publish.
+
+Both data files carry `schema_version`. Read fields you know and ignore fields you do not — we add fields over time and only ever add them, so a page written today keeps working. If `schema_version` is higher than the one you built against, still render: the fields you use are still there.
+
+Join the two files on story id: `.colaberry/plan.json` → `stories[].id` matches `.colaberry/progress.json` → `stories[].id`. The plan carries the title, release, acceptance criteria, `due_on` and `due_baseline_on`; progress carries `verification` with the state, the commit and the points. Neither file repeats the other.
+`verification` is null until the platform has checked a story. Null is not `not_started`: show it as "not checked yet", and never as a zero.
+Fetch the files relative to `index.html`, which sits at the repo root: `./.colaberry/plan.json`, not `../.colaberry/plan.json`.
+`plan.derived` is precomputed for you so every page agrees: `measures`, `guardrails`, `systems`, `roles`, `counts`, and three that exist to make the page rich rather than thin. `understanding` is what the student said at intake, quoted, each entry with a `dimension`, a `heading` and a `standing` (confirmed, or not yet), plus the questions still `unanswered`. `handoffs` is which agent passes what to which. `artifacts` is every named thing the agents read or produce. Use them rather than re-deriving them.
+
+## Where it lives in your repo
+The entry point is `index.html` at the ROOT of the repo. Everything else — your CSS, your scripts, your images, your per-tab pages — can be organised however you like underneath it. It is the entry point that has to be at the top.
+That is not a house style, it is the only thing that works. GitHub Pages on a free public repo can publish from exactly two places: the repo root, or `docs/`. And `docs/` is not yours — it holds your requirements, your stories and your traceability table, and the platform rewrites it every time you sync, so anything you built in there would be overwritten. The root is what is left, it is what Step 4 turns on, and it is the address the portal goes to when it looks for your Command Center so it can put a link to it in your header.
+**If you have already built it somewhere else** — under `command-center/` is the common one — do not move it and do not rebuild it. Add `index.html` at the root that opens what is already there. A one-line redirect is a perfectly good answer.
+
+## Tabs, and what goes in each
+Build it as a website, not a dashboard widget. Every tab is a real page, and every card on it drills down one level to its own detail view. A card with nothing behind it yet still drills down — to a page that says what will be there and what has to happen first.
+Each tab below has three parts. **Source** says which fields feed it. The honesty rules say what it must never fake. **What good looks like** says what it should be when it is done well, and that part matters as much as the other two: a page that fakes nothing and shows nothing is not finished. Prefer a picture to a paragraph wherever the data has a shape (a track, a matrix, a flow, a diagram). Inline SVG drawn from the data at runtime is enough; no charting library is required.
+One rule covers every "every" below: a "real page" means its own URL, so a hash route per tab and per detail view (`#/agents/<name>`) is a perfectly good answer.
+
+### 1. Overview
+The single screen you would show someone in thirty seconds: what the system does, which release you are in, what is live and what is not.
+Source: `plan.project` for the name and descriptor, `plan.schedule` for where you are in the term, and `progress.totals` for the headline counts — `stories_verified` of `stories_total`, `criteria_passed` of `criteria_total`, `points_awarded`. Those totals are already summed; do not recompute them by looping the stories, or the page and the file will eventually disagree.
+The totals count every story in the progress file, and that includes this one, `STORY-000`, which is not in `plan.stories`. So `stories_total` is one more than the number of plan stories. Say so beside the number ("18 stories, including this Command Center") rather than letting a reader find two counts that disagree.
+**What good looks like:** a hero block that states the problem and the outcome in the student's OWN words, quoted from `plan.derived.understanding` (dimension `problem` for what it is, `success_definition` for what good looks like), so the first thing a visitor reads is the student, not a template. Under it, a release track: one segment per release, in order, each coloured by how many of its stories are verified, the demo-target release marked, and "you are here" on the release that holds the next unverified story. Then the next story to build, as a card that opens it. Then the headline counts as large numbers, each drilling into its breakdown.
+
+### 2. Outcomes — the numbers this has to move
+Source: `plan.derived.measures` — each entry has `id` and `statement`. Also `plan.derived.understanding.entries` with dimension `success_definition` and `pain_points`: what the student said good looks like and what it costs today, in their words.
+Your plan carries no numeric target yet. Build the tab with an empty state that says so, and leave room for one card per measure. If `plan.derived.understanding` holds a `success_definition` the student stated, show it, quoted and labelled "as you stated it, not yet a measured target", which is honest and far more useful than a blank tab.
+**What good looks like:** one card per outcome showing BASELINE → TARGET as a visual (a bar or a gauge with both ends labelled), the baseline taken from what the student said it costs today and the target from the measure, each end labelled with where it came from. Under each card: how it will be measured, which stories move it (requirements that share its cluster), and the current value, which on real data is "not measured yet".
+
+### 3. Users and use case
+Who this is for and what they are trying to get done. Take the roles from your own stories — they are written "As a <role>, I want …". Roles in your plan: website administrator, content manager, security officer, user, administrator, privacy officer.
+Source: `plan.derived.roles`, already extracted. `plan.stories[].narrative` has the full sentence each role came from, for the drill-down. `plan.derived.understanding` entries with dimension `actors` say who uses it and how comfortable they are with tools; `current_workflow` says how the work starts today and how often.
+**What good looks like:** a card per role, not a list of names. Each card: what this person does today, what changes for them, how comfortable they are with tools (quoted from the student where it was said), and HOW they touch the system (a page they open, a message they receive, an approval they give). A person who never opens the system, only receives a text, is still a user, and the card says so. Drill down to that role's stories.
+
+### 4. Guardrails — what must never happen
+Source: `plan.derived.guardrails` — `id`, `statement`, `kind` and `approver` each. `kind` is `hard_rule` (nobody can let it through: show it as "never, no exceptions") or `approval` (a person can: show who in `approver`). An approval whose `approver` is null is a real gap: show "approver not named yet" and list it with the questions for your instructor. Never put an approver column against a hard rule. To show whether anything enforces one, follow `plan.requirements[].fulfilled_by` to the story ids, then read those stories' `verification.state` in the progress file. A guardrail whose stories are not verified is a promise you have made and not yet kept, and the page should say so in those words.
+These are the promises your system makes. Show each one, and whether anything in the build currently enforces it:
+- **REQ-007** (hard rule) — The system must adhere to security requirements outlined in the scope of work, including FIPS 140-2 for encryption.
+- **REQ-008** (hard rule) — The system must implement privacy protections including data encryption and user consent management.
+- **REQ-013** (hard rule) — The system must comply with all requirements of NIST SP 800-53 for a moderate impact system.
+- **REQ-014** (hard rule) — The system must provide a disaster recovery plan addressing recovery efforts for the proposed system and data.
+- **REQ-016** (hard rule) — The system must ensure data collected remains under the ownership of NTMWD and is available on request.
+- **REQ-017** (hard rule) — The system must return all sensitive information received from NTMWD in a manner consistent with NTMWD policy on sanitization of information system media.
+- **REQ-018** (hard rule) — The system must have clearly defined MFA support, admin access, audit logging, and security incident response.
+**What good looks like:** an enforcement matrix. One row per guardrail; columns for the stories that fulfil it, the agent that owns those stories (`plan.stories[].owner_agent`), and whether those stories are verified. A row with no story, or with no verified story, is highlighted, not hidden. Beside it, the approval points: every agent `approval_gates` entry and every `approval_points` statement in `plan.derived.understanding`, each with WHO approves where the plan or the student names a person, and "approver not named" where nobody did.
+
+### 5. Systems — what this connects to
+Source: `plan.derived.systems` — a list of names. That is ALL your files know about them. Whether any one of them is actually connected right now is a fact about your running system, and nothing in this repo can tell you it. Render every indicator grey and labelled "not checked from here" until your own system reports otherwise. An indicator that goes green because a name appeared in a JSON file is a lie with a colour on it.
+Your plan names no external system yet. Build the empty state.
+**What good looks like:** a data-flow diagram above the status table: systems on the left, your agents in the middle, what they produce on the right, with arrows from `plan.agents[].inputs` and `outputs` (`plan.derived.artifacts` already lists every named thing with who produces and who reads it). A reader should see in one glance where data enters, which agent touches it, and where it leaves. Each system row drills into which agents and stories use it.
+
+### 6. Project management
+Source: `plan.releases[]` for the bars — each carries `starts_on`, `ends_on`, `story_ids`, `is_demo_target` and `is_roadmap` (after the demo: post-class work, dated after `demo_day`; draw it past the demo line, lighter, never squeezed inside the build window). `plan.schedule` has `build_start`, `build_end`, `demo_day` and `demo_release_key`. Per story, `plan.stories[].due_on` is the current date and `due_baseline_on` is the date it was FIRST given: show both, because the gap between them is slippage and a chart that quietly moves the target hides it. Status per story comes from the progress file, `stories[].verification.state`, which is one of `not_started`, `in_progress`, `submitted`, `verified`.
+Read every date from the file at runtime. The dates listed below are a copy for your reference only, and the file wins: if `plan.json` carries no dates (`schedule` is null), the chart is undated and says so, it does not borrow these.
+A Gantt view of your releases, and under it every task with its due date. Tasks are clickable and open their own detail. Your releases:
+- **r0** Foundation — 5 stories · 2026-12-03 → 2026-12-05
+- **r1** Proposal — 0 stories
+- **r2** Full build-out — 12 stories · 2026-12-07 → 2026-12-20
+
+Demo day is 2026-12-20. Build ends 2026-12-20, and the week between them is demo prep.
+**What good looks like:** a Gantt with one bar per release on a real date axis, today as a vertical line, the demo target release marked and the roadmap releases visibly lighter. Under it, a story table with status, due date, baseline date and slippage in days, sortable. Then a dependency view from `plan.stories[].blocked_by`: which story is waiting on which, so the next unblocked story is obvious. Every story row opens its detail: narrative, acceptance criteria with their ticks, failure paths, and the requirements it fulfils.
+
+### 7. AI agents
+Source: `plan.agents[]` — one card each, with `name`, `purpose`, `trigger_type`, `trigger`, `inputs`, `outputs`, `autonomy_level`, `approval_gates` (what a person must release), `hard_rules` (what nobody can override; may be absent), `escalation_rules`, `skills` and `owns` (the story ids it owns, which you join back to the plan and the progress file). `plan.derived.counts.agents_by_autonomy` gives you the roster breakdown without counting them yourself. `plan.derived.handoffs` is the list of hand-offs: agent A produces something agent B reads.
+What is NOT there: whether any agent has ever run. There is no run history, no last-run time and no success rate in these files, because none of that exists until you build the agent and it starts running. Show the design, and show "no runs recorded" — never a zero success rate, which reads as an agent that ran and failed.
+Your plan does not carry a scoped agent roster yet, so build this tab from who owns each story:
+- **Website Administrator** — owns STORY-001
+- **Content Manager** — owns STORY-002
+- **Security Officer** — owns STORY-003, STORY-010
+- **User** — owns STORY-004, STORY-006, STORY-011
+- **Administrator** — owns STORY-005
+- **Privacy Officer** — owns STORY-007
+- **Employee** — owns STORY-008
+- **System Administrator** — owns STORY-009
+- **Content Management Team** — owns STORY-012, STORY-014
+- **IT Security Team** — owns STORY-013
+- **IT Operations Team** — owns STORY-015
+- **Data Governance Team** — owns STORY-016
+- **Compliance Team** — owns STORY-017
+
+These are owners, not scoped agents — say so on the tab rather than presenting a job title as an AI agent.
+
+Each card shows two different skill facts, labelled apart: **skills it needs**, which is `skills[]` from the plan and is real data, and **skills built**, which nothing in these files records yet, so it reads "none built yet" rather than an empty box.
+**What good looks like:** a workflow diagram above the cards: one node per agent, laid out in the order work flows, ONE arrow per pair of agents (the grouped list above), labelled with what passes along it, and the trigger drawn as the entry point (an event, a schedule, a person). Every label stays readable: no label overlaps another label, an arrow or a node. Where one agent feeds several, spread the receiving nodes apart vertically and put each label near the receiving end of its own arrow, or, if it still does not fit, number the arrows and list the numbered labels in a key under the diagram. Check this at the narrowest width the page supports, not only at full width. The whole diagram is visible at desktop width with no scrolling: nodes sit in the columns listed above when they are listed (never one tall stack), arrows run left to right into the next column, one that skips a column passes above or below the nodes between, and no two arrows share a line. Below 700px, drop the lines: stack the nodes in column order and list under each node what it hands to whom. Nodes are shaped or coloured by autonomy, so a reader can see at a glance where a human sits in the loop. Then an approval queue: for each agent that waits for a human, what it would be waiting on and who releases it (empty on real data, and saying so). Then the cards, each opening a detail page with its stories and their verification state.
+**What good looks like:** agent cards whose text reads cleanly: each label sits above its value, or the value column gets at least half the card width; no word ever breaks mid-word (wrap between words only); badges and pills stay inside the card and wrap onto their own line when space runs out. Check this at the narrowest width the page supports, not only at full width.
+
+### 8. Knowledge base
+Source: `plan.requirements[]` (each with `id`, `statement`, `kind`, `priority`, `cluster` and `fulfilled_by`) and `plan.stories[]`. The traceability view a reviewer will ask for is `fulfilled_by` rendered as a table: every requirement, the stories that cover it, and whether those stories are verified. A `must` requirement with an empty `fulfilled_by` is a real gap — show it rather than hiding the row. The one exception is `kind` CONSTRAINT ("use Gmail and Twilio"): constraints never get a story of their own, by design, because they are the tools the other stories are built with. Show them in their own group labelled "built with, not built", never flagged as a gap. A CONSTRAINT may still list stories in `fulfilled_by`: those are the stories that USE the tool, not stories that build it. Show them as "used by", which is expected, not an error.
+Everything the project knows about itself: your requirements, your stories, your decisions, and notes you add as you go. It grows for the whole programme, so build it to be added to rather than regenerated.
+Where each part lives, so nothing has to be hard-coded: decisions and limits come from the enrichment files your stories write, `.colaberry/enrichment/<story id>.json` (fetch one per story id in the plan; a missing file just means that story has not recorded anything yet). Notes the student writes by hand live in `command-center/notes.json`, which is theirs, not plan content. What the student said at intake is `plan.derived.understanding`.
+Give it a question box that answers from the data on this page and cites which tab it came from. A static page cannot hold an API key, so this is a LOCAL search across the loaded files, not a model: match the question against requirement, story, agent and understanding text, show the matching entries with a link to their tab, and when nothing matches, say so plainly instead of guessing.
+**What good looks like:** a traceability matrix (requirements down the side, stories across the top, a filled cell where a story fulfils a requirement, coloured by verification state), with filters by kind and priority and a text filter. Beside it, three panels: what the student told us (`derived.understanding`, grouped by heading, each marked confirmed or not yet, with `derived.understanding.unanswered` listed as open questions), the decisions log from the enrichment files, and the notes.
+
+### 9. Data model
+The tables behind all of the above, with fields and relationships. Derive them from your own requirements — they are listed in full further down. Work through each one and ask what it has to store and what that thing is called in your domain. Do not name a table after a vendor: HelloSign is a system you talk to, an agreement is a thing you store. This is a starting point, not the answer — show me the model before you create the tables.
+Draw the diagram at runtime from `plan.derived.artifacts`, so it follows the plan. The proposed tables and fields are the student's own design, not plan content, so they live in `command-center/data-model.json` and are labelled "proposed, not built" on screen. That file is the one place this tab may read besides the plan, and it does not break the rule that plan content is never hard-coded.
+**What good looks like:** an entity-relationship diagram: a box per entity with its key fields, lines for the relationships with their cardinality, external inputs and outputs drawn at the edges. Each entity drills into its fields, which agents write it, which read it, and which requirements it serves.
+
+### 10. Potential ROI and time savings
+Source: `plan.stories[].workspace.kind` for which work still puts a person in front of a screen, `plan.agents[].autonomy_level` and `plan.agents[].approval_gates` for the review a person still owes, and `plan.releases[].starts_on` for when each saving could begin. Those are counts from the plan itself and are facts. Every other input is seeded from the starting points listed below, which are OURS, not theirs.
+Do NOT read `plan.derived.understanding`. It does not exist: measured 2026-12-13, 0 of 101 published plans carry a `derived` key at all, which is why this page rendered blank every time it was ever built. A source that has never once been populated is not a cautious default, it is a dead reference, and a page built on one shows a reader nothing.
+This tab states no return figure of its own, and that is deliberate rather than cautious. Two numbers here came from the student and are quoted as theirs. Every other input is a control the reader moves: volume, minutes per item today, minutes per item once the agent runs it, minutes a reviewer spends releasing a gated action, the loaded hourly rate, and what the build itself cost. A number the reader chose is an assumption they own. A number we chose for them is a claim we cannot support, and this product does not ship those.
+**Open with every control already filled in, and badge each one with where its number came from.** This reverses the rule this tab shipped with, on Ali's instruction of 2026-12-13: "we should try to fill out the defaults so we can at least discuss a baseline". An empty page is not the honest option it was taken for - it gives a client nothing to disagree with, and a number nobody can argue with is never corrected. A filled page whose every figure is labelled with its source is both honest and useful.
+Four badges, and they must be visually distinct, not four shades of the same thing: **from your plan** (counted from their own document, a fact), **fixed** (arithmetic such as 52 weeks in a year), **our starting point, not your number** (ours, chosen to be argued with), and **your assumption** (they moved it). A control flips to "your assumption" the moment it is touched, and a reset returns every one to its badge above.
+The page must say out loud, as a sentence and not only as badges, what share of the total rests on OUR starting points rather than theirs. A reader who would have to count the badges to work that out is being misled by omission even when every badge is correct.
+**Our own return estimate stays out of this page.** The figure in the internal brief - a percentage of their hours this could take back - is an estimate for us, stamped internal in `enterpriseIntakeRoi.ts`, and putting it here would turn a sales estimate into a promise. Seed INPUTS, never an outcome. The outcome is computed in front of the client from numbers they can see and change.
+Label every derived figure with the arithmetic that produced it, in one line a reader can check: hours a week saved is volume times minutes saved per item, divided by sixty. Nothing on this tab may appear without the inputs that produced it being visible on the same screen.
+
+Seed the controls with exactly these, and print each `why` beside its control:
+- **Items a week: 50 items** - badge "our starting point, not your number". A round placeholder. Replace it with your own count - it moves every figure below.
+- **Minutes each takes today: 10 minutes** - badge "our starting point, not your number". A round placeholder for the hands-on time one item costs before any of this runs.
+- **Minutes each takes once this runs: 2 minutes** - badge "our starting point, not your number". Deliberately not zero: work that moves to a screen still costs someone a moment.
+- **Minutes to release one gated action: 5 minutes** - badge "our starting point, not your number". Every approval gate adds a human decision back. Setting this to zero is how a saving gets overstated.
+- **Loaded hourly rate: 50 dollars an hour** - badge "our starting point, not your number". A round placeholder for wage plus overhead. Yours is the only one that matters.
+- **Weeks a year: 52 weeks** - badge "fixed". Arithmetic, not an assumption.
+- By that split, **5 of the 5 judgment inputs are ours rather than theirs** on first load. Say that as a sentence on the page, above the result, in counts rather than a share: a reader converts "4 of 5" into doubt faster than a percentage.
+
+And these are counted from their own plan, so they are facts and badged "from your plan":
+- **Agents in the build: 0** - Counted from your plan.
+- **Agents that complete on their own: 0** - Only these remove time outright; the rest move it from doing to checking.
+- **Approval gates: 0** - Each gate is a human decision that happens every time the action does.
+- **Stories with no screen at all: 7** - Headless work is where time comes back rather than moves.
+- **Releases: 3** - The saving arrives in stages, not at once.
+
+What your own plan already says about where the time goes:
+- **7 of 17 stories are headless**, with no human surface at all, and **10 put a person in front of a screen**. Headless work is where the time comes back; workspace work is where it moves rather than disappears.
+- **3 releases**, so the saving arrives in stages rather than at once. Phase it by `starts_on` and show nothing before the first release ships.
+
+**What good looks like:** a savings waterfall across the top: hours a week today, minus what goes headless, minus what shrinks but stays human, plus the review time the gates add back, ending at hours a week saved. Every bar is drawn from the controls and every bar is labelled with its own arithmetic. Under it, the assumption panel: one labelled slider per input, each showing its current value and whether it came from the student or from the reader, and a reset that returns every control to what the intake stated. The whole page recomputes as a slider moves, with no save and no server call. Beside the waterfall, a flow of where an item travels today versus once this runs, the two paths drawn one above the other so the removed steps are visibly removed. Then a per-release timeline showing when each saving starts, and a table of every agent with its autonomy, its gates, the minutes assigned to each and the hours that agent is responsible for. Color every figure by confidence, not by size: green where the input came from the student, amber where the reader set it, grey and hatched where nothing is set yet. A reader must be able to tell at a glance how much of the total rests on their own guesses, and the page says that share out loud as a sentence.
+Include a one-line statement of what would turn this from a model into a measurement: the system logging how long each run actually took, and how often a gate was released without a change. Until that exists, the page header says "modelled, not measured", and it says it every time, not only the first.
+
+## Sample data and real data
+One global switch, visible on every tab. **Sample** fills the whole Command Center with believable made-up data so you can see the shape of it on day one. **Real** shows only what your system has actually produced — which on day one is almost nothing, and that is the point. Sample data must be visibly labelled as sample on every screen it appears on. Nobody should ever demo sample data by accident.
+
+## Live indicators
+Anything that can be connected or disconnected, running or stopped, gets a status dot with a last-checked time. Grey for unknown, not green. A dashboard that looks healthy before anything is built teaches you to distrust it.
+
+## "Live" means "as of your last sync" — say so
+Nothing on this page is live in the sense a monitoring tool is live. The files are written when you sync from the portal, and between syncs they do not change. A page that implies otherwise is the most dangerous thing you could build here, because it looks most trustworthy exactly when it is most wrong.
+
+Read `generated_at` from `.colaberry/manifest.json` and put it in the header of every tab, as an absolute date and a relative age: "Data as of 12 August 2026 (3 days ago)". Not a bare relative time — "3 days ago" alone is unreadable in a screenshot.
+- Under about a day old: show it plainly.
+- Between a day and a week old: show it plainly too, with the age. It is not a warning yet.
+- Over about a week old: show it as a warning, and say "sync from the portal to refresh".
+
+Word it "Data as of", not "Last synced". Those are different facts and only the first one is true: the stamp moves when the DATA CHANGES, so a sync that found nothing new leaves it alone. An old stamp therefore means either "nothing has happened" or "you have not synced" — the page cannot tell which, must not guess, and should prompt a sync either way. Being honest that you do not know beats picking the flattering reading.
+
+## Your colours
+Use the brand colours you chose for this project. If you have not chosen any yet, use a neutral palette and leave the choice in one place in the code so it is a one-line change later — do not scatter hex codes through the components.
+
+## The requirements this has to reflect
+Your full set, so the Command Center can show all of it:
+- **REQ-001** (FUNC, must) — The system must consolidate NTMWD's two current websites into a single domain (ntmwd.com) while retaining district subdomains.
+- **REQ-002** (FUNC, must) — The system must support role-based access control for content creators and editors.
+- **REQ-003** (FUNC, must) — The system must provide tools to migrate existing content from the two current websites into the new consolidated site.
+- **REQ-004** (FUNC, must) — The system must incorporate performance optimization techniques such as caching strategies, image optimization, and site speed enhancements.
+- **REQ-005** (FUNC, must) — The system must notify users of application downtime, both for planned maintenance and unexpected outages.
+- **REQ-006** (FUNC, must) — The system must support remote access for management purposes.
+- **REQ-007** (SAFE, must) — The system must adhere to security requirements outlined in the scope of work, including FIPS 140-2 for encryption.
+- **REQ-008** (SAFE, must) — The system must implement privacy protections including data encryption and user consent management.
+- **REQ-009** (FUNC, must) — The system must include identification and authentication mechanisms that integrate with NTMWD's existing network technologies.
+- **REQ-010** (FUNC, must) — The system must redesign and implement the NTMWD Internal Portal on Microsoft 365 SharePoint.
+- **REQ-011** (FUNC, must) — The system must provide fully managed hosting services for the public-facing website/content section.
+- **REQ-012** (FUNC, must) — The system must allow the NTMWD team to build dynamic, media-rich pages without developer intervention, using a flexible, drag-and-drop component library.
+- **REQ-013** (SAFE, must) — The system must comply with all requirements of NIST SP 800-53 for a moderate impact system.
+- **REQ-014** (SAFE, must) — The system must provide a disaster recovery plan addressing recovery efforts for the proposed system and data.
+- **REQ-015** (NFR, should) — The system must provide user documentation for the information system that describes its use.
+- **REQ-016** (SAFE, must) — The system must ensure data collected remains under the ownership of NTMWD and is available on request.
+- **REQ-017** (SAFE, must) — The system must return all sensitive information received from NTMWD in a manner consistent with NTMWD policy on sanitization of information system media.
+- **REQ-018** (SAFE, must) — The system must have clearly defined MFA support, admin access, audit logging, and security incident response.
+
+## Your stories, in build order
+**r0 · Foundation**
+- STORY-001 — Consolidate NTMWD Websites into Single Domain (due 2026-12-03)
+- STORY-002 — Implement Role-Based Access Control (due 2026-12-03)
+- STORY-003 — Implement Basic Security Compliance (due 2026-12-04)
+- STORY-012 — Migrate Existing Content to New Site (due 2026-12-04)
+- STORY-013 — Integrate Identification and Authentication Mechanisms (due 2026-12-05)
+**r2 · Full build-out**
+- STORY-004 — Enhance Site Performance (due 2026-12-07)
+- STORY-005 — Enable Remote Management Access (due 2026-12-08)
+- STORY-006 — Implement Downtime Notification System (due 2026-12-09)
+- STORY-007 — Implement Privacy Protections (due 2026-12-11)
+- STORY-008 — Develop Employee Communications Portal (due 2026-12-12)
+- STORY-009 — Establish Managed Hosting Services (due 2026-12-13)
+- STORY-010 — Finalize Security Features (due 2026-12-14)
+- STORY-011 — Complete User Documentation (due 2026-12-15)
+- STORY-014 — Enable Dynamic Page Building for NTMWD Team (due 2026-12-16)
+- STORY-015 — Develop Disaster Recovery Plan (due 2026-12-17)
+- STORY-016 — Ensure Data Ownership and Availability (due 2026-12-18)
+- STORY-017 — Return Sensitive Information Consistently with NTMWD Policy (due 2026-12-20)
+
+## Done means — these exact lines
+These are the acceptance criteria the platform checks. They go into `.colaberry/progress.json` **word for word** — they are matched by text, so a reworded line does not count.
+- Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.
+- Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.
+- Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.
+- Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.
+- Trust — no tab shows a number, a connection or a result the project has not actually produced.
+
+**While the build is paused at the Overview checkpoint, this story cannot verify yet** — the first criterion needs all nine tabs to exist. That is expected, not a fault: say **build the rest**, let the other eight get built, and then finish Step 3.
+
+## What good looks like
+- Every tab above exists and is reachable from the Command Center.
+- Every card drills down one level, including the ones with no data behind them yet.
+- The sample/real switch works on every tab, and sample data is labelled as sample everywhere it shows.
+- The project management tab shows your real releases and your real due dates, not placeholders.
+- Nothing on the page claims a number, a connection or a result that your project has not actually produced.
+- Every tab is rendered from `.colaberry/plan.json` and `.colaberry/progress.json` read at runtime. No plan content is hard-coded into a component.
+- Every tab shows the "Data as of" stamp, and it visibly changes to a warning once the data is over a week old.
+- Deleting a story from the plan file and reloading removes it from the page. If it survives, you hard-coded something.
+- It reads as THIS project, not a template: the student's own words are on Overview and Outcomes, and every tab whose data has a shape shows it as a picture (the release track, the enforcement matrix, the data flow, the agent workflow, the Gantt, the traceability matrix, the entity diagram), with the detail one click below.
+
+## Questions to raise, without stopping
+Do not stop the build for these. Take the safe path each one names, keep going, and list every one you hit in your summary at the end, so I can answer them in one go:
+- A tab needs data your plan does not contain — build the empty state and ask, rather than inventing the data.
+- You are about to hard-code a KPI value, a customer name, or an integration status. Do not; read it from the files or show the empty state.
+- The guardrails tab is empty because your plan has no SAFE requirement — that is worth fixing before you build further.
+- The data model you propose: put it in `command-center/data-model.json` and the tab, and ask me to review it before any table is created.
+The two real pauses are unchanged: Step 2a stops to tell me what is already here, and the Overview checkpoint below stops for my review.
+
+## When you finish: record what this story taught the project
+Before you start, read `.colaberry/plan.json` (its `derived.understanding` is what the student
+told us, quoted) and, when it is there, the section "What the platform understands about this
+project" in `docs/stories/STORY-000.md`. That is the current truth; if the two ever differ,
+plan.json is the newer one. Note anything this story adds to it: a system it turns out to talk
+to, a decision you had to make, a limit you discovered, a role or approval point that appeared.
+
+When the acceptance criteria pass, write `.colaberry/enrichment/STORY-000.json` with exactly this shape:
+
+```
+{
+  "schemaVersion": "1",
+  "projectId": "<project_id from .colaberry/manifest.json>",
+  "storyId": "STORY-000",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "<ISO timestamp>",
+  "sourceCommitSha": "<sha of your last commit, or null>",
+  "factProposals": [
+    {
+      "dimension": "integrations",
+      "value": "Reads open tickets from the Zendesk API.",
+      "evidence": "src/zendesk/client.ts"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Poll every 5 minutes rather than subscribe to webhooks.",
+      "rationale": "no webhook access in the sandbox",
+      "evidence": "src/poll.ts"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Attachments over 10MB are skipped.",
+      "evidence": "src/zendesk/client.ts#L40"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "zendesk.client.test.ts"
+    }
+  ],
+  "measurementEvents": []
+}
+```
+
+Rules for that file:
+- Only what this story's work actually shows. Each entry names the file, commit or test that
+  proves it. No evidence, no entry.
+- `dimension` is one of: problem, desired_outcome, actors, current_workflow, inputs, outputs,
+  data, systems, integrations, pain_points, exceptions, approval_points, security_context,
+  ai_opportunities, human_only_decisions, assumptions, unknowns, constraints,
+  success_definition, delivery_profile.
+- Never claim a business result. What the business wanted, what hurt before, what "success"
+  means: those are the student's statements, not the build's, and the platform refuses them
+  from this file.
+- If you found something that contradicts the truth, still write it: the platform files it as
+  a question for the student rather than replacing what they confirmed.
+- `projectTruthBaseRevision` is `truth_revision` from `.colaberry/manifest.json`, or 0 if absent.
+  The 0 in the example is a placeholder: replace it with the number you read.
+- `sourceCommitSha` is the commit the evidence is in. This file usually lands in the same commit
+  as the work, which cannot name its own sha, so use the sha of the commit before it
+  (`git rev-parse HEAD` before you commit), or null.
+- Every evidence `kind` (in `demonstrationEvidence` and anywhere else it appears) is one of:
+  file, commit, test, url.
+- Commit it with the story. The platform reads it on push; pushing it twice changes nothing.
+
+## How I want you to work
+- Build it so the data comes from one place. You will point it at your real system as you build, and you should not be rewriting tabs to do it.
+- Show me the Overview tab first and stop. Get that right before building the other eight.
+- While you are paused there, the other eight tabs must still be REACHABLE and must not look locked, greyed out, or gated. Each one renders a plain "Not built yet — say **build the rest** when Overview looks right" state. Nothing that implies the student lacks permission or has to unlock anything: the build is waiting on them, not the other way round.
+- Put a short banner on Overview itself while you are paused, saying the build is stopped for their review and how to continue. When they say **build the rest**, build the remaining eight, remove the banner, and then go straight on to Step 3 and finish the job: tick the criteria that are genuinely true in `.colaberry/progress.json`, commit naming the story, and push. Removing the banner is not the finish — and finishing is not permission to tick a line that is not true yet, so leave any such line unticked and tell them which one and why.
+
+## Step 3 — finish it, so the platform can confirm it
+A story is confirmed when BOTH halves are true: every acceptance criterion is ticked in `.colaberry/progress.json` — each one because it is genuinely true — AND a commit names the story. Neither on its own is enough.
+- Create or update `.colaberry/progress.json` so it carries this story with every **Done means** line present word for word. Only tick a line when it is actually true — the file is the claim, the commit is the evidence:
+
+```json
+{
+  "schema_version": 2,
+  "_how_to_use": "Start with every criterion false — that is the correct starting state, not an unfinished one. false means \"not claimed\": either not done, or done but not yet checked. Set one to true only after you have read the code and confirmed it is genuinely true today. Nothing is lost by leaving a line false; a story sitting at 3 of 5 reports honestly and the portal shows you which two are left. Do not retype the criterion text — flip the boolean beside it.",
+  "stories": [
+    {
+      "id": "STORY-000",
+      "criteria": [
+        {
+          "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "passed": false
+        },
+        {
+          "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.",
+          "passed": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+That is the starting state: nothing claimed yet. Every line is `false` because nothing has been confirmed, not because the work is bad — a file like that is correct, not unfinished. Set a line to `true` only when it is genuinely true in the repo today, and leave the rest unticked. Leaving a line `false` costs nothing: a story at 3 of 5 reports honestly and the portal tells you which ones are left.
+
+- **If the file already carries this story, reconcile it — do not rewrite it.** Add any **Done means** line that is missing with `"passed": false`, leave the ticks that are already there alone, and change a `false` to `true` only for a line you have just made true. A criterion added after this build started begins unticked like every other one; it does not inherit a tick from the lines around it.
+- **Bringing an older build up to the current standard is not permission to tick the new lines.** A line is ticked because it is true in the repo today — never because the rest of the story is finished, never because the build looks done, and never to make the count come out even. Leave every line you have not actually satisfied unticked, and tell me which ones and why.
+- Commit with the story id in the message — `git commit -m "STORY-000: build the Command Center"` (a `Story: STORY-000` line in the body works too) — then push.
+- **To read the file back before you commit**, open `.colaberry/progress.json` in the editor, or run `cat .colaberry/progress.json`. It is a plain JSON file in your repo and nothing else writes to it, so what you see there is exactly what the platform will read. If it will not open, or the editor reports a syntax error, fix the JSON first: a file that cannot be parsed counts as no claims at all rather than as an error.
+- **To check what the platform currently sees**, look at the story on the portal. It shows each criterion with a tick or a blank, and that view is built from the last push it read. If the portal and your file disagree, the push has not landed yet: press "Sync from GitHub" and look again before changing anything in the file.
+- Then tell me to watch the portal. If Step 1 worked, the criteria tick themselves within about ten seconds and the story flips to verified without me clicking anything. If I skipped Step 1, I press "Sync from GitHub" and the same thing happens.
+
+## Step 4 — put it online (optional, one command)
+GitHub Pages will host the Command Center for free, and the portal picks the address up on its own. **This is a bonus. Nothing about whether this story verifies depends on it** — skip it and Step 3 still confirms exactly the same way.
+- Turn Pages on for this repo, building from the default branch:
+
+```bash
+gh api repos/$(gh repo view --json nameWithOwner -q .nameWithOwner)/pages --method POST \
+  -f 'source[branch]=main' -f 'source[path]=/'
+```
+
+Use your default branch if it is not `main`.
+- **If it is already on, GitHub answers 409 — that means it is done, so leave it alone and move on.** Do not delete and recreate it.
+- **If it refuses because the repo is private,** Pages needs a paid plan for private repos. Tell me plainly that it was refused and carry on — do not retry it, and do not ask me to upgrade anything. The story still verifies without it.
+- **Check that `.nojekyll` is at the repo root, and add it (an empty file is fine) if it is not.** Without it, Pages runs Jekyll, Jekyll skips every folder whose name starts with a dot, and the published page cannot load `.colaberry/plan.json`: the site answers, every tab is empty. The platform commits this file itself when it can write to your repo.
+- You do not need to find the address yourself. The first build takes a minute or two; the platform checks after each push and after a Sync, and the **Command Center** link appears in the portal header once the site actually answers.
+- What it asks for is `index.html` at the site root — `https://<your-github-name>.github.io/<your-repo>/`. That is the reason the entry point goes at the root of the repo rather than in a subfolder, and it is the whole of the reason. If yours is one directory down the platform still finds it, but the address in your header is the longer one.
+
+
+## Acceptance — your stop condition
+
+These are the exact lines the platform checks, character for character. Tick a box
+here as it genuinely passes, and set the matching `passed` flag in
+`.colaberry/progress.json` — the JSON is what the platform reads, this list is for you.
+If a `text` value in that file does not match its line here, the platform ignores it
+and the story cannot verify; make the JSON match this list rather than the other way
+round.
+
+- [ ] Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.
+- [ ] Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.
+- [ ] Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.
+- [ ] Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.
+- [ ] Trust — no tab shows a number, a connection or a result the project has not actually produced.
+
+When every box above is ticked **and** a commit names the story, the platform
+confirms it on its own — within about ten seconds if you did Step 1.

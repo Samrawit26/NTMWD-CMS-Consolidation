@@ -1,147 +1,124 @@
-# STORY-900 · Build the connected demo
+# STORY-900 — Build your connected demo
 
-**As** the project owner, **I want** a clickable, sample-data preview of the finished NTMWD CMS
-Consolidation app, **so that** stakeholders can see what the system will look like before any of
-it is built for real.
+As a builder, I want a clickable preview of the finished application filled with sample data, so that anyone can see what I am building before it is built.
 
-## What this story built
+**Release:** ahead of the plan — right after the Command Center, before your own stories
+**Owner:** you, with Claude Code
+**Blocked by:** STORY-000 — the demo takes its data shape from the Command Center's data model
 
-- `docs/demo-kit/` — the demo-kit platform files (the rendering engine `index.html`, the contract
-  `DEMO_SPEC_CONTRACT.md`, and the scaffold scripts `scaffold-demo-spec.mjs`,
-  `scaffold-demo-events.mjs`, `scaffold-shape-to-screens.mjs`, `scaffold-kit-version.mjs`,
-  `build-standalone.mjs`). These did not exist in this repo before this story; they were supplied
-  as the kit this story depends on and are never edited by project-specific work.
-- `command-center/data-model.json` — extended, not replaced. STORY-000's original `entities` array
-  (read by the Command Center's own Data Model tab, `assets/app.js`) is untouched. A new `tables`
-  array was added beside it: the same 21 tables and fields, with a `type` inferred from each
-  field's own name (an `_id` suffix as a reference, `_on`/`_at` as a date or timestamp,
-  `granted`/`passed`/`mfa_used`/`available_on_request` as yes-or-no) — this is the shape
-  `scaffold-demo-spec.mjs` reads. No field was added, removed, or renamed, and no numeric ceiling
-  was invented: none is stated anywhere in the plan's own requirements, so none is claimed.
-- `command-center/operating-model.json` — states the business's shape: **`casefile`**, not written
-  into `.colaberry/plan.json` (the platform's own file). See *the operating-model decision* below.
-- `demo/index.html` — an unmodified copy of the engine.
-- `demo/demo-spec.json` — scaffolded, then hand-refined: a named persona (Priya Patel, Website
-  Administrator), one named user opened as the day's case (Dara Quinn, a Content Editor whose
-  water-quality report was published today), believable NTMWD-flavored names in place of the
-  scaffold's generic placeholders (website domains, subdomains, roles, content titles, audit
-  checks, protocols, data-ownership categories, disaster-recovery plans, documentation pages,
-  templates, posts), a navigation trimmed to match which stories own a screen and which run only in
-  the background, coverage rows pointing at the real screen for every screen-owning story, and a
-  `shown_as` line on every guardrail naming where in the sample it visibly holds.
-- `demo/standalone.html` — the single-file, double-click-able build, with the refined spec inlined.
-- `assets/app.js` — one link-only card added to the Overview tab ("Preview the finished app"),
-  pointing at `demo/index.html`. The Command Center does not read `demo/demo-spec.json` and shows
-  none of its sample values as its own.
-- `docs/demo-kit/index.html` — two engine fixes, both generic (nothing project-specific), found
-  while checking that a decision actually ripples: a **Reset demo** button, since every action
-  mutates a row object the spec itself holds, so the only clean way back to the original sample is
-  to re-parse it from a pristine JSON string saved at boot, not to try to undo the mutation; and a
-  `PLAN` recompute on every render rather than once at boot, since a decision card or a live badge
-  built from a stale plan kept showing a decision already made.
+## The requirement this satisfies
 
-## The one decision waiting on a person
+None of yours, and that is deliberate. Like the Command Center, the demo is not part of your
+system. The Command Center is the window onto what exists; the demo is the picture of what
+will. It has no row in `docs/TRACEABILITY.md`.
 
-Tomas Mbeki (Content Editor) submitted "Board of Directors Meeting Notice — January" and it is
-sitting in `in_review`. Priya Patel can **Publish** it or **Hold for changes**. Publishing: moves
-the content item out of `in_review` (the held row, released), drops the "Content items" nav badge
-from 1 to 0 (the badge, clearing), and adds a line to the access-log activity feed naming her and
-the title (the log, signed by a person) — all three results the brief names, from one click. The
-engine surfaces this automatically: `content_item.actions[].when` is the only thing this story
-wrote, and the engine's own `planDecisionCards` scans every entity's actions against its rows and
-puts a matching one on the Today screen as a decision card, with no further wiring. **Reset demo**
-(next to the plan version, in the permanent banner) puts it back to `in_review` and brings the card
-back, so a stranger can try it more than once.
+## Read this first
+Your Command Center shows what is TRUE about this project today. This story builds the other half: a clickable preview of what the FINISHED application will look like, filled with sample data, so you can show someone the destination before you have built the road.
+It lives in `demo/`, apart from the Command Center, and every screen says it is sample data. Keep it that way. The Command Center must never show a made-up number as its own; the demo is made of nothing else. They link to each other and share nothing.
+If some of the demo is already built, this brief repairs it rather than replacing it. Step 1 finds out how much is there, and you only build what is missing.
 
-## The operating-model decision
+## Step 1 — take stock before you change a single line
+- Read `.colaberry/plan.json`, `.colaberry/manifest.json` and `command-center/data-model.json`. Read `docs/demo-kit/DEMO_SPEC_CONTRACT.md`, which says what every field of the demo spec means.
+- **If `command-center/data-model.json` does not exist, STOP.** The sample data takes its shape from the data model, and the data model is the last tab of the Command Center. Tell me STORY-000 is not finished; do not invent tables.
+- If `demo/demo-spec.json` already exists, read it and compare its `source.plan_sha256` with the manifest. Tell me whether the demo was built from the current plan or an older one, which screens exist, and what you propose to do. Then wait for me.
 
-**`casefile`**, around `user`. Six of the plan's eighteen requirements (REQ-002 role-based access,
-REQ-008 privacy/consent, REQ-009 authentication, REQ-016 data ownership, REQ-017 sanitization,
-REQ-018 MFA/admin/audit/incident response) are all answerable by the same question: *what does
-this system hold about this person, and what have they done*. The data model backs that
-structurally, not just in the requirement text — more tables point at `user`
-(`access_log_entry.user_id`, `authentication_attempt.user_id`, `content_item.owner_user_id`,
-`employee_communication_post.posted_by_user_id`, `downtime_notification.acknowledged_by_user_id`,
-`page_template.created_by_user_id`, `privacy_consent_record.user_id`) than at any other table —
-which is the same structural rule the demo engine itself uses to decide what "the work" is about.
-Full evidence is recorded in `command-center/operating-model.json`.
+## Step 1b — name how this business runs
+This is the one judgement the floor cannot make for you, and it decides what the demo looks like. Every demo used to open on a Today page of tiles with a table per table, whatever the business was, so a dispatch operation, a dental practice and a loan book all came out as the same app with different nouns. What stops that is you saying what SHAPE the work has.
+- Read the `app.operating_model` section of `docs/demo-kit/DEMO_SPEC_CONTRACT.md`. It lists the eight kinds you may choose from and what each one has to be able to show.
+- Choose the ONE kind this business runs on. Not the one that sounds closest to the words in the plan: the one that answers the question a person here opens the app to ask. A coverage business asks what is still uncovered and how long is left. A pipeline business asks where everything is stuck. A queue business asks what is waiting on me.
+- Write it to `command-center/operating-model.json`: the `kind`, one sentence of `why` in the language of the business, and `evidence` citing the fields that make it true, spelled exactly as the data model spells them.
+- **You may choose the shape. You may not invent it.** The scaffold resolves every citation against the data model and refuses a claim that names a field you do not have, or a kind those fields cannot support. If it refuses, it tells you why and leads with Today instead. A refused claim is a wrong answer, not bad luck: read the reason and either cite the right fields or choose the kind the data actually supports.
+- Never cite a field the data model marks RESTRICTED. It shows no value in a demo, so it cannot be the proof of anything.
+- If no kind honestly fits, write no file and say so. A demo that leads with the records and says why is better than one shaped like a calendar with nothing on a clock.
 
-## Which stories show where
+## Step 2 — lay the floor (two commands, no judgement)
+The platform ships the parts that must be right. Use them; do not rewrite them.
+```
+mkdir -p demo
+cp docs/demo-kit/index.html demo/index.html
+node docs/demo-kit/scaffold-demo-spec.mjs --repo . --out demo/demo-spec.json
+```
+`demo/index.html` is the engine. It draws whatever `demo/demo-spec.json` describes and contains nothing about this project, so **you never edit it**. The scaffold reads the plan and the data model and writes a first spec, SHAPED BY THE KIND YOU NAMED: the lead screen a person in this business would actually open, then a screen per table, navigation, an approval queue for every agent that may not act alone, the agent and person roster, the guardrails, and seeded sample rows. It is correct and connected, and it reads like a database. Step 3 is where it becomes a product.
+- Skip the scaffold if `demo/demo-spec.json` exists and `source.refined` is true: running it again would overwrite refined work. Repair that file in place instead.
 
-Ten stories own a dedicated screen: STORY-001 (Websites), STORY-002 (Roles), STORY-004
-(Performance metrics), STORY-005 and STORY-013 (Authentication attempts), STORY-006 (Downtime
-notifications), STORY-008 (Internal portal posts), STORY-011 (Documentation), STORY-012 (Content
-migration jobs), STORY-014 (Page templates). The remaining seven — STORY-003, 007, 009, 010, 015,
-016, 017 — are security, privacy, hosting, and compliance work with no screen of their own; they
-appear as activity-log lines and are represented structurally through the guardrail rows on the
-Rules screen instead. `demo/demo-spec.json`'s `coverage` array states this for all seventeen
-stories, never silently.
+## Step 3 — turn the floor into one believable day
+Edit `demo/demo-spec.json` only. When you are done set `source.refined` to true.
+- **Pick one moment.** One person, one day, one time of day, with something in flight: a thing just finished, a thing in progress, and a decision waiting on a person. Every row on every screen must be consistent with that moment. If a row says a gap is open, nobody has filled it.
+- **Pick the person the home screen is for** from the roles below, and write the home screen for the first thing they need to know when they open it.
+- **Name things the way that person would.** Screen titles, column labels and status words come from the stories and requirements, not from table names. "Gaps", not "gap". "Waiting on Dana", not "pending".
+- **Never type a total.** A count on a tile is a `where` over the rows, so it is always right and it changes when someone clicks. If you want a tile to say 3, there must be three rows.
+- **Keep the navigation short.** A table a person would go looking for gets a place in it. A join table does not; it is reached from the record it belongs to.
+- **Make one decision ripple.** The approval a person gives must change something somewhere else (the `also` field): the held row is released, the badge clears, the log gains a line signed by a person.
+- **Sample people are fictional.** Invented names, `555-01xx` phone numbers, `@example.com` addresses. No real customer, employee or company of yours or anyone else's.
+- **Fill in `coverage`:** one row per story in the plan, pointing at the screen that shows it, or saying in a sentence why nothing does. An honest "not shown" passes; a missing row does not.
 
-The plan's own `agents` list is empty (`.colaberry/plan.json` has not scoped any agents yet), so
-the roster screen says exactly that — "The plan names no agents yet" — rather than inventing a
-team. Every event in the sample timeline still carries a real actor (mostly the build's own
-runtime, since no agent is named to attribute work to).
+## Step 3b: give the engine something to draw
+The engine chooses what each screen draws from the shape of your spec, with no idea what your project is about. It draws a timeline of the work, meters against their targets, a funnel, the path a piece of work took, a breakdown by status, and who did what. It never invents a value to make a picture, so each one appears only if the spec carries what it needs, and otherwise the table stays. These rules are the difference between a demo that looks like an application and one that looks like a database.
+- **`work_id` names a ROW, not a story.** Every event belongs to one piece of work in the sample: a gap, an order, a document. Write the row's own id, exactly as it appears in `entities.<table>.rows[].id`. Never `"<table>-<id>"`, never a story id. This is what lets the timeline label a lane with the work it is about instead of a code.
+- **Give a piece of work its own start and end**, as two fields of the SAME type: `starts_at` and `ends_at` both `time`, or `opened_on` and `closed_on` both `date`. Those two become the bar on the timeline. A date paired with a start time draws a bar from midnight, which is a true picture of nothing. Display strings are fine ("8:30 AM", "Nov 25"): the demo has one day, and the engine reads them against it.
+- **Declare the waiting period, if your work has one.** An entity may carry `window: {from, to, label}` naming two of its own time fields: the stretch inside the work when something was awaited, like a reply window or a cut-off. The timeline draws it under the bar, solid while it ran and dashed once it is past, which is how a reader sees a promise that is still open against one already missed. Declare it only where your plan states one; a deadline nobody agreed to is worse than no line at all.
+- **Say what a number is measured against.** A number field with a `max` (or `target`) and a `unit` is drawn as a meter with its limit marked, so "85 min against 30 min" reads as over at a glance. Put the limit in only when the plan or the data model states one. Inventing a target to get a nicer picture is inventing data.
+- **Make the sample reach the lines your spec draws.** Wherever a field states a `max` or `target`, the sample rows must include at least one that is OVER it and one close to it. A set of rows where everything sits comfortably inside every limit is the one sample that teaches a reader nothing: the summary band drops its "how many are late" figure, the funnel loses nothing at any stage, and the page reads as a screenshot of a quiet morning. This is NOT permission to invent a limit, and the rule above still holds: the ceiling comes from the plan or the data model or it is left out. It is the SAMPLE that is simulated, and a simulation in which nothing ever goes wrong is not a demonstration of a system whose whole purpose is to catch what does.
+- **Give each enum value that means good or bad a tone** in `tones`: `ok`, `attention`, or `strong` for the state that matters most. A neutral middle state ("offered", "in review") keeps none, because there is no neutral tone and the absence is what grey means. Status is the one thing a reader scans for, so order `values` the way the work actually moves, earliest state first: that order is what the funnel and the pills read.
+- **Several actions per piece of work, linked by cause.** Each event's `parent_event_id` is the action that caused it, inside the same `work_id`. Three or four linked actions on one item is what draws the path of steps and what puts more than one mark on a lane. One event per story, all with different `work_id`s, draws neither.
+- **Set `app.command_center_href`.** It is the one link out of the demo, and without it a reader who wants to know what is actually true about this project has nowhere to go from here. The demo is the fiction and the Command Center is the record; they are only worth anything side by side. A visual audit of the first real demo found this missing on all ten of its screens.
+- **Let a person act in the timeline, not only agents.** Where your plan keeps a decision for a human, the release is its own event with `actor.type: "human"`, `autonomy_tier: "A0"`, and the agent's action as its child. The demo's whole claim is that a person is in the loop; a timeline in which only agents appear says the opposite.
 
-## Known rough edges, named rather than hidden
+## Your project
+**NTMWD CMS Consolidation.** A comprehensive SaaS CMS to consolidate NTMWD's websites, enhance performance, and ensure security compliance.
 
-- `.colaberry/manifest.json` does not carry `plan_version` or `plan_sha256`. Rather than leave the
-  banner reading "plan unversioned," `demo/demo-spec.json`'s `source.plan_version` names the
-  manifest's own `truth_revision` (`truth-rev-0`), and `source.plan_sha256` is a real SHA-256 of
-  `.colaberry/plan.json` as committed, computed rather than invented. If the platform later adds
-  real `plan_version`/`plan_sha256` fields to the manifest, re-running the scaffold picks those up
-  instead.
-- The 17 timeline events were generated per-story by the scaffold's own event builder before this
-  story's hand-refinement pass, so a few of Dara Quinn's timeline marks on the Today screen carry
-  story-title language ("Return Sensitive Information Consistently with NTMWD Policy") rather than
-  a line written in her own voice. The facts she's shown with directly — her role, her published
-  report, her MFA sign-in, her consent record, one granted and one denied access-log entry — were
-  hand-written for this story; the generic event action text for the other fifteen stories was not,
-  for scope reasons.
-- Several background-only entities (security audit checks, protocol events, disaster-recovery
-  plans, data-ownership records, sanitization requests, hosting records, performance metrics,
-  documentation pages, templates, internal posts) got a lighter naming pass than the user-facing
-  screens — enough to replace the scaffold's "Title A / Title B / Title C" placeholders with
-  plausible NTMWD-flavored text, not a full hand-authored scenario for every row.
+### Screens the plan promises
+Each of these stories gives a person something to open. Each needs a screen, or a row in `coverage` saying why it has none.
+- **STORY-001** Consolidate NTMWD Websites into Single Domain — NTMWD Main Site, release r0
+- **STORY-002** Implement Role-Based Access Control — CMS Dashboard (action: manage roles), release r0
+- **STORY-004** Enhance Site Performance — NTMWD Main Site (action: view performance), release r2
+- **STORY-005** Enable Remote Management Access — CMS Dashboard (action: remote manage), release r2
+- **STORY-006** Implement Downtime Notification System — NTMWD Main Site (action: view notifications), release r2
+- **STORY-008** Develop Employee Communications Portal — Employee Portal (action: access communications), release r2
+- **STORY-011** Complete User Documentation — Documentation Portal (action: view documentation), release r2
+- **STORY-012** Migrate Existing Content to New Site — Content Migration Tool, release r0
+- **STORY-013** Integrate Identification and Authentication Mechanisms — Login Page (action: authenticate), release r0
+- **STORY-014** Enable Dynamic Page Building for NTMWD Team — Page Builder, release r2
 
-## Verified
+### Work that happens in the background
+These have no screen of their own. They show up as lines in the activity log and as agents on the "Who does what" screen.
+- **STORY-003** Implement Basic Security Compliance — Security Compliance Job
+- **STORY-007** Implement Privacy Protections — Privacy Protection Job
+- **STORY-009** Establish Managed Hosting Services — Hosting Service Job
+- **STORY-010** Finalize Security Features — Security Finalization Job
+- **STORY-015** Develop Disaster Recovery Plan — Disaster Recovery Plan
+- **STORY-016** Ensure Data Ownership and Availability — Data Management System
+- **STORY-017** Return Sensitive Information Consistently with NTMWD Policy — Data Sanitization Process
 
-A headless pass against `demo/demo-spec.json` confirmed: every one of the 17 nav screens renders
-without error; every one of the 117 sample rows across all 21 entities opens its own detail page
-one level down from wherever it's listed; the permanent banner names the plan version and hash
-(not "unversioned"); the trust timeline renders; every one of the 7 guardrails has a `shown_as`
-line; and the `coverage` array gives all 17 stories either a real screen link or an honest
-`screen: null` note. The same pass also caught and fixed two real defects this story's first
-refinement pass had missed: `data_ownership_record` had one sample row stating
-`available_on_request: false`, which directly contradicted REQ-016 (all collected data must be
-available on request) — now `true` on every row, so no sample row breaks a guardrail — and several
-background entities still carried the scaffold's unrefined placeholders ("Role B" / "Action B",
-"Method B".."F", "Body A".."F", "Layout components A".."F", and a requester named "You") in rows
-this story's first naming pass skipped; all are now real, fictional, business-appropriate text. No
-field in the data model is marked restricted, so "no restricted field holds a value" holds because
-there is nothing to restrict yet — the scaffold would honor a `RESTRICTED` note the moment one is
-added. A further pass simulated the decision itself end to end against the live engine: the
-Publish button appears on the Today screen and on the content item's own detail page, clicking it
-removes the decision card, clears the nav badge, and adds a signed line to the activity log; Reset
-demo restores all three. The same pass found and fixed two more real defects: `content_item` and
-`employee_communication_post` both have their own `title` field but the scaffold had titled them
-`{owner_user_id} · {updated_at}` instead, so every content item and portal post read as a person
-and a timestamp rather than its actual headline — now `{title}` (and `{title} · {posted_at}` for
-posts, matching how `documentation_page` was already titled). `demo/standalone.html` was rebuilt
-from the corrected spec and re-checked the same way.
+### Who does what
+Your plan has no scoped agents yet. Show who owns each story instead, and say on the roster screen that the agent team is not scoped.
 
-## Not done yet
+### What the sample data must never show
+Guardrails apply to made-up data too. A demo in which the system breaks its own promise is worse than no demo.
+- **REQ-007** The system must adhere to security requirements outlined in the scope of work, including FIPS 140-2 for encryption.
+- **REQ-008** The system must implement privacy protections including data encryption and user consent management.
+- **REQ-013** The system must comply with all requirements of NIST SP 800-53 for a moderate impact system.
+- **REQ-014** The system must provide a disaster recovery plan addressing recovery efforts for the proposed system and data.
+- **REQ-016** The system must ensure data collected remains under the ownership of NTMWD and is available on request.
+- **REQ-017** The system must return all sensitive information received from NTMWD in a manner consistent with NTMWD policy on sanitization of information system media.
+- **REQ-018** The system must have clearly defined MFA support, admin access, audit logging, and security incident response.
+For each one, the sample must contain a case where the guardrail visibly HOLDS, and write where in `guardrails[].shown_as`. A field the data model marks RESTRICTED has type `private` and no value in any row.
 
-- Publishing the demo link through the portal's own "Your demo link" flow — not directly
-  actionable from here; the standalone file is ready for it.
-- A deeper hand-authored pass on the fifteen stories' worth of generic event text.
-- Having the platform add real `plan_version`/`plan_sha256` to `.colaberry/manifest.json`
-  (platform-owned file, outside this story's scope) so the demo can show its real value instead of
-  the `truth_revision`-derived stand-in.
+## Step 4 — connect it to the Command Center, one way
+- On the Command Center's Overview tab add one card, "Preview the finished app", linking to `demo/index.html`. A link only. Do not read `demo/demo-spec.json` from any Command Center tab.
+- Run `node docs/demo-kit/build-standalone.mjs demo`. It writes `demo/standalone.html`: the whole demo in one file that opens with a double-click and attaches to an email.
+- On your project page in the portal, find "Your demo link" and pick your `command-center/data-model.json`. That builds the demo on the platform and gives you one link anybody can open with no login. Unpublishing later takes the link away and keeps the demo, so you can publish the same one again.
 
-## Confidence
+## Step 5 — check it the way a stranger would, then tell me
+- Open the demo. Click every navigation item, then one row on every list. Nothing may be a dead end.
+- Make the decision that is waiting. Confirm something else on screen changed because of it, then press Reset demo.
+- Read every guardrail above against the rows. If one is broken, fix the rows, not the guardrail.
+- Commit and push. Then tell me in plain language which person and which moment you chose, and which stories are not shown and why.
 
-**90%** that the connected demo is correct, navigable end to end, honestly represents what the plan
-and data model currently say, and that its one interactive decision actually works — nav to detail
-to publish to badge to log to reset, simulated headlessly end to end against the live engine, not
-just inspected. The remaining gap is the generic event-text pass named above, a scope trade-off
-rather than a defect.
+## Done means
+- Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.
+- Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.
+- Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.
+- Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.
+- Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.
+- Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.
