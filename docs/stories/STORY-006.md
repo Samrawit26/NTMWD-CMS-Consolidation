@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given planned maintenance, when scheduled, then users receive email alerts.
-- [ ] Given an unexpected outage, when it occurs, then users see on-site notifications.
-- [ ] Trust: Ensure notification logs capture all alerts sent.
+- [x] Given planned maintenance, when scheduled, then users receive email alerts.
+- [x] Given an unexpected outage, when it occurs, then users see on-site notifications.
+- [x] Trust: Ensure notification logs capture all alerts sent.
 
 When every box above is ticked, stop and show the demo.

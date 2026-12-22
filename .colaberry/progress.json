@@ -256,21 +256,32 @@
       "criteria": [
         {
           "text": "Given planned maintenance, when scheduled, then users receive email alerts.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an unexpected outage, when it occurs, then users see on-site notifications.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: Ensure notification logs capture all alerts sent.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "src/notifications/emailSender.js",
+        "src/notifications/onsiteBoard.js",
+        "src/notifications/downtimeNotifier.js",
+        "src/notifications/server.js",
+        "test/downtime-notifier.test.js",
+        "test/notifications-server.test.js",
+        "docs/stories/STORY-006.md"
+      ],
+      "tests_added": [
+        "test/downtime-notifier.test.js",
+        "test/notifications-server.test.js"
+      ],
+      "notes": "Built on STORY-005's dependency being cleared (platform verified it 2026-12-22) and reuses createAuditLog from STORY-001 rather than a parallel logger, same pattern as every other r2 story. Planned maintenance goes through createEmailSender, a timeout+capped-retry wrapper mirroring identityProvider.js -- a timeout is not retried (ambiguous whether the email already went out) but a pre-send failure (connection refused) gets capped retries, same reasoning as the auth story. An unexpected outage is posted to an in-memory onsiteBoard, which is what 'users see on-site notifications' means in this walking skeleton (GET /notifications/onsite). All 3 criteria verified against this build: (1) scheduleMaintenance() emails every recipient and is covered at both the unit and real-HTTP level; (2) reportOutage() posts to the on-site board, visible via GET /notifications/onsite; (3) every attempt -- sent, rejected as an incorrect alert, or failed because the email provider is down -- lands in the audit log via notifier.auditLog, covering the 'notifications not sent', 'incorrect downtime alerts', and 'notification logs not capturing events' failure paths named in the story. Per CLAUDE.md's no-double-send rule, both scheduleMaintenance and reportOutage are idempotent per eventId: a retried call with the same eventId does not re-email a recipient or re-post an on-site notice (covered by dedicated idempotency tests). No real SMTP/email-provider integration exists in this environment, the same kind of stand-in as STORY-001/004/013's external-call gaps -- send() is injectable so a real provider can be wired in without changing the notifier. 75/75 tests passing (16 new).",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
