@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTMWD CMS Consolidation — Project Introduction</title>
+<style>
+  :root {
+    --dark: #14213D;
+    --bg: #E9E7DF;
+    --panel: #FFFFFF;
+    --accent: #2A5F5B;
+    --text-soft: #3A4454;
+    --rule: #D8D4C8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: auto;
+  }
+  .skip-link:focus {
+    left: 16px;
+    top: 16px;
+    background: var(--dark);
+    color: #FBFBF8;
+    padding: 8px 16px;
+    z-index: 10;
+    border-radius: 4px;
+  }
+
+  .deck-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .deck-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--dark);
+    color: #FBFBF8;
+    border-radius: 6px;
+  }
+  .deck-header h1 { font-size: 20px; margin: 0; }
+
+  .deck-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .timer { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  #timer-display { font-size: 20px; font-weight: bold; min-width: 4.5ch; }
+  .timer-warn { color: #F6C945; }
+  .timer-over { color: #FF8A80; }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #FBFBF8;
+    background: transparent;
+    color: #FBFBF8;
+    border-radius: 4px;
+    padding: 4px 10px;
+  }
+  button:hover, button:focus { background: #FBFBF8; color: var(--dark); }
+  .fallback-note { color: #FBFBF8; font-size: 13px; margin: 0; }
+
+  .toc {
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .toc h2 {
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--accent);
+  }
+  #toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  #toc-list button { border-color: var(--accent); color: var(--accent); background: #fff; }
+  #toc-list button[aria-current="true"] { background: var(--accent); color: #fff; }
+  #toc-list button:hover, #toc-list button:focus { background: var(--accent); color: #fff; }
+
+  .progress-wrap { margin: 8px 0 16px 0; }
+  .progress-bar { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 20%; transition: width .2s ease; }
+  #progress-text { margin: 6px 0 0 0; font-size: 14px; color: var(--text-soft); }
+
+  main { outline: none; }
+
+  .slide {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: clamp(24px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .slide .eyebrow {
+    font-size: clamp(14px, 1.4vw, 18px);
+    font-weight: bold;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  .slide h2 { font-size: clamp(28px, 4vw, 48px); margin: 0; color: var(--dark); }
+  .slide p {
+    font-size: clamp(16px, 2vw, 24px);
+    line-height: 1.5;
+    color: var(--text-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+  .slide .lede { font-size: clamp(18px, 2.2vw, 26px); }
+  .slide .status-tag { font-size: clamp(14px, 1.6vw, 18px); color: var(--accent); font-weight: 600; }
+  .slide .meta { font-size: clamp(13px, 1.4vw, 16px); color: var(--text-soft); font-style: italic; }
+
+  .deck-footer { margin-top: 16px; font-size: 13px; color: var(--text-soft); text-align: center; }
+
+  @media print {
+    .deck-header, .toc, .progress-wrap, .deck-footer { display: none !important; }
+    body { background: #fff; }
+    .slide, .slide[hidden] {
+      display: flex !important;
+      page-break-after: always;
+      border: none;
+      aspect-ratio: auto;
+      min-height: 90vh;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to slide content</a>
+<div class="deck-shell">
+
+  <header class="deck-header">
+    <h1 id="deck-title">NTMWD CMS Consolidation — Project Introduction</h1>
+    <div class="deck-controls">
+      <div class="timer" role="timer" aria-live="off">
+        <span id="timer-display">01:30</span>
+        <button id="timer-toggle" type="button">Start timer</button>
+        <button id="timer-reset" type="button">Reset</button>
+      </div>
+      <button id="fullscreen-btn" type="button">Full screen</button>
+      <p id="fullscreen-fallback" class="fallback-note" hidden>Full-screen isn't available in this browser. Press F11 (Windows/Linux) or Control+Command+F (Mac) instead.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <h2 id="toc-heading">Contents</h2>
+    <ol id="toc-list">
+      <li><button type="button" data-slide="0">Title &amp; overview</button></li>
+      <li><button type="button" data-slide="1">1. The person and their problem</button></li>
+      <li><button type="button" data-slide="2">2. What it costs them</button></li>
+      <li><button type="button" data-slide="3">3. What this project changes</button></li>
+      <li><button type="button" data-slide="4">4. The next milestone</button></li>
+    </ol>
+  </nav>
+
+  <main id="main-content">
+    <div class="progress-wrap">
+      <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Slide progress" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p id="progress-text" aria-live="polite">Slide 1 of 5</p>
+    </div>
+
+    <section class="slide" id="slide-0" data-index="0" aria-labelledby="slide-0-heading">
+      <p class="eyebrow">Project introduction · 90 seconds</p>
+      <h2 id="slide-0-heading">NTMWD CMS Consolidation</h2>
+      <p class="lede">For technical stakeholders who want to understand the project's value, give feedback on the current implementation, identify gaps, and agree on next steps.</p>
+      <p class="meta">Owner: not supplied. Visual style / theme: not supplied — this deck uses a plain, high-contrast default in their absence.</p>
+    </section>
+
+    <section class="slide" id="slide-1" data-index="1" aria-labelledby="slide-1-heading" hidden>
+      <p class="eyebrow">1 · The person and their problem (20s)</p>
+      <h2 id="slide-1-heading">One administrator, two websites</h2>
+      <p>NTMWD's website administrator currently runs two separate public websites, each on its own domain. Every content edit, every district subdomain, and every access permission has to be managed — and kept in sync — twice.</p>
+    </section>
+
+    <section class="slide" id="slide-2" data-index="2" aria-labelledby="slide-2-heading" hidden>
+      <p class="eyebrow">2 · What it costs them (20s)</p>
+      <h2 id="slide-2-heading">Measurement pending</h2>
+      <p>There is no sourced minutes-or-dollars figure for that duplicate-maintenance cost in the project material yet. Rather than estimate one, this is marked as measurement pending.</p>
+    </section>
+
+    <section class="slide" id="slide-3" data-index="3" aria-labelledby="slide-3-heading" hidden>
+      <p class="eyebrow">3 · What this project changes (30s)</p>
+      <h2 id="slide-3-heading">One domain, enforced access, an audit trail</h2>
+      <p>Both sites are being consolidated onto a single domain, ntmwd.com, with old subdomains redirecting correctly, and access enforced by role instead of managed by hand. The administrator still decides who holds which role — the system enforces that decision and logs every access attempt.</p>
+      <p class="status-tag">Status: implemented and tested against this repository's own test suite (STORY-001, STORY-002). Not yet demonstrated against NTMWD's real domains or a connected identity provider.</p>
+    </section>
+
+    <section class="slide" id="slide-4" data-index="4" aria-labelledby="slide-4-heading" hidden>
+      <p class="eyebrow">4 · The next milestone (20s)</p>
+      <h2 id="slide-4-heading">Foundation is done. Build-out is next.</h2>
+      <p>Consolidation, access control, and basic security compliance are complete and passing their tests. Next is Enhance Site Performance and the rest of the full build-out release, targeted for demo day.</p>
+    </section>
+  </main>
+
+  <footer class="deck-footer">
+    <p>Use the Left and Right arrow keys, or Home and End, to move between slides. This page prints one slide per page.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var current = 0;
+  var progressFill = document.getElementById("progress-fill");
+  var progressBar = document.getElementById("progress-bar");
+  var progressText = document.getElementById("progress-text");
+  var tocButtons = Array.prototype.slice.call(document.querySelectorAll("#toc-list button"));
+
+  slides.forEach(function (s) { s.setAttribute("tabindex", "-1"); });
+
+  function showSlide(index) {
+    if (index < 0 || index >= total) { return; }
+    slides[current].hidden = true;
+    current = index;
+    slides[current].hidden = false;
+    slides[current].focus({ preventScroll: true });
+    var pct = ((current + 1) / total) * 100;
+    progressFill.style.width = pct + "%";
+    progressBar.setAttribute("aria-valuenow", String(current + 1));
+    progressText.textContent = "Slide " + (current + 1) + " of " + total;
+    tocButtons.forEach(function (btn, i) {
+      if (i === current) { btn.setAttribute("aria-current", "true"); }
+      else { btn.removeAttribute("aria-current"); }
+    });
+  }
+
+  tocButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showSlide(parseInt(btn.getAttribute("data-slide"), 10));
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown") { showSlide(current + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { showSlide(current - 1); }
+    else if (e.key === "Home") { showSlide(0); }
+    else if (e.key === "End") { showSlide(total - 1); }
+  });
+
+  var fsBtn = document.getElementById("fullscreen-btn");
+  var fsFallback = document.getElementById("fullscreen-fallback");
+  var canFullscreen = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  if (!canFullscreen) {
+    fsBtn.hidden = true;
+    fsFallback.hidden = false;
+  } else {
+    fsBtn.addEventListener("click", function () {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      req.call(el).catch(function () {
+        fsFallback.hidden = false;
+        fsBtn.hidden = true;
+      });
+    });
+  }
+
+  var totalSeconds = 90;
+  var remaining = totalSeconds;
+  var ticking = null;
+  var timerDisplay = document.getElementById("timer-display");
+  var timerToggle = document.getElementById("timer-toggle");
+  var timerReset = document.getElementById("timer-reset");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function formatTime(s) {
+    var sign = s < 0 ? "-" : "";
+    var abs = Math.abs(s);
+    var m = Math.floor(abs / 60);
+    var sec = abs % 60;
+    return sign + pad(m) + ":" + pad(sec);
+  }
+
+  function renderTimer() {
+    timerDisplay.textContent = formatTime(remaining);
+    timerDisplay.classList.toggle("timer-warn", remaining <= 15 && remaining > 0);
+    timerDisplay.classList.toggle("timer-over", remaining <= 0);
+  }
+
+  timerToggle.addEventListener("click", function () {
+    if (ticking) {
+      clearInterval(ticking);
+      ticking = null;
+      timerToggle.textContent = "Resume timer";
+    } else {
+      ticking = setInterval(function () {
+        remaining -= 1;
+        renderTimer();
+      }, 1000);
+      timerToggle.textContent = "Pause timer";
+    }
+  });
+
+  timerReset.addEventListener("click", function () {
+    if (ticking) { clearInterval(ticking); ticking = null; }
+    remaining = totalSeconds;
+    timerToggle.textContent = "Start timer";
+    renderTimer();
+  });
+
+  renderTimer();
+  showSlide(0);
+})();
+</script>
+</body>
+</html>
