@@ -8,7 +8,12 @@
   "factProposals": [
     {
       "dimension": "performance",
-      "value": "A repeated request for the same resource is served from an in-memory TTL cache without recomputing it, and is measurably faster than the first request.",
+      "value": "A repeated request for the same resource is served from an in-memory TTL cache without recomputing it, and is at least 20% faster than the first request against the backend it stands in for.",
+      "evidence": "src/performance/cachedFetch.js"
+    },
+    {
+      "dimension": "performance",
+      "value": "Every cached fetch records a performance_metric audit entry (servedFrom, elapsedMs) for both the pre-cache (backend) and post-cache (cache) path on the same key, giving a before/after performance measurement in the audit trail itself, not just a hit/miss event.",
       "evidence": "src/performance/cachedFetch.js"
     },
     {
@@ -42,6 +47,11 @@
       "statement": "Reuse the audit-log module built for STORY-001 (createAuditLog) for cache and image-optimization logging instead of a fourth logging mechanism.",
       "rationale": "STORY-001/002/003/013 already share one append-only, timestamped log module; caching and image-optimization events are the same kind of event",
       "evidence": "src/performance/auditedCache.js"
+    },
+    {
+      "statement": "Adopt the platform's canonical acceptance-criteria wording for this story in plan.json, replacing the earlier session's own Given/When/Then restatement, and re-verify each criterion against the current build under that wording rather than carrying the old passed:true forward under new text.",
+      "rationale": "progress.json's sync matches passed flags to criteria by exact text; once the platform's own sync supplied canonical wording for this story, the earlier session's real, tested work became invisible to tracking purely because the wording differed, not because the work regressed. Fixing the wording mismatch at the source (plan.json) is the one-time fix; re-verifying rather than blindly re-flagging true keeps the fix honest.",
+      "evidence": ".colaberry/plan.json"
     }
   ],
   "limitations": [
@@ -67,5 +77,13 @@
     { "kind": "test", "ref": "test/performance-image-optimizer.test.js" },
     { "kind": "test", "ref": "test/performance-server.test.js" }
   ],
-  "measurementEvents": []
+  "measurementEvents": [
+    {
+      "metric": "cache_speed_improvement_pct",
+      "value": ">=20",
+      "unit": "percent",
+      "context": "Cached response elapsedMs vs. the backend elapsedMs it replaces for the same key, against the simulated 50ms backend delay in backend.js; not a production measurement.",
+      "evidence": "test/performance-cache.test.js"
+    }
+  ]
 }

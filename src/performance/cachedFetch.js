@@ -6,7 +6,7 @@
 class BackendTimeoutError extends Error {}
 class BackendUnavailableError extends Error {}
 
-function createCachedFetcher({ cache, backend, timeoutMs = 2000, maxRetries = 2 } = {}) {
+function createCachedFetcher({ cache, backend, timeoutMs = 2000, maxRetries = 2, auditLog } = {}) {
   if (!cache || typeof cache.get !== 'function' || typeof cache.set !== 'function') {
     throw new TypeError('createCachedFetcher requires a cache with get/set');
   }
@@ -42,7 +42,13 @@ function createCachedFetcher({ cache, backend, timeoutMs = 2000, maxRetries = 2 
     const startedAt = Date.now();
     const cached = cache.get(key);
     if (cached !== undefined) {
-      return { ...cached, servedFrom: 'cache', elapsedMs: Date.now() - startedAt };
+      const elapsedMs = Date.now() - startedAt;
+      // Trust criterion: a performance metric logged for the "after" side
+      // of the enhancement (served from cache) -- the "before" side is the
+      // backend branch below, logged the same way on the first request for
+      // the same key.
+      if (auditLog) auditLog.record({ operation: 'performance_metric', key, servedFrom: 'cache', elapsedMs });
+      return { ...cached, servedFrom: 'cache', elapsedMs };
     }
 
     let lastError;
@@ -50,7 +56,9 @@ function createCachedFetcher({ cache, backend, timeoutMs = 2000, maxRetries = 2 
       try {
         const result = await callWithTimeout(key, options);
         cache.set(key, result);
-        return { ...result, servedFrom: 'backend', elapsedMs: Date.now() - startedAt };
+        const elapsedMs = Date.now() - startedAt;
+        if (auditLog) auditLog.record({ operation: 'performance_metric', key, servedFrom: 'backend', elapsedMs });
+        return { ...result, servedFrom: 'backend', elapsedMs };
       } catch (err) {
         // A timeout means the backend is slow/unreachable -- retrying
         // immediately would just stack up more unbounded waits, so it is

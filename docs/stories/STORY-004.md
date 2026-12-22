@@ -5,21 +5,24 @@
 
 ## Done means
 
-`acceptance_criteria` for this story was empty in `.colaberry/plan.json` (every
-r2 story starts that way; only r0 had been detailed so far). REQ-004 itself is
-fully specified, so these three criteria are a direct Given/When/Then translation
-of its own three named techniques — caching strategies, image optimization, and
-site speed enhancements — the same mechanical move already used for every other
-story's criteria, not new scope. Recorded here and in `plan.json` rather than
-guessed silently; flag it if this reading is wrong.
+- Given the CMS, when performance enhancements are applied, then site speed
+  improves by 20%.
+- Given a large image, when loaded, then it is optimized for faster loading.
+- Trust: Ensure performance metrics are logged before and after enhancements.
 
-- Given a repeated request for the same resource, when it is served again, then
-  it is returned from cache without being recomputed, and is measurably faster
-  than the first request.
-- Given an image, when it is optimized, then a smaller version is produced
-  without corrupting its content.
-- Trust: Every caching and image-optimization operation is logged with
-  timestamps.
+### Update — 2026-12-21: wording reconciled with the platform's canonical criteria
+
+An earlier session found `plan.json`'s `acceptance_criteria` for this story
+empty (every r2 story starts that way; only r0 had been detailed so far) and
+wrote its own Given/When/Then restatement of REQ-004's three named techniques
+rather than leave the story ungradable. A later platform sync then brought in
+the platform's own canonical wording for the same three criteria (above), but
+`progress.json` only carries a `passed: true` flag forward when the criterion
+*text* matches exactly — so the wording change made real, tested work show up
+as unconfirmed, not a regression in the work itself. Fixed by adopting the
+canonical wording here and in `plan.json`, and genuinely re-verifying each one
+against the current build (see "Acceptance criteria" below) rather than just
+retyping the old `true` under new text.
 
 ## What this story built
 
@@ -38,7 +41,11 @@ A walking-skeleton performance layer under `src/performance/`:
   enhancement, made measurable); a miss calls the backend through an explicit
   timeout and a capped retry count, per CLAUDE.md, raising a timeout error
   (not retried) or a service-unavailable error (after capped retries) instead of
-  hanging.
+  hanging. When given an audit log, it also records a `performance_metric`
+  entry (`servedFrom`, `elapsedMs`) on every fetch — one for the backend path
+  (before the cache has anything stored for that key) and one for the cache
+  path (after it does), so the audit trail literally carries a performance
+  metric from before and after the enhancement, not just a hit/miss event.
 - `imageOptimizer.js` — `optimizeImage()`, a real nearest-neighbour downsample
   over a raw RGB pixel array. No image-codec library (sharp/libvips) is
   installed and this environment has no network access to add one, so the input
@@ -52,13 +59,15 @@ A walking-skeleton performance layer under `src/performance/`:
   malformed image request.
 
 `test/performance-cache.test.js` covers the happy path (second request served
-from cache, measurably faster, backend not recalled), an expired entry treated
-as a miss, a stalled backend timing out, a down backend failing after capped
-retries, and every cache operation logged. `test/performance-image-optimizer.test.js`
-covers a correct downscale with content preserved, a malformed image rejected,
-an invalid scale rejected, and every attempt logged. `test/performance-server.test.js`
-repeats the key cases as real HTTP requests against a real socket. All 53 tests
-in the repo pass (`npm test`), 18 of them new for this story.
+from cache, measurably faster, backend not recalled), an explicit assertion
+that the cached response is at least 20% faster than the backend call it
+replaces, an expired entry treated as a miss, a stalled backend timing out, a
+down backend failing after capped retries, and every cache operation and
+performance metric logged. `test/performance-image-optimizer.test.js` covers a
+correct downscale with content preserved, a malformed image rejected, an
+invalid scale rejected, and every attempt logged. `test/performance-server.test.js`
+repeats the key cases as real HTTP requests against a real socket. All 55 tests
+in the repo pass (`npm test`), 19 of them in this story's own test files.
 
 ### A decision worth recording: `plan.json` had no acceptance criteria for this story
 
@@ -83,17 +92,23 @@ directly; only the two external inputs they operate on are stand-ins.
 
 ### Acceptance criteria — now ticked `true` in `.colaberry/progress.json`
 
-1. **A repeated request is served from cache, faster, without recomputing** —
-   `createCachedFetcher().fetch()` returns a cache hit without calling
-   `fetchFromBackend()` again, and the cached response's `elapsedMs` is lower
-   than the backend response's; tested directly and over real HTTP.
-2. **An optimized image is smaller, with content preserved** — `optimizeImage()`
+1. **Site speed improves by 20%** — the cached response is at least 20% faster
+   than the backend call it replaces; `createCachedFetcher().fetch()` returns a
+   cache hit without calling `fetchFromBackend()` again, and a dedicated test
+   computes the percentage improvement between the first (backend) and second
+   (cache) call and asserts it is `>= 20%` (`test/performance-cache.test.js`).
+   This is a demonstration against the simulated backend delay in `backend.js`,
+   not a measurement of NTMWD's real site, since this environment has no real
+   backend to measure against yet.
+2. **A large image is optimized for faster loading** — `optimizeImage()`
    returns fewer pixels at the requested scale, verified against known source
    pixel values so a wrong index would be caught, not just a byte count.
-3. **Every caching and image-optimization operation is logged with timestamps** —
-   every `cache_get`, `cache_set`, and `image_optimize` event, success or
-   failure, is recorded with a `recordedAt` timestamp; tested directly and over
-   real HTTP.
+3. **Performance metrics are logged before and after enhancements** —
+   `cachedFetch.js` records a `performance_metric` entry (`servedFrom`,
+   `elapsedMs`) for the backend call (before) and the cache call (after) on
+   the same key, and `auditedImageOptimizer.js` records `originalBytes`/
+   `savedBytes` (before/after size) on every optimization; all with a
+   `recordedAt` timestamp, tested directly and over real HTTP.
 
 ## Not done yet
 
@@ -110,11 +125,14 @@ directly; only the two external inputs they operate on are stand-ins.
 
 ## Confidence
 
-**60%** that this story is complete and correct as a demonstration of the
+**65%** that this story is complete and correct as a demonstration of the
 caching and image-optimization mechanisms — both are real, tested directly and
 over real HTTP, with the backend call protected by an explicit timeout and
-capped retries per CLAUDE.md. Not a claim that NTMWD's real site is faster yet,
-since that needs the real backend and a real image codec this environment
-cannot reach. Confidence would rise with a real backend client and a real image
-library plugged in, and with the acceptance criteria above confirmed by the
-project owner rather than derived from REQ-004 unilaterally.
+capped retries per CLAUDE.md, and with the literal "20% faster" and "metrics
+logged before and after" wording now each backed by a specific test rather
+than just "faster" in general. Not a claim that NTMWD's real site is 20%
+faster yet, since that needs the real backend and a real image codec this
+environment cannot reach — the 20% figure is demonstrated against the
+simulated backend delay in `backend.js`, not a production measurement.
+Confidence would rise with a real backend client and a real image library
+plugged in.

@@ -31,6 +31,7 @@ function createPerformanceServer({
   fetcher = createCachedFetcher({
     cache: createAuditedCache(createCache(), auditLog),
     backend: { fetchFromBackend },
+    auditLog,
   }),
   imageOptimizer = createAuditedImageOptimizer(auditLog),
 } = {}) {
