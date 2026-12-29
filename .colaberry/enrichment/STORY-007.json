@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-007",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-29T00:00:00Z",
+  "sourceCommitSha": "466a13a6a21fb4a207c25dd2cba94a4310a7a305",
+  "factProposals": [
+    {
+      "dimension": "data",
+      "value": "User data is stored only as ciphertext (AES-256-GCM via STORY-003's encrypt()), and a tampered or corrupted record is rejected on read rather than returned as wrong data.",
+      "evidence": "src/privacy/userDataStore.js"
+    },
+    {
+      "dimension": "integrations",
+      "value": "Every consent decision (granted, declined, or malformed) is written to the shared audit log; a malformed submission is logged as invalid rather than dropped.",
+      "evidence": "src/privacy/consentManager.js"
+    },
+    {
+      "dimension": "security_context",
+      "value": "A privacy impact checklist (encryption-at-rest, tamper detection, consent logging wired up) runs on a recurring, stoppable schedule, with the cadence itself provable via an injectable timer.",
+      "evidence": "src/privacy/privacyImpactScheduler.js"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "Running the privacy impact assessment over HTTP requires the manage_privacy action, granted only to the admin and privacy_officer roles.",
+      "evidence": "src/access-control/roles.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Reuse STORY-003's encrypt()/decrypt() for data-at-rest encryption and STORY-002/005's authorizeAndLog/role table for access control, rather than building a second crypto or access-control mechanism.",
+      "rationale": "this story's own instructions name STORY-005 as already specified and to be reused, not rebuilt, and CLAUDE.md generally disfavors duplicating what already exists; only consent-logging rules and the assessment scheduler were genuinely new",
+      "evidence": "src/privacy/userDataStore.js"
+    },
+    {
+      "statement": "Add a privacy_officer role and a manage_privacy action to the existing access-control table instead of a parallel permission system.",
+      "rationale": "plan.derived.roles already names 'privacy officer' as a recognized role in this project, but it was not yet wired into src/access-control/roles.js; adding it there keeps one source of truth for roles/actions",
+      "evidence": "src/access-control/roles.js"
+    },
+    {
+      "statement": "Build a dedicated scheduler (privacyImpactScheduler.js) rather than treating 'conducted regularly' as satisfied by a function that can simply be called more than once.",
+      "rationale": "'regularly' is a claim about cadence over time, which a single function call cannot demonstrate; an injectable-timer scheduler makes the cadence itself a tested, falsifiable behavior instead of an assumed one",
+      "evidence": "src/privacy/privacyImpactScheduler.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "No real key management system (KMS/HSM) exists; userDataStore.js uses an in-memory key via STORY-003's generateKey(), the same limitation STORY-003 already documents for itself.",
+      "evidence": "src/privacy/userDataStore.js"
+    },
+    {
+      "statement": "No real consent-form UI exists; consentManager.js logs a consent decision it is given, it does not render or serve an actual form.",
+      "evidence": "src/privacy/consentManager.js"
+    },
+    {
+      "statement": "privacyImpactAssessment.js is an automated checklist of what this build can verify about itself, not a claim of a complete, compliance-grade formal privacy impact assessment process (legal review, DPIA documentation, sign-off).",
+      "evidence": "src/privacy/privacyImpactAssessment.js"
+    },
+    {
+      "statement": "The scheduler's default interval (24 hours) is a placeholder; no actual required cadence for 'regularly' was specified by the project owner.",
+      "evidence": "src/privacy/privacyImpactScheduler.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "test", "ref": "test/privacy-user-data-store.test.js" },
+    { "kind": "test", "ref": "test/privacy-consent-manager.test.js" },
+    { "kind": "test", "ref": "test/privacy-impact-assessment.test.js" },
+    { "kind": "test", "ref": "test/privacy-impact-scheduler.test.js" },
+    { "kind": "test", "ref": "test/privacy-server.test.js" }
+  ],
+  "measurementEvents": []
+}

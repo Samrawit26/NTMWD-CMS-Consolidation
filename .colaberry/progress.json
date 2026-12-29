@@ -8,7 +8,7 @@
     "stories_in_progress": 9,
     "stories_not_started": 0,
     "criteria_total": 62,
-    "criteria_passed": 35,
+    "criteria_passed": 38,
     "points_awarded": 420
   },
   "stories": [
@@ -301,21 +301,41 @@
       "criteria": [
         {
           "text": "Given user data, when stored, then it is encrypted.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a user consent form, when presented, then user consent is logged.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: Ensure privacy impact assessments are conducted regularly.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "src/privacy/userDataStore.js",
+        "src/privacy/consentManager.js",
+        "src/privacy/privacyImpactAssessment.js",
+        "src/privacy/privacyImpactScheduler.js",
+        "src/privacy/server.js",
+        "src/access-control/roles.js",
+        "test/privacy-user-data-store.test.js",
+        "test/privacy-consent-manager.test.js",
+        "test/privacy-impact-assessment.test.js",
+        "test/privacy-impact-scheduler.test.js",
+        "test/privacy-server.test.js",
+        "docs/stories/STORY-007.md",
+        ".colaberry/enrichment/STORY-007.json"
+      ],
+      "tests_added": [
+        "test/privacy-user-data-store.test.js",
+        "test/privacy-consent-manager.test.js",
+        "test/privacy-impact-assessment.test.js",
+        "test/privacy-impact-scheduler.test.js",
+        "test/privacy-server.test.js"
+      ],
+      "notes": "All 3 criteria confirmed against this build today, reusing rather than rebuilding adjacent stories per this story's own instruction: userDataStore.js encrypts every value under STORY-003's AES-256-GCM encrypt()/decrypt() before storing, and a tampered record fails the auth-tag check on read instead of returning corrupted data (the 'data breach'/'encryption failure' failure path). consentManager.js logs every consent decision via STORY-001's createAuditLog, granted or declined, and still logs a malformed submission as invalid rather than dropping it (the 'consent logs not capturing events' failure path). privacyImpactAssessment.js runs a small, honest checklist of privacy controls this build can verify (encryption-at-rest, tamper detection, consent logging wired up), mirroring STORY-003's securityAudit.js; privacyImpactScheduler.js makes 'regularly' a tested, injectable-timer cadence (runs immediately, then on every interval tick, idempotent against double-starting, stoppable). The HTTP layer's privacy-assessment endpoint is gated to a new manage_privacy action/privacy_officer role added to STORY-002's existing access-control table rather than a parallel one. No real KMS/HSM, consent-form UI, or formal compliance-grade PIA process exists in this environment -- the encryption, logging, and scheduling logic are real and tested directly and over real HTTP.",
+      "updated_at": "2026-12-29T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
