@@ -3,13 +3,13 @@
   "project": "NTMWD CMS Consolidation",
   "totals": {
     "stories_total": 19,
-    "stories_verified": 9,
+    "stories_verified": 10,
     "stories_submitted": 0,
-    "stories_in_progress": 10,
+    "stories_in_progress": 9,
     "stories_not_started": 0,
     "criteria_total": 62,
     "criteria_passed": 35,
-    "points_awarded": 378
+    "points_awarded": 420
   },
   "stories": [
     {
@@ -526,19 +526,15 @@
       "notes": "All 3 criteria confirmed against this build today: fetchLegacyPage() stands in for both current websites' databases; migratePage() fetches through an explicit timeout and capped retries, validates the page's format (ContentFormatError with a specific message on a mismatch), and writes it idempotently into newSiteStore (keyed by siteId::pageId, so a retried migration overwrites in place rather than duplicating -- the 'data loss during migration' failure path). Every migration attempt is logged with the userId and a recordedAt timestamp, success or failure alike, reusing createAuditLog from STORY-001. No real NTMWD database connection or real new-site CMS datastore is reachable in this environment (same gap as STORY-001/004/013); the validation, retry, and idempotent-write logic are real and tested directly and over real HTTP. Only single-page migration is built; bulk/batch migration of a full site is not in scope for these criteria.",
       "updated_at": "2026-12-29T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the existing content from two websites, when the migration tool is used, then the content is successfully migrated to the new site.",
-          "Given an invalid content format, when the migration tool is used, then an error message is displayed.",
-          "Trust: All migrated content is logged with timestamps and user IDs."
-        ]
+        "verified_at": "2026-12-29T22:20:57.924Z",
+        "commit_sha": "3dbeb705bd8a28d91c0e07f15040683b883cabbd",
+        "commit_url": "https://github.com/Samrawit26/NTMWD-CMS-Consolidation/commit/3dbeb705bd8a28d91c0e07f15040683b883cabbd",
+        "commit_at": "2026-12-29T22:19:47Z",
+        "points_awarded": 42,
+        "outstanding": []
       }
     },
     {
