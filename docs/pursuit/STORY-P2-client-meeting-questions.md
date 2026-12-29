@@ -1,9 +1,16 @@
 # STORY-P2 — Questions for any client meeting
 
-For use at the Pre-Award Meeting (anticipated late December 2026) or any discussion/
-interview NTMWD holds with shortlisted firms. Only to be used with the authorized
-contact, **Adrienne Conyer (`aconyer@ntmwd.com`)**, or whoever she designates to run
-that meeting — not a channel to reach other NTMWD staff independently.
+**Update — 2026-12-29:** RFP 27-025-P was not submitted by the December 21 deadline,
+and the RFP does not accept late proposals, so this firm will not be a shortlisted
+proposer going to the Pre-Award Meeting for *this* cycle. These questions are kept for
+either of two realistic uses — a future solicitation or re-issuance of this same scope,
+or any relationship/informational conversation Ms. Conyer agrees to regardless of this
+cycle's outcome — not for an active evaluation discussion on 27-025-P. The "process and
+timeline" section below is written for an active bidder and would need a different
+framing in a non-bidder conversation.
+
+Only to be used with the authorized contact, **Adrienne Conyer (`aconyer@ntmwd.com`)**,
+or whoever she designates — not a channel to reach other NTMWD staff independently.
 
 ## Process and timeline
 - What is the anticipated timeline from the Pre-Award Meeting to contract execution

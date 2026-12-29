@@ -176,3 +176,32 @@ lifted. The solicitation is live, and the due date/time already named in this st
 **December 21, 2026, 10:00 AM Central** — governs. Whoever picks this up next should
 confirm with the project owner what time it is relative to that deadline before
 treating any drafting work as still useful.
+
+## Outcome — 2026-12-29: the deadline passed without a submission
+
+Confirmed directly with the project owner: no proposal was submitted for RFP No.
+27-025-P by the December 21, 2026, 10:00 AM Central deadline. The RFP's own language
+leaves no path around this — *"NTMWD will not consider late proposals"* and *"Late bids
+or proposals will not be accepted"* (`docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf`).
+This pursuit's live-cycle outcome is: **not submitted, cycle closed**.
+
+**What this does and does not change:**
+
+- Criteria 1–3 remain `true` — they are about correctly reading and orienting against
+  the RFP packet, which this story did accurately. That work was not wasted; the
+  Section 3/4 drafts and the RFP orientation it produced can carry forward to a future
+  cycle for the same or a similar scope.
+- Any further drafting toward *this* submission (Sections 3/4, the STORY-P2 client
+  email, forms) is now moot for RFP 27-025-P specifically, not because the work was
+  wrong, but because there is no longer a submission to send it into.
+- The reason the deadline was missed was not established in this session (capacity, a
+  go/no-go decision made elsewhere, a scheduling gap) — that is for the project owner
+  and Ali to know, not something to guess at here.
+- STORY-P2's draft client email was rewritten accordingly
+  (`docs/pursuit/STORY-P2-draft-email-to-client-contact.md`) from a post-submission
+  follow-up into a relationship-preserving note for a firm that did not make this
+  cycle, held for Ali to decide whether to send at all.
+
+**For whoever picks this up next:** if NTMWD reissues this solicitation or a similar
+one, the RFP orientation, Section 3/4 drafts, and client-contact/relationship material
+already built here are reusable starting points, not a clean restart.

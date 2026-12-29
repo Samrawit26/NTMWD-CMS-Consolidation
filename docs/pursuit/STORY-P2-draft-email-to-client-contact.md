@@ -3,6 +3,27 @@
 **STATUS: DRAFT ONLY. Held for Ali. Not sent. No tool in this session sends email —
 this file is the text, nothing more.**
 
+## Update — 2026-12-29: the proposal was not submitted; the premise of this draft changed
+
+Confirmed with the user: RFP 27-025-P was **not** submitted by the December 21, 2026,
+10:00 AM Central deadline. The RFP's own language is unambiguous and leaves no path
+around this:
+
+> *"NTMWD will accept Proposals no later than the Deadline for Proposal Due Date and
+> Time. NTMWD will not consider late proposals."*
+> *"Late Proposals... Late bids or proposals will not be accepted."*
+> (`docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf`, Submittal of
+> Proposals and Proposal Instructions sections)
+
+There is no late-submission exception to ask for, and asking for one anyway would
+conflict with the RFP's own fair-and-equal-treatment requirement and could damage the
+relationship rather than help it. The draft below no longer thanks Ms. Conyer for a
+submission that did not happen — it is now a short, honest, relationship-preserving
+note for a firm that did not make this cycle, written for **Ali to decide whether to
+send at all**, not assumed to be a given next step. A real option is sending nothing
+and waiting for the next solicitation cycle; this draft exists in case Ali judges the
+rapport-building value of a brief, graceful note outweighs that.
+
 ## Who this goes to, and why only her
 
 **Adrienne Conyer — `aconyer@ntmwd.com`**
@@ -11,21 +32,8 @@ Named as the "NORTH TEXAS MUNICIPAL WATER DISTRICT CONTACT" on the cover of RFP 
 27-025-P, and confirmed again in the RFP body: *"Proposers must submit all questions or
 requests for clarification ONLY in writing and ONLY to the contact person identified on
 the Cover of this RFP... Proposer contact with NTMWD personnel, other than the NTMWD
-Contact, may be cause for Proposal rejection."* (`docs/solicitation/RFP-27-025-P-Solicitation-Packet-2026-11-19.pdf`,
-p.4). No one else at NTMWD should be contacted about this pursuit.
-
-## Timing flag — read before sending
-
-- Deadline for Questions per the RFP's own schedule: **December 4, 2026, 2:00 PM** —
-  already past as of this draft.
-- Proposal Due Date and Time: **December 21, 2026, 10:00 AM Central** — today.
-
-This draft is written as a short, professional note appropriate for right around
-submission — not as a scored-content question (that window is closed) and not asking
-for any schedule exception or special treatment (the RFP requires proposers be "treated
-fairly and equally with respect to any opportunity for discussions"). Confirm with Ali
-whether the proposal has already been submitted before sending, and adjust the first
-paragraph accordingly.
+Contact, may be cause for Proposal rejection."* No one else at NTMWD should be
+contacted about this pursuit, before or after a missed deadline.
 
 ## Draft
 
@@ -34,21 +42,18 @@ paragraph accordingly.
 
 > Dear Ms. Conyer,
 >
-> [COMPANY NAME] has submitted our proposal in response to RFP No. 27-025-P, Website
-> Development and Support, via Bonfire ahead of the December 21, 2026 due date and time.
-> [If a Bonfire confirmation number was issued, add: "Our submission confirmation
-> number is ______."]
+> I'm writing on behalf of [COMPANY NAME] regarding RFP No. 27-025-P, Website
+> Development and Support. We were not able to complete our submission ahead of the
+> December 21 deadline, and we understand NTMWD's policy that late proposals cannot be
+> considered.
 >
-> We appreciate the opportunity to be considered for this project. If the evaluation
-> process includes a discussion, interview, or presentation phase with shortlisted
-> firms, we would welcome the chance to speak further about our approach — particularly
-> the content management platform, the identification/authentication and security
-> design, and the SharePoint-based internal portal.
+> We wanted to let you know directly rather than go silent, and to say we remain very
+> interested in supporting NTMWD's website consolidation and content management work.
+> If NTMWD reissues this solicitation or runs a related one in the future, we would
+> welcome the opportunity to be considered.
 >
-> Please let us know if there is anything further you need from us at this stage.
->
-> Thank you for your time, and we look forward to the Pre-Award Meeting anticipated in
-> late December.
+> Thank you for your time, and please don't hesitate to reach out if there's ever
+> anything we can help with.
 >
 > Sincerely,
 > [SIGNER NAME]
@@ -59,12 +64,20 @@ paragraph accordingly.
 ## Placeholders Ali needs to fill before this can go anywhere
 
 - `[COMPANY NAME]`, `[SIGNER NAME]`, `[TITLE]`, `[PHONE]`, `[EMAIL]`
-- Bonfire confirmation number, if submission is already complete
-- Confirmation of whether submission has actually happened yet (changes tense of
-  paragraph 1)
 
 ## What this deliberately does not do
 
-- Does not ask a scoring-relevant question (question window closed Dec 4).
-- Does not request an extension, exception, or any form of special treatment.
+- Does not ask for a late-submission exception or any form of special treatment — the
+  RFP forecloses this outright, and asking would conflict with its fair-and-equal-
+  treatment requirement.
 - Does not reference, or imply contact with, anyone at NTMWD other than Ms. Conyer.
+- Does not assume sending anything is the right call — that is Ali's decision. Saying
+  nothing further and waiting for the next opportunity is a legitimate alternative to
+  this draft, not a worse option by default.
+
+## Open question for Ali
+
+Was there a reason this proposal was not submitted (capacity, a go/no-go decision made
+elsewhere, a scheduling miss) that should shape whether this note goes out at all, or
+how it is worded? This draft assumes a neutral "we ran out of time" framing, which may
+not match what actually happened.
