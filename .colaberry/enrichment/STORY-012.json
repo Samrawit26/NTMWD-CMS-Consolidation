@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-012",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-29T00:00:00Z",
+  "sourceCommitSha": "99fba5aa508d9c269244b640c6de7ea6c2e9b445",
+  "factProposals": [
+    {
+      "dimension": "integrations",
+      "value": "The migration tool fetches one page at a time from a legacy site by siteId/pageId through an explicit timeout and a capped retry count before surfacing as unavailable, rather than waiting indefinitely.",
+      "evidence": "src/migration/migrate.js"
+    },
+    {
+      "dimension": "data",
+      "value": "A migrated page is validated for shape (siteId, pageId, title, body, and a supported format) before being written to the new site; an unsupported or missing field is rejected with a specific error message, not silently accepted.",
+      "evidence": "src/migration/contentValidator.js"
+    },
+    {
+      "dimension": "exceptions",
+      "value": "Re-migrating the same page (siteId+pageId) after a transient failure overwrites it in place in the new-site store rather than creating a duplicate or losing data.",
+      "evidence": "src/migration/newSiteStore.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Treat the 'data loss during migration' failure path as a duplication/overwrite risk to guard against, not as a scenario to simulate directly: the new-site store is keyed by siteId::pageId so a retried migration always overwrites in place.",
+      "rationale": "the acceptance criteria name 'data loss' as a failure path to handle, but the concrete risk a timeout-and-retry migration tool actually faces is a page being written twice (duplicated) or half-written on retry, not bytes vanishing from a successful write; idempotent keying addresses the real risk",
+      "evidence": "src/migration/newSiteStore.js"
+    },
+    {
+      "statement": "Use timed stand-ins for both legacy websites' databases and for the new site's CMS datastore, rather than real connections to any of them.",
+      "rationale": "no credentials or network access to NTMWD's real legacy databases or a real new-site datastore are available in this build, the same kind of gap STORY-001, STORY-004, and STORY-013 hit for their own external systems",
+      "evidence": "src/migration/legacySource.js"
+    },
+    {
+      "statement": "Build single-page migration (migratePage) only; bulk/batch migration of an entire site's content is out of scope for this story's three acceptance criteria as written.",
+      "rationale": "none of the three criteria name a batch or site-wide guarantee, only that 'the migration tool' can migrate content, reject bad formats, and log what it does -- inventing a batch/queue mechanism would be scope beyond what was asked",
+      "evidence": "docs/stories/STORY-012.md"
+    },
+    {
+      "statement": "Reuse the audit-log module built for STORY-001 (createAuditLog) for migration logging instead of a fifth logging mechanism.",
+      "rationale": "STORY-001/002/003/004/013 already share one append-only, timestamped log module; a migration attempt is the same kind of event",
+      "evidence": "src/migration/migrate.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "legacySource.js is a timed stand-in; it is not a connection to either of NTMWD's two real current websites' databases.",
+      "evidence": "src/migration/legacySource.js"
+    },
+    {
+      "statement": "newSiteStore.js is in-memory only; nothing persists migrated content across process restarts, and it is not NTMWD's real new-site CMS datastore.",
+      "evidence": "src/migration/newSiteStore.js"
+    },
+    {
+      "statement": "The migration audit log is in-memory only, the same as every prior story's own log instance.",
+      "evidence": "src/migration/server.js"
+    },
+    {
+      "statement": "Only one page is migrated per call; there is no mechanism here to enumerate or queue every page across a full legacy site.",
+      "evidence": "src/migration/migrate.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "test", "ref": "test/migration-legacy-source.test.js" },
+    { "kind": "test", "ref": "test/migration-content-validator.test.js" },
+    { "kind": "test", "ref": "test/migration-new-site-store.test.js" },
+    { "kind": "test", "ref": "test/migration-migrate.test.js" },
+    { "kind": "test", "ref": "test/migration-server.test.js" }
+  ],
+  "measurementEvents": []
+}
