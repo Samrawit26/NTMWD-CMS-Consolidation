@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-008",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-29T00:00:00Z",
+  "sourceCommitSha": "1d41279cf76624c2eaa28c18a0be302ed1e21c60",
+  "factProposals": [
+    {
+      "dimension": "systems",
+      "value": "REQ-010 names Microsoft 365 SharePoint directly as the platform the internal portal must be redesigned on; this environment has no M365/SharePoint tenant or credentials to reach.",
+      "evidence": "docs/stories/STORY-008.md"
+    },
+    {
+      "dimension": "data",
+      "value": "A document is encrypted (AES-256-GCM, reused from STORY-003/007) before it ever reaches the SharePoint stand-in; SharePoint itself never sees plaintext.",
+      "evidence": "src/portal/documentStore.js"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "Portal access (status check, document upload, document retrieval) requires the access_portal action, granted to the admin and employee roles.",
+      "evidence": "src/access-control/roles.js"
+    },
+    {
+      "dimension": "integrations",
+      "value": "Every portal access (view, document view, document upload) is recorded as a usage-analytics audit entry; an invalid event is still logged, as invalid.",
+      "evidence": "src/portal/usageAnalytics.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Build a timed, stateful stand-in for the Microsoft 365 SharePoint API rather than stop the story, after flagging the missing credentials/tenant access to the project owner first.",
+      "rationale": "the task's own guardrails call for stopping to ask when external-system access is missing; asked, and the owner chose the same honest-stand-in pattern already used for every other external-system gap in this build (STORY-001/004/012/013) over blocking the story entirely",
+      "evidence": "docs/stories/STORY-008.md"
+    },
+    {
+      "statement": "Add an access_portal action and an employee role to the existing access-control table (src/access-control/roles.js) instead of a parallel permission system, the same additive move STORY-007 made for privacy_officer.",
+      "rationale": "REQ-010's 'accessible to authorized employees' needs an enforceable role gate; one shared permission table avoids a second place where roles/actions could drift out of sync",
+      "evidence": "src/access-control/roles.js"
+    },
+    {
+      "statement": "Reuse STORY-003/007's encryption for documents at rest rather than a new crypto implementation, and STORY-002/005's authorizeAndLog rather than a new access-control mechanism.",
+      "rationale": "this story's own instructions name STORY-007 as already specified and to be reused, not rebuilt",
+      "evidence": "src/portal/documentStore.js"
+    },
+    {
+      "statement": "Use the X-User-Role header as both the access-control subject and the analytics userId, rather than inventing a separate user-identity mechanism for this story.",
+      "rationale": "there is still no real identity provider wired into this part of the build; STORY-002 and STORY-005's own servers already use the same role-header stand-in for the same reason, and STORY-013's real authentication is not yet connected here",
+      "evidence": "src/portal/server.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "sharePointClient.js is a timed, stateful stand-in; it is not a real Microsoft 365/SharePoint tenant, and no real SharePoint document-library features (versioning, real M365 permissions, search) exist.",
+      "evidence": "src/portal/sharePointClient.js"
+    },
+    {
+      "statement": "documentStore.js's retry wrapper does not distinguish a permanent 'document not found' rejection from a transient failure -- a missing document is retried needlessly and ultimately reported as service_unavailable (503) rather than a clean 404. Not named in this story's acceptance criteria, but a real gap.",
+      "evidence": "src/portal/documentStore.js"
+    },
+    {
+      "statement": "No real identity provider is connected to this server; the X-User-Role header is a stand-in for an authenticated user, the same limitation STORY-002/005 already have.",
+      "evidence": "src/portal/server.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "test", "ref": "test/portal-sharepoint-client.test.js" },
+    { "kind": "test", "ref": "test/portal-document-store.test.js" },
+    { "kind": "test", "ref": "test/portal-usage-analytics.test.js" },
+    { "kind": "test", "ref": "test/portal-server.test.js" }
+  ],
+  "measurementEvents": []
+}

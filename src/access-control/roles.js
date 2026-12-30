@@ -8,16 +8,20 @@ const ACTIONS = {
   EDIT_CONTENT: 'edit_content',
   REMOTE_MANAGE: 'remote_manage',
   MANAGE_PRIVACY: 'manage_privacy',
+  ACCESS_PORTAL: 'access_portal',
 };
 
 const ROLE_PERMISSIONS = {
-  admin: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT, ACTIONS.REMOTE_MANAGE, ACTIONS.MANAGE_PRIVACY],
+  admin: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT, ACTIONS.REMOTE_MANAGE, ACTIONS.MANAGE_PRIVACY, ACTIONS.ACCESS_PORTAL],
   content_manager: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT],
   viewer: [ACTIONS.VIEW_CONTENT],
   // STORY-007 (REQ-008): the Privacy Officer role named in plan.derived.roles,
   // now wired into the same access-control table every other role uses
   // rather than a parallel permission check.
   privacy_officer: [ACTIONS.VIEW_CONTENT, ACTIONS.MANAGE_PRIVACY],
+  // STORY-008 (REQ-010): NTMWD staff using the internal communications
+  // portal -- the "authorized employees" the acceptance criteria name.
+  employee: [ACTIONS.ACCESS_PORTAL],
 };
 
 module.exports = { ACTIONS, ROLE_PERMISSIONS };
