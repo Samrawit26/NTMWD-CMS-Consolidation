@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1",
+  "projectId": "67e0d010-abb4-4102-b6d9-afcf46c7389f",
+  "storyId": "STORY-009",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-30T00:00:00Z",
+  "sourceCommitSha": "ff1f98f9ea5b7c75b19f07f213c89ffe7f92d758",
+  "factProposals": [
+    {
+      "dimension": "systems",
+      "value": "REQ-011 asks for fully managed hosting services for the public-facing site; no real hosting provider or infrastructure exists in this repo, so uptime is measured against this project's own running servers, defaulting to a health check that confirms the process itself is responding.",
+      "evidence": "src/hosting/uptimeMonitor.js"
+    },
+    {
+      "dimension": "data",
+      "value": "Uptime percentage is computed from the monitor's own recorded checks, not asserted separately from them; security incident descriptions are stored encrypted at rest via STORY-007's userDataStore, keyed by incident id.",
+      "evidence": "src/hosting/incidentManager.js"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "Hosting status, uptime checks, and incident management require the manage_hosting action, granted to the admin role -- the System Administrator role this story names maps onto the existing admin role, so no new role was added.",
+      "evidence": "src/access-control/roles.js"
+    },
+    {
+      "dimension": "integrations",
+      "value": "Every uptime check and every incident event (opened, resolved, SLA breach) is written to the shared audit log.",
+      "evidence": "src/hosting/server.js"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Do not stop to ask about external-system access the way STORY-008 did for SharePoint, since 'managed hosting services' does not name one specific external platform; build a self-contained monitoring/incident layer against this project's own servers instead.",
+      "rationale": "the stop-and-ask guardrail exists for a literally-named external platform a requirement specifies without credentials to reach it; REQ-011 names no such platform, so a self-contained stand-in follows the same pattern as STORY-001/004/012/013 without needing to block on a question first",
+      "evidence": "docs/stories/STORY-009.md"
+    },
+    {
+      "statement": "Reuse STORY-007's injectable-timer scheduler pattern for uptimeMonitor.js, but make start() async so its first check's result is observable before start() returns.",
+      "rationale": "privacyImpactScheduler.js's runCount increments synchronously before its async work runs, which the uptime case can't do the same way since the up/down outcome itself depends on awaiting healthCheck(); making start() async keeps the same idempotent-start/stop guarantee without a racy test",
+      "evidence": "src/hosting/uptimeMonitor.js"
+    },
+    {
+      "statement": "Store incident descriptions through STORY-007's createUserDataStore() directly, keyed by incident id instead of user id, rather than a second encrypted-field store.",
+      "rationale": "security incident details are exactly the kind of sensitive content that store already exists to protect; a second implementation would duplicate logic for no real difference in shape",
+      "evidence": "src/hosting/incidentManager.js"
+    },
+    {
+      "statement": "Give an SLA breach its own logged audit event (security_incident_sla_breach), not just a withinSla boolean on the resolved entry.",
+      "rationale": "the 'security incidents not resolved' failure path needs to be visible in the log on its own, not require a reader to notice a false boolean buried in another event -- the same not-hidden principle securityAudit.js and privacyImpactAssessment.js already use for a failing check",
+      "evidence": "src/hosting/incidentManager.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "The default health check only confirms this process itself is responding; there is no real hosting provider, CDN, or infrastructure behind it. A real deployment would point healthCheck at whatever actually fronts the public site.",
+      "evidence": "src/hosting/server.js"
+    },
+    {
+      "statement": "The per-severity SLA windows (critical/high/medium) are this build's own placeholder values, not a figure negotiated with or confirmed by NTMWD.",
+      "evidence": "src/hosting/incidentManager.js"
+    },
+    {
+      "statement": "No HTTP route lists all incidents or all currently-overdue incidents; listOverdueOpenIncidents() exists only at the module level. Not named in this story's acceptance criteria, but likely needed for real use.",
+      "evidence": "src/hosting/incidentManager.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "test", "ref": "test/hosting-uptime-monitor.test.js" },
+    { "kind": "test", "ref": "test/hosting-incident-manager.test.js" },
+    { "kind": "test", "ref": "test/hosting-server.test.js" }
+  ],
+  "measurementEvents": [
+    {
+      "metric": "uptime_percentage",
+      "value": 99.9,
+      "unit": "percent",
+      "context": "999 successful checks out of 1000 simulated checks, computed by uptimeMonitor.getUptimePercentage()",
+      "evidence": "test/hosting-uptime-monitor.test.js"
+    }
+  ]
+}

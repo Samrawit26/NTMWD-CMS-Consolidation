@@ -9,10 +9,15 @@ const ACTIONS = {
   REMOTE_MANAGE: 'remote_manage',
   MANAGE_PRIVACY: 'manage_privacy',
   ACCESS_PORTAL: 'access_portal',
+  // STORY-009 (REQ-011): managing uptime monitoring and security incidents
+  // for the hosted CMS -- the System Administrator role already named in
+  // plan.derived.roles maps onto the existing admin role below, so no new
+  // role is added, only this one new action on it.
+  MANAGE_HOSTING: 'manage_hosting',
 };
 
 const ROLE_PERMISSIONS = {
-  admin: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT, ACTIONS.REMOTE_MANAGE, ACTIONS.MANAGE_PRIVACY, ACTIONS.ACCESS_PORTAL],
+  admin: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT, ACTIONS.REMOTE_MANAGE, ACTIONS.MANAGE_PRIVACY, ACTIONS.ACCESS_PORTAL, ACTIONS.MANAGE_HOSTING],
   content_manager: [ACTIONS.VIEW_CONTENT, ACTIONS.EDIT_CONTENT],
   viewer: [ACTIONS.VIEW_CONTENT],
   // STORY-007 (REQ-008): the Privacy Officer role named in plan.derived.roles,
